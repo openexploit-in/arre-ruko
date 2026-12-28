@@ -32,6 +32,8 @@ button{flex:1;background:transparent;color:var(--ink);border:1px solid var(--sof
 .intro .more,.steps .ask{display:none}
 .tight .intro{display:none}.tight .steps .ask{display:block}
 .tight .how .intro,.tight .how .intro .more{display:block}.tight .how .steps{display:none}
+.tight .src{display:none}.tight .how .src{display:block}
+.tight .ask{min-height:36px;padding:4px 10px;margin-bottom:0}.tight article{padding:.55rem .7rem;margin:.4rem 0}.tight h2{font-size:1.12rem}.tight header{padding-top:.3rem;padding-bottom:.35rem}
 .open .q{display:none}
 @media(max-width:520px){.two .copy{display:none}.two .q{flex:1.6}.act .wa,.act button{padding:6px}}
 .help{display:flex;align-items:center;justify-content:center;min-height:46px;background:var(--red);color:#fff;text-align:center;font-weight:700;padding:6px 10px;border-radius:12px;text-decoration:none}
@@ -51,13 +53,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #2f6fd6;outline-offset:2p
   // Largest text that fits: everything at 16px or more; else the steps first and the explanation one tap away.
   // If nothing fits (tiny screen, landscape), the page scrolls at 16px, so nothing is cut off.
   function size(min){for(var s=19;s>=min;s-=.5){root.style.fontSize=s+'px';if(root.scrollHeight<=innerHeight)return true}}
-  function fit(){root.classList.remove('tight');if(size(16))return;root.classList.add('tight');if(!size(14.5))root.style.fontSize='16px'}
+  function fit(){root.classList.remove('tight');if(size(16))return;root.classList.add('tight');if(!size(14))root.style.fontSize='16px'}
   function show(){
     var h=location.hash.slice(1),sec=all.filter(function(s){return h===s.id||h.indexOf(s.id+'-')===0})[0]||all[0];
     var cards=[].slice.call(sec.querySelectorAll('article')),i=cards.findIndex(function(c){return c.id===h});
     last=i<0?last:i;
-    all.forEach(function(s){s.classList.toggle('on',s===sec)});root.lang=sec.lang;
-    cards.forEach(function(c,n){c.classList.toggle('on',n===last);c.classList.remove('open','how')});
+    all.forEach(function(s){s.classList.toggle('on',s===sec);[].forEach.call(s.querySelectorAll('article'),function(c){c.classList.remove('on','open','how')})});root.lang=sec.lang;
+    cards.forEach(function(c,n){c.classList.toggle('on',n===last)});
     [].forEach.call(sec.querySelectorAll('.tabs a'),function(t,n){n===last?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});
     [].forEach.call(d.querySelectorAll('header a'),function(t){
       var c=d.getElementById(t.dataset.lang).querySelectorAll('article')[last];t.hash=c.id;
