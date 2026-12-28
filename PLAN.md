@@ -1,0 +1,44 @@
+# Plan
+
+Last updated: 2026-12-28.
+
+## Where it stands
+
+- Live since 2026-12-28 with three scams: police video call ("digital arrest"), fake challan file, fake customer care number.
+- Tested in desktop Chrome at five screen sizes. **Not tested:** a real phone, the light colour version, the share menu on a phone.
+- **No reader has tried it yet.**
+
+## Next
+
+1. **Reader test.** The owner sends one message to one person who'd say honestly if it sounds odd, then to 4 more. Worth adding scams if 2 of the 5 forward it or ask for more.
+2. Fix what the readers trip over.
+3. Then new scams, one at a time.
+4. Later: a WhatsApp Channel, which the owner creates on the phone.
+
+## When the list grows (proposed, not yet approved)
+
+The home screen asks what happened, not which scam it is:
+
+1. Call aayi
+2. Message ya link aaya
+3. Paise ya UPI ka mamla
+4. Kuch kharida ya becha
+5. Job, loan ya investment
+
+Tap one, see its scams, tap yours: two taps, no scrolling.
+
+| Scams | What changes |
+|---|---|
+| Up to 4 | Today's layout |
+| 5 to about 30 | The "Kya hua?" screen, up to 6 scams in each group |
+| More than 30 | A search box, and near-identical scams merged |
+
+- **Build it with the 5th scam,** together with a page of its own for each scam, so shared links show its title and search engines can find it.
+- **Keep it small:** a scam goes in only if it's common, has an official source, and needs different advice from those already there.
+- **Keep it true:** show the date each scam was checked and recheck every 3 months (first: 2027-03-28). No official source left: it comes off.
+
+## Known gaps
+
+- Shared links show the same preview for every scam, with no picture.
+- The "checked" date is one line for the whole page (`UI` in `build.py`), not per scam.
+- Similar tools exist. Most check a message you paste in; this one warns before the call comes.
