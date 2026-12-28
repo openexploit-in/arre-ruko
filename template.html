@@ -7,48 +7,61 @@
 <meta name="description" content="Digital arrest, nakli challan app, nakli customer care number: kya karein, Hinglish, Hindi aur English mein.">
 <meta name="referrer" content="no-referrer">
 <style>
-:root{--bg:#faf8f4;--card:#fff;--ink:#1c1b19;--soft:#5d5952;--line:#e3ded4;--red:#b3261e;--green:#0b6b3a;color-scheme:light dark}
+:root{--bg:#faf8f4;--card:#fff;--ink:#1c1b19;--soft:#5d5952;--line:#d9d3c7;--red:#b3261e;--green:#0b6b3a;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#171614;--card:#211f1c;--ink:#f1eee8;--soft:#b8b2a7;--line:#3a3732;--red:#c6372e;--green:#137a46}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif}
-main,header{max-width:680px;margin:auto;padding:0 18px}
-header{padding-top:22px}
-h1{font-size:30px;line-height:1.3;margin:0 0 12px}
-nav{display:flex;gap:8px}
-nav a{flex:1;text-align:center;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
-nav a[aria-current]{background:var(--ink);color:var(--bg);font-weight:600}
-.tag{font-size:23px;font-weight:700;margin:22px 0 4px;line-height:1.4}
-.intro{margin:0 0 16px;color:var(--soft)}
-.help{display:block;background:var(--red);color:#fff;text-align:center;font-weight:700;padding:14px;border-radius:12px;text-decoration:none}
-article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0;overflow-wrap:anywhere}
-h2{font-size:23px;line-height:1.4;margin:0 0 10px}
-p{margin:0 0 12px}ol{margin:0 0 12px;padding-left:28px}li{margin:4px 0}
-article a:not(.wa),footer a{color:inherit}
-.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.wa,button{flex:1 1 160px;font:inherit;font-weight:600;padding:12px;border-radius:10px;text-align:center;text-decoration:none;cursor:pointer}
-.wa{background:var(--green);color:#fff;border:1px solid var(--green)}
-button{background:transparent;color:var(--ink);border:1px solid var(--soft)}
-footer{color:var(--soft);font-size:16px;padding:6px 0 40px}
-.js section{display:none}.js section.on{display:block}
+html{font-size:19px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif}
+header,main{max-width:640px;margin:auto;padding:0 14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:.5rem;padding-bottom:.5rem}
+h1{font-size:1.25rem;line-height:1.2;margin:0;white-space:nowrap}
+nav{display:flex;gap:6px}
+nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:4px 9px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;font-size:.8rem;line-height:1.25}
+nav.tabs a{flex:1 1 0;min-height:44px;font-weight:600}
+nav a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.75rem .8rem;margin:.55rem 0;overflow-wrap:anywhere}
+h2{font-size:1.2rem;line-height:1.3;margin:0 0 .4rem}
+p{margin:0 0 .45rem}ol{margin:0 0 .45rem;padding-left:1.4rem}li{margin:.1rem 0}
+.src{font-size:.8rem;color:var(--soft)}
+.src a,footer a{color:inherit}
+.act{display:flex;gap:8px;margin-top:.5rem}
+.wa,button{font:inherit;font-weight:600;min-height:44px;padding:6px 10px;border-radius:10px;text-align:center;text-decoration:none;cursor:pointer;line-height:1.25}
+.wa{flex:2;display:flex;align-items:center;justify-content:center;background:var(--green);color:#fff}
+button{flex:1;background:transparent;color:var(--ink);border:1px solid var(--soft)}
+.more{width:100%;margin-bottom:.45rem}
+.help{display:flex;align-items:center;justify-content:center;min-height:46px;background:var(--red);color:#fff;text-align:center;font-weight:700;padding:6px 10px;border-radius:12px;text-decoration:none}
+footer{color:var(--soft);font-size:12.5px;line-height:1.4;padding:.4rem 0 .5rem;text-align:center}
+.js section,.js article,.js .after{display:none}
+.js section.on,.js article.on{display:block}
+.js .open .main{display:none}.js .open .after{display:block}
 a:focus-visible,button:focus-visible{outline:3px solid #2f6fd6;outline-offset:2px}
 </style>
 </head>
 <body>
-<header><h1>{{NAME}}</h1><nav>{{NAV}}</nav></header>
+<header><h1>{{NAME}}</h1><nav aria-label="Language">{{NAV}}</nav></header>
 <main>{{BODY}}</main>
 <script>
 (function(){
-  var d=document,all=[].slice.call(d.querySelectorAll('section')),tabs=[].slice.call(d.querySelectorAll('nav a'));
+  var d=document,root=d.documentElement,all=[].slice.call(d.querySelectorAll('section')),last=0;
+  // Largest text from 19px down to 14px that fits the screen. If even 14px doesn't, the page scrolls so nothing is cut off.
+  function fit(){for(var s=19;s>=14;s-=.5){root.style.fontSize=s+'px';if(root.scrollHeight<=innerHeight)return}}
   function show(){
-    var id=location.hash.slice(1);
-    if(!all.some(function(s){return s.id===id}))id=all[0].id;
-    all.forEach(function(s){s.classList.toggle('on',s.id===id);if(s.id===id)d.documentElement.lang=s.lang});
-    tabs.forEach(function(t){if(t.hash==='#'+id)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});
-    scrollTo(0,0);
+    var h=location.hash.slice(1),sec=all.filter(function(s){return h===s.id||h.indexOf(s.id+'-')===0})[0]||all[0];
+    var cards=[].slice.call(sec.querySelectorAll('article')),i=cards.findIndex(function(c){return c.id===h});
+    last=i<0?last:i;
+    all.forEach(function(s){s.classList.toggle('on',s===sec)});root.lang=sec.lang;
+    cards.forEach(function(c,n){c.classList.toggle('on',n===last);c.classList.remove('open')});
+    [].forEach.call(sec.querySelectorAll('.tabs a'),function(t,n){n===last?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});
+    [].forEach.call(d.querySelectorAll('header a'),function(t){
+      var c=d.getElementById(t.dataset.lang).querySelectorAll('article')[last];t.hash=c.id;
+      t.dataset.lang===sec.id?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});
+    fit();scrollTo(0,0);
   }
-  d.documentElement.classList.add('js');addEventListener('hashchange',show);show();
+  root.classList.add('js');addEventListener('hashchange',show);addEventListener('resize',fit);show();
   d.addEventListener('click',function(e){
-    var b=e.target.closest('button[data-msg]');if(!b||!navigator.clipboard)return;
+    var b=e.target.closest('button');if(!b)return;
+    if('more' in b.dataset){b.closest('article').classList.toggle('open');fit();return}
+    if(!b.dataset.msg||!navigator.clipboard)return;
     navigator.clipboard.writeText(b.dataset.msg).then(function(){var t=b.textContent;if(t===b.dataset.done)return;b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},2000)});
   });
 })();
