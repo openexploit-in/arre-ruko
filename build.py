@@ -11,12 +11,12 @@ SCAMS = [
     ("customer-care", "fake-helpline", {"hl": "Customer care number", "hi": "कस्टमर केयर नंबर", "en": "Customer care number"}),
 ]
 UI = {
-    "hl": dict(pick="Kaunsi thagi?", help="Paise chale gaye? 1930 par call karein", send="WhatsApp par bhejein", copy="Copy karein", done="Copy ho gaya", back="Wapas",
-               foot="Sarkari website nahi hai. Check: 28 Dec 2026.", err="Galti batayein"),
-    "hi": dict(pick="कौन सी ठगी?", help="पैसे चले गए? 1930 पर कॉल करें", send="WhatsApp पर भेजें", copy="कॉपी करें", done="कॉपी हो गया", back="वापस",
-               foot="सरकारी वेबसाइट नहीं है। जाँच: 28 दिसंबर 2026।", err="गलती बताएँ"),
-    "en": dict(pick="Which scam?", help="Money already gone? Call 1930", send="Send on WhatsApp", copy="Copy", done="Copied", back="Back",
-               foot="Not a government website. Checked 28 Dec 2026.", err="Report a mistake"),
+    "hl": dict(pick="Kaunsi thagi?", help="Paise chale gaye? 1930 par call karein", send="WhatsApp par bhejein", copy="Copy karein", done="Copy ho gaya", back="Wapas", how="Yeh thagi kaise hoti hai?",
+               foot="Sarkari website nahi. Check: 28 Dec 2026.", err="Galti batayein"),
+    "hi": dict(pick="कौन सी ठगी?", help="पैसे चले गए? 1930 पर कॉल करें", send="WhatsApp पर भेजें", copy="कॉपी करें", done="कॉपी हो गया", back="वापस", how="यह ठगी कैसे होती है?",
+               foot="सरकारी वेबसाइट नहीं। जाँच: 28 दिसंबर 2026।", err="गलती बताएँ"),
+    "en": dict(pick="Which scam?", help="Money already gone? Call 1930", send="Send on WhatsApp", copy="Copy", done="Copied", back="Back", how="How does this scam work?",
+               foot="Not a government site. Checked 28 Dec 2026.", err="Report a mistake"),
 }
 
 
@@ -35,18 +35,18 @@ def card(code, slug, msg, ui):
     intro, steps, after, source = blocks[1:]
     head, *items = steps.split("\n")
     items = [re.fullmatch(r"\d+\. (.*)", i)[1] for i in items]
-    main = f'<p>{inline(intro)}</p><p>{inline(head)}</p><ol>{"".join(f"<li>{inline(i)}</li>" for i in items)}</ol>'
+    main = f'<div class="intro"><p>{inline(intro)}</p><button type="button" class="more" data-how>{ui["back"]}</button></div><div class="steps"><p>{inline(head)}</p><ol>{"".join(f"<li>{inline(i)}</li>" for i in items)}</ol><button type="button" class="more ask" data-how>{ui["how"]}</button></div>'
     question, answer = re.fullmatch(r"\*([^*]+)\* (.*)", after).groups()
-    extra = ""
+    extra = more = ""
     if len(answer) > 80:
-        main += f'<button type="button" class="more" data-more>{html.escape(question)}</button>'
+        more = f'<button type="button" class="q" data-more>{html.escape(question)}</button>'
         extra = f'<div class="after"><p><strong>{html.escape(question)}</strong></p><p>{inline(answer)}</p><button type="button" class="more" data-more>{ui["back"]}</button></div>'
     else:
         assert "1930" in answer, slug
     share = "https://wa.me/?text=" + urllib.parse.quote(msg)
     return (f'<article id="{code}-{slug}"><h2>{html.escape(title)}</h2><div class="main">{main}</div>{extra}<p class="src">{inline(source)}</p>'
-            f'<div class="act"><a class="wa" href="{share}" rel="noopener">{ui["send"]}</a>'
-            f'<button type="button" data-msg="{html.escape(msg, quote=True)}" data-done="{ui["done"]}">{ui["copy"]}</button></div></article>')
+            f'<div class="act{" two" if more else ""}"><a class="wa" href="{share}" rel="noopener">{ui["send"]}</a>{more}'
+            f'<button type="button" class="copy" data-msg="{html.escape(msg, quote=True)}" data-done="{ui["done"]}">{ui["copy"]}</button></div></article>')
 
 
 def build(out):

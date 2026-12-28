@@ -29,8 +29,13 @@ p{margin:0 0 .45rem}ol{margin:0 0 .45rem;padding-left:1.4rem}li{margin:.1rem 0}
 .wa{flex:2;display:flex;align-items:center;justify-content:center;background:var(--green);color:#fff}
 button{flex:1;background:transparent;color:var(--ink);border:1px solid var(--soft)}
 .more{width:100%;margin-bottom:.45rem}
+.intro .more,.steps .ask{display:none}
+.tight .intro{display:none}.tight .steps .ask{display:block}
+.tight .how .intro,.tight .how .intro .more{display:block}.tight .how .steps{display:none}
+.open .q{display:none}
+@media(max-width:520px){.two .copy{display:none}.two .q{flex:1.6}.act .wa,.act button{padding:6px}}
 .help{display:flex;align-items:center;justify-content:center;min-height:46px;background:var(--red);color:#fff;text-align:center;font-weight:700;padding:6px 10px;border-radius:12px;text-decoration:none}
-footer{color:var(--soft);font-size:12.5px;line-height:1.4;padding:.4rem 0 .5rem;text-align:center}
+footer{color:var(--soft);font-size:12px;line-height:1.4;padding:.35rem 0;text-align:center}
 .js section,.js article,.js .after{display:none}
 .js section.on,.js article.on{display:block}
 .js .open .main{display:none}.js .open .after{display:block}
@@ -43,14 +48,16 @@ a:focus-visible,button:focus-visible{outline:3px solid #2f6fd6;outline-offset:2p
 <script>
 (function(){
   var d=document,root=d.documentElement,all=[].slice.call(d.querySelectorAll('section')),last=0;
-  // Largest text from 19px down to 14px that fits the screen. If even 14px doesn't, the page scrolls so nothing is cut off.
-  function fit(){for(var s=19;s>=14;s-=.5){root.style.fontSize=s+'px';if(root.scrollHeight<=innerHeight)return}}
+  // Largest text that fits: everything at 16px or more; else the steps first and the explanation one tap away.
+  // If nothing fits (tiny screen, landscape), the page scrolls at 16px, so nothing is cut off.
+  function size(min){for(var s=19;s>=min;s-=.5){root.style.fontSize=s+'px';if(root.scrollHeight<=innerHeight)return true}}
+  function fit(){root.classList.remove('tight');if(size(16))return;root.classList.add('tight');if(!size(14.5))root.style.fontSize='16px'}
   function show(){
     var h=location.hash.slice(1),sec=all.filter(function(s){return h===s.id||h.indexOf(s.id+'-')===0})[0]||all[0];
     var cards=[].slice.call(sec.querySelectorAll('article')),i=cards.findIndex(function(c){return c.id===h});
     last=i<0?last:i;
     all.forEach(function(s){s.classList.toggle('on',s===sec)});root.lang=sec.lang;
-    cards.forEach(function(c,n){c.classList.toggle('on',n===last);c.classList.remove('open')});
+    cards.forEach(function(c,n){c.classList.toggle('on',n===last);c.classList.remove('open','how')});
     [].forEach.call(sec.querySelectorAll('.tabs a'),function(t,n){n===last?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});
     [].forEach.call(d.querySelectorAll('header a'),function(t){
       var c=d.getElementById(t.dataset.lang).querySelectorAll('article')[last];t.hash=c.id;
@@ -60,6 +67,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #2f6fd6;outline-offset:2p
   root.classList.add('js');addEventListener('hashchange',show);addEventListener('resize',fit);show();
   d.addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
+    if('how' in b.dataset){b.closest('article').classList.toggle('how');fit();return}
     if('more' in b.dataset){b.closest('article').classList.toggle('open');fit();return}
     if(!b.dataset.msg||!navigator.clipboard)return;
     navigator.clipboard.writeText(b.dataset.msg).then(function(){var t=b.textContent;if(t===b.dataset.done)return;b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},2000)});
