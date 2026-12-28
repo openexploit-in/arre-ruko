@@ -6,7 +6,7 @@ REPO = "https://github.com/openexploit-in/arre-ruko"
 CHECKED = {"hi": "28 दिसंबर 2026", "hl": "28 December 2026", "en": "28 December 2026"}
 ROOT = pathlib.Path(__file__).parent
 ORDER = ["2026-12-27-digital-arrest", "2026-03-17-challan-apk", "fake-helpline"]
-LANGS = [("hi", "Hindi", "हिंदी", "hi"), ("hl", "Hinglish", "Hinglish", "hi-Latn"), ("en", "English", "English", "en")]
+LANGS = [("hl", "Hinglish", "Hinglish", "hi-Latn"), ("hi", "Hindi", "हिंदी", "hi"), ("en", "English", "English", "en")]
 UI = {
     "hi": dict(tag="यह ठगी है क्या? अब क्या करें?", intro="ठगी के आम तरीके, आसान भाषा में। पढ़ें, और घरवालों को WhatsApp पर भेजें।", help="पैसे चले गए? तुरंत 1930 पर कॉल करें", send="WhatsApp पर भेजें", copy="कॉपी करें", done="कॉपी हो गया",
                foot="यह सरकारी वेबसाइट नहीं है। हर जानकारी सरकारी स्रोत से ली गई है, जिसका लिंक साथ में है। जाँच की तारीख: {d}।", err="गलती दिखी? बताएँ"),
