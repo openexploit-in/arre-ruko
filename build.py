@@ -3,6 +3,8 @@ import html, pathlib, re, sys, urllib.parse
 
 NAME = "Arre Ruko"
 REPO = "https://github.com/openexploit-in/arre-ruko"
+PAGE = "https://openexploit-in.github.io/arre-ruko/"
+ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>'
 ROOT = pathlib.Path(__file__).parent
 LANGS = [("hl", "Hinglish", "Hinglish", "hi-Latn"), ("hi", "Hindi", "हिंदी", "hi"), ("en", "English", "English", "en")]
 SCAMS = [
@@ -11,11 +13,11 @@ SCAMS = [
     ("customer-care", "fake-helpline", {"hl": "Customer care number", "hi": "कस्टमर केयर नंबर", "en": "Customer care number"}),
 ]
 UI = {
-    "hl": dict(pick="Kaunsi thagi?", help="Paise chale gaye? 1930 par call karein", send="WhatsApp par bhejein", copy="Copy karein", done="Copy ho gaya", back="Wapas", how="Yeh thagi kaise hoti hai?",
+    "hl": dict(pick="Kaunsi thagi?", help="Paise chale gaye? 1930 par call karein", send="WhatsApp par bhejein", share="Share karein", copy="Link copy karein", done="Copy ho gaya", back="Wapas", how="Yeh thagi kaise hoti hai?",
                foot="Sarkari website nahi. Check: 28 Dec 2026.", err="Galti batayein"),
-    "hi": dict(pick="कौन सी ठगी?", help="पैसे चले गए? 1930 पर कॉल करें", send="WhatsApp पर भेजें", copy="कॉपी करें", done="कॉपी हो गया", back="वापस", how="यह ठगी कैसे होती है?",
+    "hi": dict(pick="कौन सी ठगी?", help="पैसे चले गए? 1930 पर कॉल करें", send="WhatsApp पर भेजें", share="शेयर करें", copy="लिंक कॉपी करें", done="कॉपी हो गया", back="वापस", how="यह ठगी कैसे होती है?",
                foot="सरकारी वेबसाइट नहीं। जाँच: 28 दिसंबर 2026।", err="गलती बताएँ"),
-    "en": dict(pick="Which scam?", help="Money already gone? Call 1930", send="Send on WhatsApp", copy="Copy", done="Copied", back="Back", how="How does this scam work?",
+    "en": dict(pick="Which scam?", help="Money already gone? Call 1930", send="Send on WhatsApp", share="Share", copy="Copy link", done="Copied", back="Back", how="How does this scam work?",
                foot="Not a government site. Checked 28 Dec 2026.", err="Report a mistake"),
 }
 
@@ -46,7 +48,7 @@ def card(code, slug, msg, ui):
     share = "https://wa.me/?text=" + urllib.parse.quote(msg)
     return (f'<article id="{code}-{slug}"><h2>{html.escape(title)}</h2><div class="main">{main}</div>{extra}<p class="src">{inline(source)}</p>'
             f'<div class="act{" two" if more else ""}"><a class="wa" href="{share}" rel="noopener">{ui["send"]}</a>{more}'
-            f'<button type="button" class="copy" data-msg="{html.escape(msg, quote=True)}" data-done="{ui["done"]}">{ui["copy"]}</button></div></article>')
+            f'<button type="button" class="share" data-share="{html.escape(title, quote=True)}" aria-label="{ui["share"]}" title="{ui["share"]}">{ICON}</button></div></article>')
 
 
 def build(out):
@@ -60,9 +62,11 @@ def build(out):
             cards.append(card(code, slug, m[1], ui))
             tabs.append(f'<a href="#{code}-{slug}">{label[code]}</a>')
         parts.append(f'<section id="{code}" lang="{tag}"><nav class="tabs" aria-label="{ui["pick"]}">{"".join(tabs)}</nav>{"".join(cards)}'
-                     f'<a class="help" href="tel:1930">{ui["help"]}</a><footer>{ui["foot"]} <a href="{REPO}/issues" rel="noopener">{ui["err"]}</a></footer></section>')
+                     f'<a class="help" href="tel:1930">{ui["help"]}</a><footer>{ui["foot"]} <a href="{REPO}/issues" rel="noopener">{ui["err"]}</a></footer>'
+                     f'<dialog><p><strong>{ui["share"]}</strong></p><a data-to="https://www.facebook.com/sharer/sharer.php?u=URL">Facebook</a><a data-to="https://x.com/intent/post?text=TEXT&amp;url=URL">X</a>'
+                     f'<a data-to="https://t.me/share/url?url=URL&amp;text=TEXT">Telegram</a><button type="button" data-copy data-done="{ui["done"]}">{ui["copy"]}</button><button type="button" data-close>{ui["back"]}</button></dialog></section>')
     nav = "".join(f'<a href="#{c}" data-lang="{c}" lang="{t}">{l}</a>' for c, _, l, t in LANGS)
-    page = (ROOT / "template.html").read_text().replace("{{NAME}}", html.escape(NAME)).replace("{{NAV}}", nav).replace("{{BODY}}", "".join(parts))
+    page = (ROOT / "template.html").read_text().replace("{{NAME}}", html.escape(NAME)).replace("{{NAV}}", nav).replace("{{PAGE}}", PAGE).replace("{{BODY}}", "".join(parts))
     (ROOT / "docs" / out).write_text(page)
     print(out, len(page), "characters")
 

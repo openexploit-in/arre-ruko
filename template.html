@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{NAME}}: thagi se bachein, aasan bhasha mein</title>
 <meta name="description" content="Digital arrest, nakli challan app, nakli customer care number: kya karein, Hinglish, Hindi aur English mein.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{NAME}}">
+<meta property="og:title" content="{{NAME}}: yeh thagi hai kya?">
+<meta property="og:description" content="Aam thagi ke tareeke, aur ab kya karein. Hinglish, Hindi aur English mein.">
+<meta property="og:url" content="{{PAGE}}">
 <meta name="referrer" content="no-referrer">
 <style>
 :root{--bg:#faf8f4;--card:#fff;--ink:#1c1b19;--soft:#5d5952;--line:#d9d3c7;--red:#b3261e;--green:#0b6b3a;color-scheme:light dark}
@@ -35,7 +40,11 @@ button{flex:1;background:transparent;color:var(--ink);border:1px solid var(--sof
 .tight .src{display:none}.tight .how .src{display:block}
 .tight .ask{min-height:36px;padding:4px 10px;margin-bottom:0}.tight article{padding:.55rem .7rem;margin:.4rem 0}.tight h2{font-size:1.12rem}.tight header{padding-top:.3rem;padding-bottom:.35rem}
 .open .q{display:none}
-@media(max-width:520px){.two .copy{display:none}.two .q{flex:1.6}.act .wa,.act button{padding:6px}}
+@media(max-width:520px){.two .q{flex:1.6}.act .wa,.act button{padding:6px}}
+.act .share{flex:0 0 48px;display:flex;align-items:center;justify-content:center;padding:0}
+dialog{width:min(320px,88vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:1rem}
+dialog::backdrop{background:#0009}
+dialog a,dialog button{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;border:1px solid var(--soft);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
 .help{display:flex;align-items:center;justify-content:center;min-height:46px;background:var(--red);color:#fff;text-align:center;font-weight:700;padding:6px 10px;border-radius:12px;text-decoration:none}
 footer{color:var(--soft);font-size:12px;line-height:1.4;padding:.35rem 0;text-align:center}
 .js section,.js article,.js .after{display:none}
@@ -71,8 +80,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #2f6fd6;outline-offset:2p
     var b=e.target.closest('button');if(!b)return;
     if('how' in b.dataset){b.closest('article').classList.toggle('how');fit();return}
     if('more' in b.dataset){b.closest('article').classList.toggle('open');fit();return}
-    if(!b.dataset.msg||!navigator.clipboard)return;
-    navigator.clipboard.writeText(b.dataset.msg).then(function(){var t=b.textContent;if(t===b.dataset.done)return;b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},2000)});
+    var box=d.querySelector('section.on dialog');
+    if('close' in b.dataset){box.close();return}
+    var art=d.querySelector('section.on article.on'),title=art.querySelector('[data-share]').dataset.share,url=location.href.split('#')[0]+'#'+art.id;
+    if('share' in b.dataset){
+      if(navigator.share){navigator.share({title:title,text:title,url:url}).catch(function(){});return}
+      [].forEach.call(box.querySelectorAll('a'),function(a){a.href=a.dataset.to.replace('URL',encodeURIComponent(url)).replace('TEXT',encodeURIComponent(title));a.target='_blank';a.rel='noopener'});
+      box.showModal();return}
+    if('copy' in b.dataset&&navigator.clipboard)navigator.clipboard.writeText(title+'\n'+url).then(function(){var t=b.textContent;if(t===b.dataset.done)return;b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},2000)});
   });
 })();
 </script>
