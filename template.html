@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAME}}: ठगी से बचें, आसान भाषा में</title>
+<meta name="description" content="Digital arrest, नकली चालान ऐप, नकली कस्टमर केयर नंबर: क्या करें, हिंदी, Hinglish और English में।">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1c1b19;--soft:#5d5952;--line:#e3ded4;--red:#b3261e;--green:#0b6b3a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#171614;--card:#211f1c;--ink:#f1eee8;--soft:#b8b2a7;--line:#3a3732;--red:#c6372e;--green:#137a46}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif}
+main,header{max-width:680px;margin:auto;padding:0 18px}
+header{padding-top:22px}
+h1{font-size:30px;line-height:1.3;margin:0 0 12px}
+nav{display:flex;gap:8px}
+nav a{flex:1;text-align:center;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
+nav a[aria-current]{background:var(--ink);color:var(--bg);font-weight:600}
+.tag{font-size:23px;font-weight:700;margin:22px 0 4px;line-height:1.4}
+.intro{margin:0 0 16px;color:var(--soft)}
+.help{display:block;background:var(--red);color:#fff;text-align:center;font-weight:700;padding:14px;border-radius:12px;text-decoration:none}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0;overflow-wrap:anywhere}
+h2{font-size:23px;line-height:1.4;margin:0 0 10px}
+p{margin:0 0 12px}ol{margin:0 0 12px;padding-left:28px}li{margin:4px 0}
+article a:not(.wa),footer a{color:inherit}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.wa,button{flex:1 1 160px;font:inherit;font-weight:600;padding:12px;border-radius:10px;text-align:center;text-decoration:none;cursor:pointer}
+.wa{background:var(--green);color:#fff;border:1px solid var(--green)}
+button{background:transparent;color:var(--ink);border:1px solid var(--soft)}
+footer{color:var(--soft);font-size:16px;padding:6px 0 40px}
+.js section{display:none}.js section.on{display:block}
+a:focus-visible,button:focus-visible{outline:3px solid #2f6fd6;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>{{NAME}}</h1><nav>{{NAV}}</nav></header>
+<main>{{BODY}}</main>
+<script>
+(function(){
+  var d=document,all=[].slice.call(d.querySelectorAll('section')),tabs=[].slice.call(d.querySelectorAll('nav a'));
+  function show(){
+    var id=location.hash.slice(1);
+    if(!all.some(function(s){return s.id===id}))id='hi';
+    all.forEach(function(s){s.classList.toggle('on',s.id===id);if(s.id===id)d.documentElement.lang=s.lang});
+    tabs.forEach(function(t){if(t.hash==='#'+id)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});
+    scrollTo(0,0);
+  }
+  d.documentElement.classList.add('js');addEventListener('hashchange',show);show();
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-msg]');if(!b||!navigator.clipboard)return;
+    navigator.clipboard.writeText(b.dataset.msg).then(function(){var t=b.textContent;if(t===b.dataset.done)return;b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},2000)});
+  });
+})();
+</script>
+</body>
+</html>
