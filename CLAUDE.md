@@ -17,7 +17,7 @@ Read `PLAN.md` for where it stands and what comes next.
 - Three languages, Hinglish is the default and comes first.
 - **No scrolling:** one scam per screen on phones and laptops.
 - **Look: "phone pictures"** (picked 2026-12-30 over a road sign and a drawn aunty). Each scam opens with a drawing of what shows up on the phone, "Ruko!" stamped on it. The first screen asks "Phone par kya dikha?". The earlier plain grey-box page was disliked: don't drift back to it.
-- A WhatsApp button and a share button on every scam; the red 1930 button on every screen. The share button sends a picture of the scam (owner's ask, 2026-12-30), drawn on the reader's device in the open language (`drawing()` in `template.html`), with title and link as caption; the WhatsApp button sends the full text.
+- A WhatsApp button and a share button on every scam; the red 1930 button on every screen. The share button sends a picture of the scam (owner's ask, 2026-12-30), drawn on the reader's device in the open language (`drawing()` in `template.html`), with a short caption (`caption()` in `build.py`: title, the 1930 line, "Apne ghar walon ko bhi bhejein", link). A scam that needs more first aid than calling 1930 gets its own line (`LOST`; challan does, owner's yes 2026-12-30); the WhatsApp button sends the full text.
 - No ads, no tracking, no login, nothing loaded from other sites.
 
 ## Rules for content
