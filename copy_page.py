@@ -1,5 +1,7 @@
-"""Builds docs/copy.html: the channel's texts with a copy button each, for posting from the phone. Run: python3 copy_page.py"""
+"""Builds docs/copy.html (the channel's texts with a copy button each, for posting from the phone) and CHANNEL.md (the same texts). Run: python3 copy_page.py"""
 import html, pathlib, re
+
+from build import PAGE, UI, caption
 
 ROOT = pathlib.Path(__file__).resolve().parent
 ABOUT = """Thagi se bachne ke aasan message, family ko forward karne ke liye. Hinglish, Hindi aur English mein. Har message ke saath sarkari source.
@@ -11,15 +13,16 @@ https://openexploit-in.github.io/arre-ruko/"""
 POSTS = [("Post 1: police video call", "2026-12-27-digital-arrest", "digital-arrest"), ("Post 2: challan file", "2026-03-17-challan-apk", "challan"), ("Post 3: customer care number", "fake-helpline", "customer-care")]
 
 
-def message(name):
-    return re.search(r"^## Hinglish\n\n```\n(.*?)\n```", (ROOT / "messages" / f"{name}.md").read_text(encoding="utf-8"), re.S | re.M)[1]
+def post(name, slug):
+    title = re.search(r"^## Hinglish\n\n```\n(.*?)\n", (ROOT / "messages" / f"{name}.md").read_text(encoding="utf-8"), re.S | re.M)[1]
+    return caption(re.sub(r"[*🚫]", "", title).strip(), UI["hl"]) + f"{PAGE}#hl-{slug}"
 
 
 def picture(slug):
     return f'<p>1. Press and hold the picture to save it. 2. Copy the text for the caption.</p><img class="post" src="post-{slug}.png" alt="">' if slug else ""
 
 
-texts = [("Channel description", ABOUT, None)] + [(label, message(name), slug) for label, name, slug in POSTS]
+texts = [("Channel description", ABOUT, None)] + [(label, post(name, slug), slug) for label, name, slug in POSTS]
 blocks = "".join(f'<section><h2>{html.escape(t)}</h2>{picture(slug)}<button type="button">Copy</button><textarea readonly rows="7">{html.escape(b)}</textarea></section>' for t, b, slug in texts)
 (ROOT / "docs" / "copy.html").write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Arre Ruko: copy</title>
@@ -35,3 +38,8 @@ document.addEventListener('click',function(e){{
 }});
 </script></body></html>
 """, encoding="utf-8")
+
+notes = f"# WhatsApp Channel: texts to paste\n\nMade by `copy_page.py`. Photo: [channel.png]({PAGE}channel.png)\n\nOne post a day, in this order: the picture (drawn by `post_images.py`) with this short caption.\n"
+for t, b, slug in [("Channel name", "Arre Ruko", None)] + texts:
+    notes += f"\n## {t}\n\n" + (f"Picture: [post-{slug}.png]({PAGE}post-{slug}.png)\n\n" if slug else "") + f"```\n{b}\n```\n"
+(ROOT / "CHANNEL.md").write_text(notes, encoding="utf-8")

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arre Ruko: thagi se bachein, aasan bhasha mein</title>
+<meta name="description" content="Digital arrest, nakli challan app, nakli customer care number: kya karein, Hinglish, Hindi aur English mein.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arre Ruko">
+<meta property="og:title" content="Arre Ruko: yeh thagi hai kya?">
+<meta property="og:description" content="Aam thagi ke tareeke, aur ab kya karein. Hinglish, Hindi aur English mein.">
+<meta property="og:url" content="https://openexploit-in.github.io/arre-ruko/">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#fff8ea">
+<style>
+:root{--bg:#fff8ea;--ink:#24160e;--soft:#5f4a3c;--line:#d9c6a8;--red:#c01920;--green:#0b6b3a;color-scheme:only light}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.45 system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+/* not :lang(hi), which also matches hi-Latn and every element inside */
+section[lang=hi]{line-height:1.5}
+a{color:inherit}h1,h2,p,ol{margin:0}
+button,.wa,.help{font:inherit;font-weight:700;line-height:1.2;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #1550b0;outline-offset:2px}
+svg{display:block}
+
+/* top bar: the hand (home) turns into an arrow (inside a scam) */
+header{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;max-width:640px;margin:0 auto;padding:4px 14px;min-height:52px}
+.brand{display:flex;align-items:center;gap:7px;min-height:44px;text-decoration:none}
+.brand svg{width:38px;height:38px;flex:none}
+h1{font-size:18px;line-height:1;font-weight:900;letter-spacing:-.01em}
+h1 span{display:block}
+.brand .arrow,.brand b{display:none}
+.inside .brand .hand{display:none}.inside .brand .arrow{display:block}
+header nav{display:flex;gap:2px}
+header nav a{display:flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;padding:0 7px;border-radius:12px;font-size:16px;line-height:1.2;text-decoration:none}
+header nav a[aria-current]{background:var(--ink);color:#fff;font-weight:700}
+
+main{flex:1;display:flex;flex-direction:column;width:100%;max-width:640px;margin:0 auto}
+section{display:flex;flex-direction:column;flex:1}
+.js section,.js article,.js .home{display:none}
+.js section.on{display:flex}
+
+/* one colour per scam, the same on the home tile and inside */
+.digital-arrest{--tint:#ffbf3f}.challan{--tint:#86d6bd}.customer-care{--tint:#96caf5}
+.pic{position:relative;display:block;overflow:hidden;container-type:size}
+.phone{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:var(--w);height:min(100%,calc(var(--w)*1.6667));font-family:system-ui,"Noto Sans Devanagari",sans-serif}
+
+/* home */
+.home{flex:1;flex-direction:column;padding:2px 14px 0}
+.js .home.on,.home{display:flex}
+.js .home:not(.on){display:none}
+.home h2{font-size:1.4rem;line-height:1.3;font-weight:800;margin-bottom:8px}
+.tiles{flex:1;display:grid;grid-auto-rows:minmax(88px,1fr);gap:10px}
+.tile{display:grid;grid-template-columns:136px 1fr;background:var(--tint);border-radius:20px;overflow:hidden;text-decoration:none}
+.tile .pic{--w:104px;margin-top:10px}
+.name{align-self:center;padding:6px 40px 6px 6px;font-size:1.3rem;line-height:1.3;font-weight:800;position:relative}
+.name::after{content:"";position:absolute;right:20px;top:50%;width:12px;height:12px;border:solid var(--ink);border-width:4px 4px 0 0;transform:translateY(-50%) rotate(45deg)}
+.tile:active{filter:brightness(.94)}
+
+/* a scam on a phone: coloured band with the picture and title, then the parts */
+article{flex:1;display:grid;grid-template-columns:148px 1fr;grid-template-rows:minmax(auto,var(--cap,1fr)) var(--rest,auto)}
+.js article.on{display:grid}
+article::before{content:"";grid-area:1/1/2/3;background:var(--tint)}
+article .pic{grid-area:1/1/2/2;--w:110px;margin-top:8px;min-height:120px}
+article h2{grid-area:1/2/2/3;align-self:center;padding:8px 12px 8px 0;font-size:1.2rem;line-height:1.3;font-weight:800;overflow-wrap:break-word;min-width:0}
+section[lang=hi] h2{line-height:1.38}
+.body{grid-area:2/1/3/3;display:flex;flex-direction:column;padding:8px 14px 0;min-width:0;overflow-wrap:break-word}
+.stamp{position:absolute;left:52%;bottom:2px;transform:translateX(-50%) rotate(-9deg);background:var(--red);color:#fff;border:3px solid #fff;outline:4px solid var(--red);border-radius:7px;padding:.02em .32em;font-size:18px;line-height:1.25;font-weight:900;white-space:nowrap;animation:land .38s .25s cubic-bezier(.2,.9,.3,1.2) backwards}
+@keyframes land{from{opacity:0;transform:translateX(-50%) rotate(8deg) scale(2.4)}}
+@media(prefers-reduced-motion:reduce){.stamp{animation:none}}
+.big article{grid-template-columns:1fr;grid-template-rows:minmax(auto,var(--cap,1fr)) auto var(--rest,auto)}
+.big article::before{grid-area:1/1/3/2}
+.big article .pic{grid-area:1/1/2/2;--w:196px;min-height:207px}
+.big article h2{grid-area:2/1/3/2;padding:10px 14px;background:var(--tint);font-size:1.3rem;z-index:1}
+.big .body{grid-area:3/1/4/2}
+.big .stamp{font-size:30px;left:50%;bottom:6px}
+.bare article .pic{display:none}
+.bare article,.bare.slim article{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.bare article::before{grid-area:1/1/2/2}
+.bare article h2,.bare.slim article h2{grid-area:1/1/2/2;padding:8px 14px}
+.bare .body{grid-area:2/1/3/2}
+
+/* the shortest phones: same picture and same text size, less air */
+@media(max-width:899px){
+.slim header{min-height:46px;padding-top:1px;padding-bottom:1px}
+.slim article{grid-template-columns:114px 1fr}
+.slim article .pic{--w:96px;margin-top:6px;min-height:98px}
+.slim article h2{font-size:1.15rem;line-height:1.28;padding:5px 10px 5px 0}
+.slim .stamp{font-size:17px}
+.slim .body{padding-top:5px}.slim .tabs{margin-bottom:4px}.slim li{margin-top:0}
+.slim .act{padding-top:5px}.slim .base{padding-top:5px;padding-bottom:5px}
+.slim .wa,.slim .help{min-height:44px}
+}
+/* a taller picture gets a bigger phone and stamp; the stamp stays below the face, the file name and the number */
+@supports(width:1cqh){
+.tile .pic{--w:clamp(100px,85cqh,122px)}
+article .pic{--w:clamp(110px,60cqh,128px)}
+.stamp{font-size:clamp(18px,13cqh,26px)}
+.big .stamp{font-size:clamp(30px,13cqh,42px)}
+}
+
+.tabs{display:none;gap:6px;margin-bottom:8px}
+.js .tabs{display:flex}
+.tabs button{flex:1 1 auto;min-width:0;min-height:44px;padding:3px 7px;border:2px solid #947d60;border-radius:12px;background:#fff;color:var(--ink);font-size:16px;line-height:1.2}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.js .how,.js .steps,.js .after,.js .src{display:none}
+.js [data-part=steps] .steps,.js [data-part=how] .how,.js [data-part=how] .src,.js [data-part=after] .after,
+.all .how,.all .steps,.all .after,.all .src{display:block}
+ol{list-style:none;padding:0;counter-reset:n}
+li{counter-increment:n;position:relative;padding-left:1.85em;margin-top:.2em}
+li::before{content:counter(n);position:absolute;left:0;top:.08em;width:1.35em;height:1.35em;line-height:1.35;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;text-align:center}
+.src{font-size:.82rem;color:var(--soft);margin-top:.4rem}
+.src a,footer a{display:inline-flex;align-items:center;min-height:44px}
+.act{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.wa{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 10px;border-radius:14px;background:var(--green);color:#fff;text-align:center;text-decoration:none}
+.share{flex:0 0 56px;display:flex;align-items:center;justify-content:center;padding:0;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+.base{padding:8px 14px 6px}
+.help{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:4px 10px;border-radius:14px;background:var(--red);color:#fff;text-align:center;text-decoration:none}
+.help svg{flex:none}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--soft);font-size:.82rem;line-height:1.3}
+footer a{flex:none}
+.nofoot footer{display:none}
+
+dialog{width:min(340px,90vw);background:#fff;color:var(--ink);border:0;border-radius:20px;padding:1rem}
+dialog a[hidden]{display:none}
+dialog::backdrop{background:#24160eb3}
+dialog a,dialog button{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:8px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700}
+
+/* laptop: the phone on the left, the whole answer on the right */
+@media(min-width:900px){
+header,main{max-width:1240px}
+header{padding:6px 24px;min-height:60px}
+h1{font-size:26px}h1 span{display:inline}
+.inside .brand b{display:block;padding-right:14px;margin-right:7px;border-right:2px solid var(--line);font-size:18px}
+header nav{gap:6px}header nav a{padding:0 14px;font-size:17px}
+.home{padding:0 24px}
+.home h2{font-size:1.8rem;text-align:center}
+.tiles{grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(300px,1fr);gap:20px}
+.tile{grid-template-columns:1fr;grid-template-rows:1fr auto;border-radius:26px}
+.tile .pic{--w:236px;margin-top:20px}
+.name{padding:14px 44px;text-align:center;font-size:1.35rem;background:var(--tint);z-index:1}
+article,.big article,.bare article{grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto 1fr;column-gap:32px;padding:0 24px}
+article::before,.big article::before,.bare article::before{grid-area:1/1/3/2;border-radius:26px}
+article .pic,.big article .pic,.bare article .pic{display:block;grid-area:1/1/3/2;--w:282px;margin-top:20px;min-height:0}
+article h2,.big article h2,.bare article h2{grid-area:1/2/2/3;padding:0 0 .35rem;background:none;font-size:1.6rem;line-height:1.28}
+.body,.big .body,.bare .body{grid-area:2/2/3/3;padding:0}
+.body .act{padding-top:10px}
+.stamp,.big .stamp{left:50%;font-size:72px;bottom:86px;border-width:5px;outline-width:7px;border-radius:12px}
+@supports(width:1cqh){
+.tile .pic{--w:clamp(236px,60cqh,330px)}
+article .pic,.big article .pic,.bare article .pic{--w:clamp(282px,57cqh,360px)}
+.stamp,.big .stamp{font-size:clamp(72px,14.6cqh,90px);bottom:clamp(86px,17cqh,130px)}
+}
+.all .tabs{display:none}
+.all .steps{margin-top:.55rem}
+.all .after{margin-top:.6rem;padding:.45rem .8rem;border-left:7px solid var(--red);background:#fff;border-radius:6px 14px 14px 6px}
+.src{margin-top:.2rem}
+.base{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;column-gap:32px;padding:10px 24px 12px}
+.help{grid-area:1/2;min-height:50px}
+footer{grid-area:1/1;justify-content:flex-start;flex-wrap:wrap;gap:0 12px}
+}
+</style>
+</head>
+<body>
+<!-- The drawings, once. Key parts sit in the top half, because small screens show only that half. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<path id="p-call" fill="currentColor" d="M6.6 2.5 9.8 2.5 11.3 7.6 8.9 9.4C9.9 11.9 12.1 14.1 14.6 15.1L16.4 12.7 21.5 14.2 21.5 17.4C21.5 19.8 19.8 21.5 17.4 21.5 9.4 20.9 3.1 14.6 2.5 6.6 2.5 4.2 4.2 2.5 6.6 2.5Z"/>
+<g id="p-hand"><path fill="#c01920" d="M15 2H33L46 15V33L33 46H15L2 33V15Z"/><g fill="#fff"><rect x="13" y="15" width="4.6" height="17" rx="2.3"/><rect x="18.4" y="11" width="4.6" height="20" rx="2.3"/><rect x="23.8" y="10" width="4.6" height="20" rx="2.3"/><rect x="29.2" y="13" width="4.6" height="18" rx="2.3"/><rect x="13" y="25" width="20.8" height="14" rx="6"/></g><path d="M31.5 34 38 26.5" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></g>
+<g id="p-arrow"><circle cx="24" cy="24" r="22" fill="#24160e"/><path d="M35 24H14M23 14 13 24 23 34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="p-body"><rect x="4" y="4" width="232" height="394" rx="32" fill="#24160e"/></g>
+
+<g id="p-digital-arrest"><use href="#p-body"/>
+<rect x="14" y="14" width="212" height="374" rx="23" fill="#3e5a8c"/>
+<g fill="#6e8abb"><rect x="26" y="78" width="26" height="70" rx="4"/><rect x="188" y="78" width="26" height="70" rx="4"/></g>
+<path fill="#b8934f" d="M36 312V244Q36 206 82 198L120 212 158 198Q204 206 204 244V312Z"/>
+<rect x="104" y="172" width="32" height="48" rx="8" fill="#9c6239"/>
+<path fill="#8a6a34" d="M100 190 120 214 104 228 84 198ZM140 190 120 214 136 228 156 198Z"/>
+<g fill="#4f3218"><rect x="46" y="212" width="28" height="9" rx="4"/><rect x="166" y="212" width="28" height="9" rx="4"/><circle cx="120" cy="240" r="4"/><circle cx="120" cy="262" r="4"/><circle cx="120" cy="284" r="4"/></g>
+<g fill="#a96d42"><circle cx="81" cy="146" r="9"/><circle cx="159" cy="146" r="9"/></g>
+<ellipse cx="120" cy="146" rx="39" ry="42" fill="#bd8052"/>
+<path d="M94 135 112 141M146 135 128 141" stroke="#24160e" stroke-width="5" stroke-linecap="round"/>
+<g fill="#24160e"><circle cx="105" cy="149" r="4.5"/><circle cx="135" cy="149" r="4.5"/><path d="M95 168Q107 156 120 162 133 156 145 168 132 172 120 168 108 172 95 168Z"/></g>
+<path d="M110 179Q120 173 130 179" fill="none" stroke="#6d2b20" stroke-width="4" stroke-linecap="round"/>
+<path fill="#c9a45c" d="M78 110 64 88Q82 68 120 68 158 68 176 88L162 110Z"/>
+<rect x="78" y="106" width="84" height="12" fill="#4f3218"/>
+<path fill="#24160e" d="M76 117H164Q156 132 120 132 84 132 76 117Z"/>
+<circle cx="120" cy="91" r="13" fill="#fff"/><text x="120" y="98" font-size="20" font-weight="900" fill="#c01920" text-anchor="middle">?</text>
+<path fill="#fff" d="M44 26H196A10 10 0 0 1 206 36V50A10 10 0 0 1 196 60H186L190 72 172 60H44A10 10 0 0 1 34 50V36A10 10 0 0 1 44 26Z"/>
+<path fill="#22345a" d="M14 312H226V365A23 23 0 0 1 203 388H37A23 23 0 0 1 14 365Z"/>
+<g fill="#5b7099"><circle cx="62" cy="350" r="21"/><circle cx="178" cy="350" r="21"/></g>
+<rect x="57" y="338" width="10" height="16" rx="5" fill="#fff"/><path d="M52 349Q52 359 62 359 72 359 72 349M62 359V363" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<g fill="#fff"><rect x="166" y="342" width="16" height="16" rx="3"/><path d="M184 348 191 343V357L184 352Z"/></g>
+<circle cx="120" cy="350" r="27" fill="#d9252c"/><path d="M104 355Q104 343 120 343 136 343 136 355L127 356V350H113V356Z" fill="#fff"/>
+</g>
+
+<g id="p-challan"><use href="#p-body"/>
+<rect x="14" y="14" width="212" height="374" rx="23" fill="#f3e6d3"/>
+<path fill="#6a3f98" d="M37 14H203A23 23 0 0 1 226 37V60H14V37A23 23 0 0 1 37 14Z"/>
+<circle cx="44" cy="38" r="15" fill="#fff"/><text x="44" y="45" font-size="20" font-weight="900" fill="#6a3f98" text-anchor="middle">?</text>
+<g fill="#cdb6e6"><rect x="68" y="28" width="96" height="9" rx="4.5"/><rect x="68" y="43" width="58" height="6" rx="3"/></g>
+<rect x="24" y="70" width="194" height="122" rx="14" fill="#fff"/>
+<rect x="31" y="77" width="180" height="60" rx="9" fill="#fbdcd9"/>
+<path fill="#c01920" d="M40 84H60L72 96V130H40Z"/><path fill="#f0a29d" d="M60 84 72 96H60Z"/>
+<g fill="#fff"><rect x="46" y="103" width="20" height="4"/><rect x="46" y="111" width="20" height="4"/><rect x="46" y="119" width="13" height="4"/></g>
+<g font-size="19.5" font-weight="800" fill="#24160e"><text x="82" y="103">RTO</text><text x="82" y="126">Challan.apk</text></g>
+<circle cx="120" cy="238" r="28" fill="#6a3f98"/><path d="M120 224V248M109 238 120 249 131 238" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="342" width="146" height="34" rx="17" fill="#fff"/><rect x="40" y="355" width="70" height="8" rx="4" fill="#d9c6a8"/><circle cx="198" cy="359" r="17" fill="#6a3f98"/><path fill="#fff" d="M191 350 208 359 191 368 194 359Z"/>
+</g>
+
+<g id="p-customer-care"><use href="#p-body"/>
+<rect x="14" y="14" width="212" height="374" rx="23" fill="#fff"/>
+<rect x="25" y="27" width="190" height="36" rx="18" fill="#fff" stroke="#8a7565" stroke-width="2.5"/>
+<circle cx="43" cy="43" r="6.5" fill="none" stroke="#24160e" stroke-width="3"/><path d="M48 48 53 53" stroke="#24160e" stroke-width="3" stroke-linecap="round"/>
+<rect x="24" y="73" width="192" height="96" rx="14" fill="#dcebfb"/>
+<g fill="#1550b0"><path d="M34 96 53 82 72 96Z"/><rect x="37" y="99" width="6" height="15"/><rect x="50" y="99" width="6" height="15"/><rect x="63" y="99" width="6" height="15"/><rect x="34" y="116" width="38" height="5"/></g>
+<g fill="#8fb0da"><rect x="82" y="87" width="118" height="11" rx="5.5"/><rect x="82" y="105" width="78" height="9" rx="4.5"/></g>
+<circle cx="48" cy="146" r="15" fill="#0b6b3a"/><svg x="39" y="137" width="18" height="18" viewBox="0 0 24 24" color="#fff"><use href="#p-call"/></svg>
+<text x="70" y="154" font-size="21" font-weight="800" fill="#24160e" textLength="138" lengthAdjust="spacingAndGlyphs">XXXXX XXXXX</text>
+<g fill="#e4d9ca"><rect x="26" y="186" width="150" height="12" rx="6"/><rect x="26" y="206" width="186" height="9" rx="4.5"/><rect x="26" y="222" width="120" height="9" rx="4.5"/><rect x="26" y="254" width="130" height="12" rx="6"/><rect x="26" y="274" width="186" height="9" rx="4.5"/><rect x="26" y="290" width="150" height="9" rx="4.5"/><rect x="26" y="322" width="142" height="12" rx="6"/><rect x="26" y="342" width="186" height="9" rx="4.5"/></g>
+</g>
+</defs></svg>
+<header><a class="brand" href="#hl"><svg class="hand" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-hand"/></svg><svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-arrow"/></svg><b></b><h1 aria-label="Arre Ruko"><span>Arre </span><span>Ruko</span></h1></a><nav aria-label="Language"><a href="#hl" data-lang="hl" lang="hi-Latn">Hinglish</a><a href="#hi" data-lang="hi" lang="hi">हिंदी</a><a href="#en" data-lang="en" lang="en">English</a></nav></header>
+<main><section id="hl" lang="hi-Latn" data-back="Wapas" data-note="Sarkari website nahi"><div class="home"><h2>Phone par kya dikha?</h2><div class="tiles"><a class="tile digital-arrest" href="#hl-digital-arrest"><span class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-digital-arrest"/><text x="120" y="48" font-size="18" fill="#24160e" font-weight="700" text-anchor="middle">“Digital arrest”</text></svg></span><span class="name">Police ki video call</span></a><a class="tile challan" href="#hl-challan"><span class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-challan"/><text x="34" y="158" font-size="17" fill="#24160e" font-weight="500" text-anchor="start">Aapka challan</text><text x="34" y="179" font-size="17" fill="#24160e" font-weight="500" text-anchor="start">kata hai</text></svg></span><span class="name">Challan ki file</span></a><a class="tile customer-care" href="#hl-customer-care"><span class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-customer-care"/><text x="62" y="51" font-size="18" fill="#24160e" font-weight="500" text-anchor="start">customer care</text></svg></span><span class="name">Customer care number</span></a></div></div><article id="hl-digital-arrest" class="digital-arrest" data-part="steps"><div class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-digital-arrest"/><text x="120" y="48" font-size="18" fill="#24160e" font-weight="700" text-anchor="middle">“Digital arrest”</text></svg><span class="stamp">Ruko!</span></div><h2>Video call par koi arrest nahi kar sakta</h2><div class="body"><div class="tabs"><button type="button" data-part="steps" aria-pressed="true">Kya karein</button><button type="button" data-part="how" aria-pressed="false">Thagi kaise hoti hai</button><button type="button" data-part="after" aria-pressed="false">Paise chale gaye?</button></div><div class="how"><p>Police, CBI ya judge bankar koi video call par daraye aur paise maange, to woh thug hai. Kanoon mein &quot;digital arrest&quot; jaisi koi cheez nahi hai.</p></div><div class="steps"><p><strong>Aisi call aaye to:</strong></p><ol><li>Call kaat dein</li><li>Ghar mein kisi ko batayein</li><li>Paise, OTP ya PIN na dein</li></ol></div><div class="after"><p><strong>Paise chale gaye?</strong> Turant <strong>1930</strong> par call karein.</p></div><p class="src">Bharat Sarkar ki jaankari: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355644" rel="noopener">pib.gov.in</a></p><div class="act"><a class="wa" href="https://wa.me/?text=%2AVideo%20call%20par%20koi%20arrest%20nahi%20kar%20sakta%2A%20%F0%9F%9A%AB%0A%0APolice%2C%20CBI%20ya%20judge%20bankar%20koi%20video%20call%20par%20daraye%20aur%20paise%20maange%2C%20to%20woh%20thug%20hai.%20Kanoon%20mein%20%22digital%20arrest%22%20jaisi%20koi%20cheez%20nahi%20hai.%0A%0A%2AAisi%20call%20aaye%20to%3A%2A%0A1.%20Call%20kaat%20dein%0A2.%20Ghar%20mein%20kisi%20ko%20batayein%0A3.%20Paise%2C%20OTP%20ya%20PIN%20na%20dein%0A%0A%2APaise%20chale%20gaye%3F%2A%20Turant%20%2A1930%2A%20par%20call%20karein.%0A%0ABharat%20Sarkar%20ki%20jaankari%3A%20https%3A//www.pib.gov.in/PressReleasePage.aspx%3FPRID%3D2355644" rel="noopener">WhatsApp par bhejein</a><button type="button" class="share" data-share="Video call par koi arrest nahi kar sakta" data-caption="*Video call par koi arrest nahi kar sakta* 🚫
+
+*Paise chale gaye?* Turant *1930* par call karein.
+
+Apne ghar walon ko bhi bhejein:
+" aria-label="Share karein" title="Share karein"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div></div></article><article id="hl-challan" class="challan" data-part="steps"><div class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-challan"/><text x="34" y="158" font-size="17" fill="#24160e" font-weight="500" text-anchor="start">Aapka challan</text><text x="34" y="179" font-size="17" fill="#24160e" font-weight="500" text-anchor="start">kata hai</text></svg><span class="stamp">Ruko!</span></div><h2>WhatsApp par challan ki file aayi hai? Use na kholein</h2><div class="body"><div class="tabs"><button type="button" data-part="steps" aria-pressed="true">Kya karein</button><button type="button" data-part="how" aria-pressed="false">Thagi kaise hoti hai</button><button type="button" data-part="after" aria-pressed="false">App install ho gaya?</button></div><div class="how"><p>Thug &quot;aapka challan kata hai&quot; likhkar RTO Challan.apk jaisi file ya link bhejte hain. Yeh challan nahi, ek nakli app hai jo aapke OTP aur bank ki jaankari churata hai.</p></div><div class="steps"><p><strong>Aisa message aaye to:</strong></p><ol><li>File ya link na kholein, app install na karein</li><li>Message delete karein, number block karein</li><li>Challan sirf echallan.parivahan.gov.in ya apne state ki traffic police ki website/app par dekhein</li></ol></div><div class="after"><p><strong>App install ho gaya?</strong> Mobile data aur Wi-Fi band karein, aur Settings se challan wala aur har anjaan app hatayein. Asli virus chhupa reh sakta hai, isliye phone check hone tak usmein internet ya bank app na chalayein. Doosre phone se bank ko batayein. Paise gaye hon to turant <strong>1930</strong> par call karein.</p></div><p class="src">CERT-In (Bharat Sarkar): <a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADV01&amp;CACODE=CICA-2026-3492" rel="noopener">cert-in.org.in</a></p><div class="act"><a class="wa" href="https://wa.me/?text=%2AWhatsApp%20par%20challan%20ki%20file%20aayi%20hai%3F%20Use%20na%20kholein%2A%20%F0%9F%9A%AB%0A%0AThug%20%22aapka%20challan%20kata%20hai%22%20likhkar%20RTO%20Challan.apk%20jaisi%20file%20ya%20link%20bhejte%20hain.%20Yeh%20challan%20nahi%2C%20ek%20nakli%20app%20hai%20jo%20aapke%20OTP%20aur%20bank%20ki%20jaankari%20churata%20hai.%0A%0A%2AAisa%20message%20aaye%20to%3A%2A%0A1.%20File%20ya%20link%20na%20kholein%2C%20app%20install%20na%20karein%0A2.%20Message%20delete%20karein%2C%20number%20block%20karein%0A3.%20Challan%20sirf%20echallan.parivahan.gov.in%20ya%20apne%20state%20ki%20traffic%20police%20ki%20website/app%20par%20dekhein%0A%0A%2AApp%20install%20ho%20gaya%3F%2A%20Mobile%20data%20aur%20Wi-Fi%20band%20karein%2C%20aur%20Settings%20se%20challan%20wala%20aur%20har%20anjaan%20app%20hatayein.%20Asli%20virus%20chhupa%20reh%20sakta%20hai%2C%20isliye%20phone%20check%20hone%20tak%20usmein%20internet%20ya%20bank%20app%20na%20chalayein.%20Doosre%20phone%20se%20bank%20ko%20batayein.%20Paise%20gaye%20hon%20to%20turant%20%2A1930%2A%20par%20call%20karein.%0A%0ACERT-In%20%28Bharat%20Sarkar%29%3A%20https%3A//www.cert-in.org.in/s2cMainServlet%3Fpageid%3DPUBADV01%26CACODE%3DCICA-2026-3492" rel="noopener">WhatsApp par bhejein</a><button type="button" class="share" data-share="WhatsApp par challan ki file aayi hai? Use na kholein" data-caption="*WhatsApp par challan ki file aayi hai? Use na kholein* 🚫
+
+*Paise chale gaye?* Turant *1930* par call karein.
+
+Apne ghar walon ko bhi bhejein:
+" aria-label="Share karein" title="Share karein"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div></div></article><article id="hl-customer-care" class="customer-care" data-part="steps"><div class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-customer-care"/><text x="62" y="51" font-size="18" fill="#24160e" font-weight="500" text-anchor="start">customer care</text></svg><span class="stamp">Ruko!</span></div><h2>Google par mila customer care number thug ka ho sakta hai</h2><div class="body"><div class="tabs"><button type="button" data-part="steps" aria-pressed="true">Kya karein</button><button type="button" data-part="how" aria-pressed="false">Thagi kaise hoti hai</button><button type="button" data-part="after" aria-pressed="false">Paise chale gaye?</button></div><div class="how"><p>Thug search mein bank aur companies ke naam se apne number daal dete hain. Aap call karte hain, aur woh &quot;verification&quot; ke bahane card ki jaankari maang lete hain.</p></div><div class="steps"><p><strong>Customer care ko call karna ho to:</strong></p><ol><li>Number sirf bank ya company ki apni website se lein</li><li>Search mein saamne dikhe number par call na karein</li><li>Mobile number jaisa dikhe to call na karein</li><li>Card number, OTP ya PIN kisi ko na batayein</li></ol></div><div class="after"><p><strong>Paise chale gaye?</strong> Turant <strong>1930</strong> par call karein.</p></div><p class="src">RBI ki jaankari (page 10): <a href="https://www.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%20BEAWARE.pdf" rel="noopener">rbi.org.in</a></p><div class="act"><a class="wa" href="https://wa.me/?text=%2AGoogle%20par%20mila%20customer%20care%20number%20thug%20ka%20ho%20sakta%20hai%2A%20%F0%9F%9A%AB%0A%0AThug%20search%20mein%20bank%20aur%20companies%20ke%20naam%20se%20apne%20number%20daal%20dete%20hain.%20Aap%20call%20karte%20hain%2C%20aur%20woh%20%22verification%22%20ke%20bahane%20card%20ki%20jaankari%20maang%20lete%20hain.%0A%0A%2ACustomer%20care%20ko%20call%20karna%20ho%20to%3A%2A%0A1.%20Number%20sirf%20bank%20ya%20company%20ki%20apni%20website%20se%20lein%0A2.%20Search%20mein%20saamne%20dikhe%20number%20par%20call%20na%20karein%0A3.%20Mobile%20number%20jaisa%20dikhe%20to%20call%20na%20karein%0A4.%20Card%20number%2C%20OTP%20ya%20PIN%20kisi%20ko%20na%20batayein%0A%0A%2APaise%20chale%20gaye%3F%2A%20Turant%20%2A1930%2A%20par%20call%20karein.%0A%0ARBI%20ki%20jaankari%20%28page%2010%29%3A%20https%3A//www.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%2520BEAWARE.pdf" rel="noopener">WhatsApp par bhejein</a><button type="button" class="share" data-share="Google par mila customer care number thug ka ho sakta hai" data-caption="*Google par mila customer care number thug ka ho sakta hai* 🚫
+
+*Paise chale gaye?* Turant *1930* par call karein.
+
+Apne ghar walon ko bhi bhejein:
+" aria-label="Share karein" title="Share karein"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div></div></article><div class="base"><a class="help" href="tel:1930"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#p-call"/></svg><span>Paise chale gaye? 1930 par call karein</span></a><footer><span>Sarkari website nahi. Check: 28 Dec 2026.</span> <a href="https://github.com/openexploit-in/arre-ruko/issues" rel="noopener">Galti batayein</a></footer></div><dialog><p><strong>Share karein</strong></p><a data-save download="arre-ruko.png" hidden>Photo save karein</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=URL">Facebook</a><a data-to="https://x.com/intent/post?text=TEXT&amp;url=URL">X</a><a data-to="https://t.me/share/url?url=URL&amp;text=TEXT">Telegram</a><button type="button" data-copy data-done="Copy ho gaya">Link copy karein</button><button type="button" data-close>Wapas</button></dialog></section><section id="hi" lang="hi" data-back="वापस" data-note="सरकारी वेबसाइट नहीं"><div class="home"><h2>फ़ोन पर क्या दिखा?</h2><div class="tiles"><a class="tile digital-arrest" href="#hi-digital-arrest"><span class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-digital-arrest"/><text x="120" y="48" font-size="18" fill="#24160e" font-weight="700" text-anchor="middle">“डिजिटल अरेस्ट”</text></svg></span><span class="name">पुलिस की वीडियो कॉल</span></a><a class="tile challan" href="#hi-challan"><span class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-challan"/><text x="34" y="158" font-size="17" fill="#24160e" font-weight="500" text-anchor="start">आपका चालान</text><text x="34" y="179" font-size="17" fill="#24160e" font-weight="500" text-anchor="start">कटा है</text></svg></span><span class="name">चालान की फ़ाइल</span></a><a class="tile customer-care" href="#hi-customer-care"><span class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-customer-care"/><text x="62" y="51" font-size="18" fill="#24160e" font-weight="500" text-anchor="start">कस्टमर केयर</text></svg></span><span class="name">कस्टमर केयर नंबर</span></a></div></div><article id="hi-digital-arrest" class="digital-arrest" data-part="steps"><div class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-digital-arrest"/><text x="120" y="48" font-size="18" fill="#24160e" font-weight="700" text-anchor="middle">“डिजिटल अरेस्ट”</text></svg><span class="stamp">रुको!</span></div><h2>वीडियो कॉल पर कोई गिरफ़्तार नहीं कर सकता</h2><div class="body"><div class="tabs"><button type="button" data-part="steps" aria-pressed="true">क्या करें</button><button type="button" data-part="how" aria-pressed="false">ठगी कैसे होती है</button><button type="button" data-part="after" aria-pressed="false">पैसे चले गए?</button></div><div class="how"><p>पुलिस, CBI या जज बनकर कोई वीडियो कॉल पर डराए और पैसे माँगे, तो वह ठग है। कानून में &quot;डिजिटल अरेस्ट&quot; जैसी कोई चीज़ नहीं है।</p></div><div class="steps"><p><strong>ऐसी कॉल आए तो:</strong></p><ol><li>कॉल काट दें</li><li>घर में किसी को बताएँ</li><li>पैसे, OTP या PIN न दें</li></ol></div><div class="after"><p><strong>पैसे चले गए?</strong> तुरंत <strong>1930</strong> पर कॉल करें।</p></div><p class="src">भारत सरकार की जानकारी: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355644" rel="noopener">pib.gov.in</a></p><div class="act"><a class="wa" href="https://wa.me/?text=%2A%E0%A4%B5%E0%A5%80%E0%A4%A1%E0%A4%BF%E0%A4%AF%E0%A5%8B%20%E0%A4%95%E0%A5%89%E0%A4%B2%20%E0%A4%AA%E0%A4%B0%20%E0%A4%95%E0%A5%8B%E0%A4%88%20%E0%A4%97%E0%A4%BF%E0%A4%B0%E0%A4%AB%E0%A4%BC%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B0%20%E0%A4%A8%E0%A4%B9%E0%A5%80%E0%A4%82%20%E0%A4%95%E0%A4%B0%20%E0%A4%B8%E0%A4%95%E0%A4%A4%E0%A4%BE%2A%20%F0%9F%9A%AB%0A%0A%E0%A4%AA%E0%A5%81%E0%A4%B2%E0%A4%BF%E0%A4%B8%2C%20CBI%20%E0%A4%AF%E0%A4%BE%20%E0%A4%9C%E0%A4%9C%20%E0%A4%AC%E0%A4%A8%E0%A4%95%E0%A4%B0%20%E0%A4%95%E0%A5%8B%E0%A4%88%20%E0%A4%B5%E0%A5%80%E0%A4%A1%E0%A4%BF%E0%A4%AF%E0%A5%8B%20%E0%A4%95%E0%A5%89%E0%A4%B2%20%E0%A4%AA%E0%A4%B0%20%E0%A4%A1%E0%A4%B0%E0%A4%BE%E0%A4%8F%20%E0%A4%94%E0%A4%B0%20%E0%A4%AA%E0%A5%88%E0%A4%B8%E0%A5%87%20%E0%A4%AE%E0%A4%BE%E0%A4%81%E0%A4%97%E0%A5%87%2C%20%E0%A4%A4%E0%A5%8B%20%E0%A4%B5%E0%A4%B9%20%E0%A4%A0%E0%A4%97%20%E0%A4%B9%E0%A5%88%E0%A5%A4%20%E0%A4%95%E0%A4%BE%E0%A4%A8%E0%A5%82%E0%A4%A8%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%22%E0%A4%A1%E0%A4%BF%E0%A4%9C%E0%A4%BF%E0%A4%9F%E0%A4%B2%20%E0%A4%85%E0%A4%B0%E0%A5%87%E0%A4%B8%E0%A5%8D%E0%A4%9F%22%20%E0%A4%9C%E0%A5%88%E0%A4%B8%E0%A5%80%20%E0%A4%95%E0%A5%8B%E0%A4%88%20%E0%A4%9A%E0%A5%80%E0%A4%9C%E0%A4%BC%20%E0%A4%A8%E0%A4%B9%E0%A5%80%E0%A4%82%20%E0%A4%B9%E0%A5%88%E0%A5%A4%0A%0A%2A%E0%A4%90%E0%A4%B8%E0%A5%80%20%E0%A4%95%E0%A5%89%E0%A4%B2%20%E0%A4%86%E0%A4%8F%20%E0%A4%A4%E0%A5%8B%3A%2A%0A1.%20%E0%A4%95%E0%A5%89%E0%A4%B2%20%E0%A4%95%E0%A4%BE%E0%A4%9F%20%E0%A4%A6%E0%A5%87%E0%A4%82%0A2.%20%E0%A4%98%E0%A4%B0%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%95%E0%A4%BF%E0%A4%B8%E0%A5%80%20%E0%A4%95%E0%A5%8B%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%E0%A4%8F%E0%A4%81%0A3.%20%E0%A4%AA%E0%A5%88%E0%A4%B8%E0%A5%87%2C%20OTP%20%E0%A4%AF%E0%A4%BE%20PIN%20%E0%A4%A8%20%E0%A4%A6%E0%A5%87%E0%A4%82%0A%0A%2A%E0%A4%AA%E0%A5%88%E0%A4%B8%E0%A5%87%20%E0%A4%9A%E0%A4%B2%E0%A5%87%20%E0%A4%97%E0%A4%8F%3F%2A%20%E0%A4%A4%E0%A5%81%E0%A4%B0%E0%A4%82%E0%A4%A4%20%2A1930%2A%20%E0%A4%AA%E0%A4%B0%20%E0%A4%95%E0%A5%89%E0%A4%B2%20%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0A%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%20%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%3A%20https%3A//www.pib.gov.in/PressReleasePage.aspx%3FPRID%3D2355644" rel="noopener">WhatsApp पर भेजें</a><button type="button" class="share" data-share="वीडियो कॉल पर कोई गिरफ़्तार नहीं कर सकता" data-caption="*वीडियो कॉल पर कोई गिरफ़्तार नहीं कर सकता* 🚫
+
+*पैसे चले गए?* तुरंत *1930* पर कॉल करें।
+
+अपने घरवालों को भी भेजें:
+" aria-label="शेयर करें" title="शेयर करें"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div></div></article><article id="hi-challan" class="challan" data-part="steps"><div class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-challan"/><text x="34" y="158" font-size="17" fill="#24160e" font-weight="500" text-anchor="start">आपका चालान</text><text x="34" y="179" font-size="17" fill="#24160e" font-weight="500" text-anchor="start">कटा है</text></svg><span class="stamp">रुको!</span></div><h2>WhatsApp पर चालान की फ़ाइल आई है? उसे न खोलें</h2><div class="body"><div class="tabs"><button type="button" data-part="steps" aria-pressed="true">क्या करें</button><button type="button" data-part="how" aria-pressed="false">ठगी कैसे होती है</button><button type="button" data-part="after" aria-pressed="false">ऐप इंस्टॉल हो गया?</button></div><div class="how"><p>ठग &quot;आपका चालान कटा है&quot; लिखकर RTO Challan.apk जैसी फ़ाइल या लिंक भेजते हैं। यह चालान नहीं, एक नकली ऐप है जो आपके OTP और बैंक की जानकारी चुराता है।</p></div><div class="steps"><p><strong>ऐसा मैसेज आए तो:</strong></p><ol><li>फ़ाइल या लिंक न खोलें, ऐप इंस्टॉल न करें</li><li>मैसेज मिटाएँ, नंबर ब्लॉक करें</li><li>चालान सिर्फ़ echallan.parivahan.gov.in या अपने राज्य की ट्रैफ़िक पुलिस की वेबसाइट/ऐप पर देखें</li></ol></div><div class="after"><p><strong>ऐप इंस्टॉल हो गया?</strong> मोबाइल डेटा और Wi-Fi बंद करें, और Settings से चालान वाला और हर अनजान ऐप हटाएँ। असली वायरस छिपा रह सकता है, इसलिए फ़ोन की जाँच होने तक उसमें इंटरनेट या बैंक ऐप न चलाएँ। दूसरे फ़ोन से बैंक को बताएँ। पैसे गए हों तो तुरंत <strong>1930</strong> पर कॉल करें।</p></div><p class="src">CERT-In (भारत सरकार): <a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADV01&amp;CACODE=CICA-2026-3492" rel="noopener">cert-in.org.in</a></p><div class="act"><a class="wa" href="https://wa.me/?text=%2AWhatsApp%20%E0%A4%AA%E0%A4%B0%20%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%BE%E0%A4%A8%20%E0%A4%95%E0%A5%80%20%E0%A4%AB%E0%A4%BC%E0%A4%BE%E0%A4%87%E0%A4%B2%20%E0%A4%86%E0%A4%88%20%E0%A4%B9%E0%A5%88%3F%20%E0%A4%89%E0%A4%B8%E0%A5%87%20%E0%A4%A8%20%E0%A4%96%E0%A5%8B%E0%A4%B2%E0%A5%87%E0%A4%82%2A%20%F0%9F%9A%AB%0A%0A%E0%A4%A0%E0%A4%97%20%22%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%BE%E0%A4%A8%20%E0%A4%95%E0%A4%9F%E0%A4%BE%20%E0%A4%B9%E0%A5%88%22%20%E0%A4%B2%E0%A4%BF%E0%A4%96%E0%A4%95%E0%A4%B0%20RTO%20Challan.apk%20%E0%A4%9C%E0%A5%88%E0%A4%B8%E0%A5%80%20%E0%A4%AB%E0%A4%BC%E0%A4%BE%E0%A4%87%E0%A4%B2%20%E0%A4%AF%E0%A4%BE%20%E0%A4%B2%E0%A4%BF%E0%A4%82%E0%A4%95%20%E0%A4%AD%E0%A5%87%E0%A4%9C%E0%A4%A4%E0%A5%87%20%E0%A4%B9%E0%A5%88%E0%A4%82%E0%A5%A4%20%E0%A4%AF%E0%A4%B9%20%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%BE%E0%A4%A8%20%E0%A4%A8%E0%A4%B9%E0%A5%80%E0%A4%82%2C%20%E0%A4%8F%E0%A4%95%20%E0%A4%A8%E0%A4%95%E0%A4%B2%E0%A5%80%20%E0%A4%90%E0%A4%AA%20%E0%A4%B9%E0%A5%88%20%E0%A4%9C%E0%A5%8B%20%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%87%20OTP%20%E0%A4%94%E0%A4%B0%20%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%95%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A5%81%E0%A4%B0%E0%A4%BE%E0%A4%A4%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4%0A%0A%2A%E0%A4%90%E0%A4%B8%E0%A4%BE%20%E0%A4%AE%E0%A5%88%E0%A4%B8%E0%A5%87%E0%A4%9C%20%E0%A4%86%E0%A4%8F%20%E0%A4%A4%E0%A5%8B%3A%2A%0A1.%20%E0%A4%AB%E0%A4%BC%E0%A4%BE%E0%A4%87%E0%A4%B2%20%E0%A4%AF%E0%A4%BE%20%E0%A4%B2%E0%A4%BF%E0%A4%82%E0%A4%95%20%E0%A4%A8%20%E0%A4%96%E0%A5%8B%E0%A4%B2%E0%A5%87%E0%A4%82%2C%20%E0%A4%90%E0%A4%AA%20%E0%A4%87%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%89%E0%A4%B2%20%E0%A4%A8%20%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82%0A2.%20%E0%A4%AE%E0%A5%88%E0%A4%B8%E0%A5%87%E0%A4%9C%20%E0%A4%AE%E0%A4%BF%E0%A4%9F%E0%A4%BE%E0%A4%8F%E0%A4%81%2C%20%E0%A4%A8%E0%A4%82%E0%A4%AC%E0%A4%B0%20%E0%A4%AC%E0%A5%8D%E0%A4%B2%E0%A5%89%E0%A4%95%20%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82%0A3.%20%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%BE%E0%A4%A8%20%E0%A4%B8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%AB%E0%A4%BC%20echallan.parivahan.gov.in%20%E0%A4%AF%E0%A4%BE%20%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A5%87%20%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A5%8D%E0%A4%AF%20%E0%A4%95%E0%A5%80%20%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%88%E0%A4%AB%E0%A4%BC%E0%A4%BF%E0%A4%95%20%E0%A4%AA%E0%A5%81%E0%A4%B2%E0%A4%BF%E0%A4%B8%20%E0%A4%95%E0%A5%80%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F/%E0%A4%90%E0%A4%AA%20%E0%A4%AA%E0%A4%B0%20%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A5%87%E0%A4%82%0A%0A%2A%E0%A4%90%E0%A4%AA%20%E0%A4%87%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%89%E0%A4%B2%20%E0%A4%B9%E0%A5%8B%20%E0%A4%97%E0%A4%AF%E0%A4%BE%3F%2A%20%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%87%E0%A4%B2%20%E0%A4%A1%E0%A5%87%E0%A4%9F%E0%A4%BE%20%E0%A4%94%E0%A4%B0%20Wi-Fi%20%E0%A4%AC%E0%A4%82%E0%A4%A6%20%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82%2C%20%E0%A4%94%E0%A4%B0%20Settings%20%E0%A4%B8%E0%A5%87%20%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%BE%E0%A4%A8%20%E0%A4%B5%E0%A4%BE%E0%A4%B2%E0%A4%BE%20%E0%A4%94%E0%A4%B0%20%E0%A4%B9%E0%A4%B0%20%E0%A4%85%E0%A4%A8%E0%A4%9C%E0%A4%BE%E0%A4%A8%20%E0%A4%90%E0%A4%AA%20%E0%A4%B9%E0%A4%9F%E0%A4%BE%E0%A4%8F%E0%A4%81%E0%A5%A4%20%E0%A4%85%E0%A4%B8%E0%A4%B2%E0%A5%80%20%E0%A4%B5%E0%A4%BE%E0%A4%AF%E0%A4%B0%E0%A4%B8%20%E0%A4%9B%E0%A4%BF%E0%A4%AA%E0%A4%BE%20%E0%A4%B0%E0%A4%B9%20%E0%A4%B8%E0%A4%95%E0%A4%A4%E0%A4%BE%20%E0%A4%B9%E0%A5%88%2C%20%E0%A4%87%E0%A4%B8%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%AB%E0%A4%BC%E0%A5%8B%E0%A4%A8%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%81%E0%A4%9A%20%E0%A4%B9%E0%A5%8B%E0%A4%A8%E0%A5%87%20%E0%A4%A4%E0%A4%95%20%E0%A4%89%E0%A4%B8%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%87%E0%A4%82%E0%A4%9F%E0%A4%B0%E0%A4%A8%E0%A5%87%E0%A4%9F%20%E0%A4%AF%E0%A4%BE%20%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%95%20%E0%A4%90%E0%A4%AA%20%E0%A4%A8%20%E0%A4%9A%E0%A4%B2%E0%A4%BE%E0%A4%8F%E0%A4%81%E0%A5%A4%20%E0%A4%A6%E0%A5%82%E0%A4%B8%E0%A4%B0%E0%A5%87%20%E0%A4%AB%E0%A4%BC%E0%A5%8B%E0%A4%A8%20%E0%A4%B8%E0%A5%87%20%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%95%20%E0%A4%95%E0%A5%8B%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%E0%A4%8F%E0%A4%81%E0%A5%A4%20%E0%A4%AA%E0%A5%88%E0%A4%B8%E0%A5%87%20%E0%A4%97%E0%A4%8F%20%E0%A4%B9%E0%A5%8B%E0%A4%82%20%E0%A4%A4%E0%A5%8B%20%E0%A4%A4%E0%A5%81%E0%A4%B0%E0%A4%82%E0%A4%A4%20%2A1930%2A%20%E0%A4%AA%E0%A4%B0%20%E0%A4%95%E0%A5%89%E0%A4%B2%20%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0ACERT-In%20%28%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%20%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%29%3A%20https%3A//www.cert-in.org.in/s2cMainServlet%3Fpageid%3DPUBADV01%26CACODE%3DCICA-2026-3492" rel="noopener">WhatsApp पर भेजें</a><button type="button" class="share" data-share="WhatsApp पर चालान की फ़ाइल आई है? उसे न खोलें" data-caption="*WhatsApp पर चालान की फ़ाइल आई है? उसे न खोलें* 🚫
+
+*पैसे चले गए?* तुरंत *1930* पर कॉल करें।
+
+अपने घरवालों को भी भेजें:
+" aria-label="शेयर करें" title="शेयर करें"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div></div></article><article id="hi-customer-care" class="customer-care" data-part="steps"><div class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-customer-care"/><text x="62" y="51" font-size="18" fill="#24160e" font-weight="500" text-anchor="start">कस्टमर केयर</text></svg><span class="stamp">रुको!</span></div><h2>Google पर मिला कस्टमर केयर नंबर ठग का हो सकता है</h2><div class="body"><div class="tabs"><button type="button" data-part="steps" aria-pressed="true">क्या करें</button><button type="button" data-part="how" aria-pressed="false">ठगी कैसे होती है</button><button type="button" data-part="after" aria-pressed="false">पैसे चले गए?</button></div><div class="how"><p>ठग सर्च में बैंक और कंपनियों के नाम से अपने नंबर डाल देते हैं। आप कॉल करते हैं, और वे &quot;जाँच&quot; के बहाने कार्ड की जानकारी माँग लेते हैं।</p></div><div class="steps"><p><strong>कस्टमर केयर को कॉल करना हो तो:</strong></p><ol><li>नंबर सिर्फ़ बैंक या कंपनी की अपनी वेबसाइट से लें</li><li>सर्च में सामने दिखे नंबर पर कॉल न करें</li><li>मोबाइल नंबर जैसा दिखे तो कॉल न करें</li><li>कार्ड नंबर, OTP या PIN किसी को न बताएँ</li></ol></div><div class="after"><p><strong>पैसे चले गए?</strong> तुरंत <strong>1930</strong> पर कॉल करें।</p></div><p class="src">RBI की जानकारी (पेज 10): <a href="https://www.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%20BEAWARE.pdf" rel="noopener">rbi.org.in</a></p><div class="act"><a class="wa" href="https://wa.me/?text=%2AGoogle%20%E0%A4%AA%E0%A4%B0%20%E0%A4%AE%E0%A4%BF%E0%A4%B2%E0%A4%BE%20%E0%A4%95%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A4%AE%E0%A4%B0%20%E0%A4%95%E0%A5%87%E0%A4%AF%E0%A4%B0%20%E0%A4%A8%E0%A4%82%E0%A4%AC%E0%A4%B0%20%E0%A4%A0%E0%A4%97%20%E0%A4%95%E0%A4%BE%20%E0%A4%B9%E0%A5%8B%20%E0%A4%B8%E0%A4%95%E0%A4%A4%E0%A4%BE%20%E0%A4%B9%E0%A5%88%2A%20%F0%9F%9A%AB%0A%0A%E0%A4%A0%E0%A4%97%20%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%9A%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%95%20%E0%A4%94%E0%A4%B0%20%E0%A4%95%E0%A4%82%E0%A4%AA%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A5%8B%E0%A4%82%20%E0%A4%95%E0%A5%87%20%E0%A4%A8%E0%A4%BE%E0%A4%AE%20%E0%A4%B8%E0%A5%87%20%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A5%87%20%E0%A4%A8%E0%A4%82%E0%A4%AC%E0%A4%B0%20%E0%A4%A1%E0%A4%BE%E0%A4%B2%20%E0%A4%A6%E0%A5%87%E0%A4%A4%E0%A5%87%20%E0%A4%B9%E0%A5%88%E0%A4%82%E0%A5%A4%20%E0%A4%86%E0%A4%AA%20%E0%A4%95%E0%A5%89%E0%A4%B2%20%E0%A4%95%E0%A4%B0%E0%A4%A4%E0%A5%87%20%E0%A4%B9%E0%A5%88%E0%A4%82%2C%20%E0%A4%94%E0%A4%B0%20%E0%A4%B5%E0%A5%87%20%22%E0%A4%9C%E0%A4%BE%E0%A4%81%E0%A4%9A%22%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%B9%E0%A4%BE%E0%A4%A8%E0%A5%87%20%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A1%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%AE%E0%A4%BE%E0%A4%81%E0%A4%97%20%E0%A4%B2%E0%A5%87%E0%A4%A4%E0%A5%87%20%E0%A4%B9%E0%A5%88%E0%A4%82%E0%A5%A4%0A%0A%2A%E0%A4%95%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A4%AE%E0%A4%B0%20%E0%A4%95%E0%A5%87%E0%A4%AF%E0%A4%B0%20%E0%A4%95%E0%A5%8B%20%E0%A4%95%E0%A5%89%E0%A4%B2%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%8B%20%E0%A4%A4%E0%A5%8B%3A%2A%0A1.%20%E0%A4%A8%E0%A4%82%E0%A4%AC%E0%A4%B0%20%E0%A4%B8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%AB%E0%A4%BC%20%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%95%20%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A4%82%E0%A4%AA%E0%A4%A8%E0%A5%80%20%E0%A4%95%E0%A5%80%20%E0%A4%85%E0%A4%AA%E0%A4%A8%E0%A5%80%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%B8%E0%A5%87%20%E0%A4%B2%E0%A5%87%E0%A4%82%0A2.%20%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%9A%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%A8%E0%A5%87%20%E0%A4%A6%E0%A4%BF%E0%A4%96%E0%A5%87%20%E0%A4%A8%E0%A4%82%E0%A4%AC%E0%A4%B0%20%E0%A4%AA%E0%A4%B0%20%E0%A4%95%E0%A5%89%E0%A4%B2%20%E0%A4%A8%20%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82%0A3.%20%E0%A4%AE%E0%A5%8B%E0%A4%AC%E0%A4%BE%E0%A4%87%E0%A4%B2%20%E0%A4%A8%E0%A4%82%E0%A4%AC%E0%A4%B0%20%E0%A4%9C%E0%A5%88%E0%A4%B8%E0%A4%BE%20%E0%A4%A6%E0%A4%BF%E0%A4%96%E0%A5%87%20%E0%A4%A4%E0%A5%8B%20%E0%A4%95%E0%A5%89%E0%A4%B2%20%E0%A4%A8%20%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82%0A4.%20%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A1%20%E0%A4%A8%E0%A4%82%E0%A4%AC%E0%A4%B0%2C%20OTP%20%E0%A4%AF%E0%A4%BE%20PIN%20%E0%A4%95%E0%A4%BF%E0%A4%B8%E0%A5%80%20%E0%A4%95%E0%A5%8B%20%E0%A4%A8%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%E0%A4%8F%E0%A4%81%0A%0A%2A%E0%A4%AA%E0%A5%88%E0%A4%B8%E0%A5%87%20%E0%A4%9A%E0%A4%B2%E0%A5%87%20%E0%A4%97%E0%A4%8F%3F%2A%20%E0%A4%A4%E0%A5%81%E0%A4%B0%E0%A4%82%E0%A4%A4%20%2A1930%2A%20%E0%A4%AA%E0%A4%B0%20%E0%A4%95%E0%A5%89%E0%A4%B2%20%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82%E0%A5%A4%0A%0ARBI%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%28%E0%A4%AA%E0%A5%87%E0%A4%9C%2010%29%3A%20https%3A//www.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%2520BEAWARE.pdf" rel="noopener">WhatsApp पर भेजें</a><button type="button" class="share" data-share="Google पर मिला कस्टमर केयर नंबर ठग का हो सकता है" data-caption="*Google पर मिला कस्टमर केयर नंबर ठग का हो सकता है* 🚫
+
+*पैसे चले गए?* तुरंत *1930* पर कॉल करें।
+
+अपने घरवालों को भी भेजें:
+" aria-label="शेयर करें" title="शेयर करें"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div></div></article><div class="base"><a class="help" href="tel:1930"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#p-call"/></svg><span>पैसे चले गए? 1930 पर कॉल करें</span></a><footer><span>सरकारी वेबसाइट नहीं। जाँच: 28 दिसंबर 2026।</span> <a href="https://github.com/openexploit-in/arre-ruko/issues" rel="noopener">गलती बताएँ</a></footer></div><dialog><p><strong>शेयर करें</strong></p><a data-save download="arre-ruko.png" hidden>फ़ोटो सेव करें</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=URL">Facebook</a><a data-to="https://x.com/intent/post?text=TEXT&amp;url=URL">X</a><a data-to="https://t.me/share/url?url=URL&amp;text=TEXT">Telegram</a><button type="button" data-copy data-done="कॉपी हो गया">लिंक कॉपी करें</button><button type="button" data-close>वापस</button></dialog></section><section id="en" lang="en" data-back="Back" data-note="Not a government site"><div class="home"><h2>What did you see on your phone?</h2><div class="tiles"><a class="tile digital-arrest" href="#en-digital-arrest"><span class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-digital-arrest"/><text x="120" y="48" font-size="18" fill="#24160e" font-weight="700" text-anchor="middle">“Digital arrest”</text></svg></span><span class="name">Police video call</span></a><a class="tile challan" href="#en-challan"><span class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-challan"/><text x="34" y="158" font-size="17" fill="#24160e" font-weight="500" text-anchor="start">Your vehicle challan</text><text x="34" y="179" font-size="17" fill="#24160e" font-weight="500" text-anchor="start">has been generated</text></svg></span><span class="name">Challan file</span></a><a class="tile customer-care" href="#en-customer-care"><span class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-customer-care"/><text x="62" y="51" font-size="18" fill="#24160e" font-weight="500" text-anchor="start">customer care</text></svg></span><span class="name">Customer care number</span></a></div></div><article id="en-digital-arrest" class="digital-arrest" data-part="steps"><div class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-digital-arrest"/><text x="120" y="48" font-size="18" fill="#24160e" font-weight="700" text-anchor="middle">“Digital arrest”</text></svg><span class="stamp">Stop!</span></div><h2>Nobody can arrest you on a video call</h2><div class="body"><div class="tabs"><button type="button" data-part="steps" aria-pressed="true">What to do</button><button type="button" data-part="how" aria-pressed="false">How the scam works</button><button type="button" data-part="after" aria-pressed="false">Money already gone?</button></div><div class="how"><p>If someone posing as police, CBI or a judge scares you on a video call and asks for money, it&#x27;s a scam. The law has no such thing as a &quot;digital arrest&quot;.</p></div><div class="steps"><p><strong>If you get this call:</strong></p><ol><li>Cut the call</li><li>Tell someone at home</li><li>Don&#x27;t give money, an OTP or a PIN</li></ol></div><div class="after"><p><strong>Money already gone?</strong> Call <strong>1930</strong> at once.</p></div><p class="src">Government of India: <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355644" rel="noopener">pib.gov.in</a></p><div class="act"><a class="wa" href="https://wa.me/?text=%2ANobody%20can%20arrest%20you%20on%20a%20video%20call%2A%20%F0%9F%9A%AB%0A%0AIf%20someone%20posing%20as%20police%2C%20CBI%20or%20a%20judge%20scares%20you%20on%20a%20video%20call%20and%20asks%20for%20money%2C%20it%27s%20a%20scam.%20The%20law%20has%20no%20such%20thing%20as%20a%20%22digital%20arrest%22.%0A%0A%2AIf%20you%20get%20this%20call%3A%2A%0A1.%20Cut%20the%20call%0A2.%20Tell%20someone%20at%20home%0A3.%20Don%27t%20give%20money%2C%20an%20OTP%20or%20a%20PIN%0A%0A%2AMoney%20already%20gone%3F%2A%20Call%20%2A1930%2A%20at%20once.%0A%0AGovernment%20of%20India%3A%20https%3A//www.pib.gov.in/PressReleasePage.aspx%3FPRID%3D2355644" rel="noopener">Send on WhatsApp</a><button type="button" class="share" data-share="Nobody can arrest you on a video call" data-caption="*Nobody can arrest you on a video call* 🚫
+
+*Money already gone?* Call *1930* at once.
+
+Send this to your family too:
+" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div></div></article><article id="en-challan" class="challan" data-part="steps"><div class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-challan"/><text x="34" y="158" font-size="17" fill="#24160e" font-weight="500" text-anchor="start">Your vehicle challan</text><text x="34" y="179" font-size="17" fill="#24160e" font-weight="500" text-anchor="start">has been generated</text></svg><span class="stamp">Stop!</span></div><h2>Got a challan file on WhatsApp? Don&#x27;t open it</h2><div class="body"><div class="tabs"><button type="button" data-part="steps" aria-pressed="true">What to do</button><button type="button" data-part="how" aria-pressed="false">How the scam works</button><button type="button" data-part="after" aria-pressed="false">Already installed it?</button></div><div class="how"><p>Scammers write &quot;your vehicle challan has been generated&quot; and send a file like RTO Challan.apk, or a link. It isn&#x27;t a challan. It&#x27;s a fake app that steals your OTPs and bank details.</p></div><div class="steps"><p><strong>If you get this message:</strong></p><ol><li>Don&#x27;t open the file or link, and don&#x27;t install the app</li><li>Delete the message and block the number</li><li>Check challans only on echallan.parivahan.gov.in or your state traffic police website/app</li></ol></div><div class="after"><p><strong>Already installed it?</strong> Turn off mobile data and Wi-Fi, and in Settings remove the challan app and any app you don&#x27;t recognise. The real virus can stay hidden, so don&#x27;t use the internet or bank apps on that phone until it has been checked. Tell your bank from another phone. If money has gone, call <strong>1930</strong> at once.</p></div><p class="src">CERT-In (Government of India): <a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADV01&amp;CACODE=CICA-2026-3492" rel="noopener">cert-in.org.in</a></p><div class="act"><a class="wa" href="https://wa.me/?text=%2AGot%20a%20challan%20file%20on%20WhatsApp%3F%20Don%27t%20open%20it%2A%20%F0%9F%9A%AB%0A%0AScammers%20write%20%22your%20vehicle%20challan%20has%20been%20generated%22%20and%20send%20a%20file%20like%20RTO%20Challan.apk%2C%20or%20a%20link.%20It%20isn%27t%20a%20challan.%20It%27s%20a%20fake%20app%20that%20steals%20your%20OTPs%20and%20bank%20details.%0A%0A%2AIf%20you%20get%20this%20message%3A%2A%0A1.%20Don%27t%20open%20the%20file%20or%20link%2C%20and%20don%27t%20install%20the%20app%0A2.%20Delete%20the%20message%20and%20block%20the%20number%0A3.%20Check%20challans%20only%20on%20echallan.parivahan.gov.in%20or%20your%20state%20traffic%20police%20website/app%0A%0A%2AAlready%20installed%20it%3F%2A%20Turn%20off%20mobile%20data%20and%20Wi-Fi%2C%20and%20in%20Settings%20remove%20the%20challan%20app%20and%20any%20app%20you%20don%27t%20recognise.%20The%20real%20virus%20can%20stay%20hidden%2C%20so%20don%27t%20use%20the%20internet%20or%20bank%20apps%20on%20that%20phone%20until%20it%20has%20been%20checked.%20Tell%20your%20bank%20from%20another%20phone.%20If%20money%20has%20gone%2C%20call%20%2A1930%2A%20at%20once.%0A%0ACERT-In%20%28Government%20of%20India%29%3A%20https%3A//www.cert-in.org.in/s2cMainServlet%3Fpageid%3DPUBADV01%26CACODE%3DCICA-2026-3492" rel="noopener">Send on WhatsApp</a><button type="button" class="share" data-share="Got a challan file on WhatsApp? Don&#x27;t open it" data-caption="*Got a challan file on WhatsApp? Don&#x27;t open it* 🚫
+
+*Money already gone?* Call *1930* at once.
+
+Send this to your family too:
+" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div></div></article><article id="en-customer-care" class="customer-care" data-part="steps"><div class="pic" aria-hidden="true"><svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-customer-care"/><text x="62" y="51" font-size="18" fill="#24160e" font-weight="500" text-anchor="start">customer care</text></svg><span class="stamp">Stop!</span></div><h2>That customer care number on Google could be a scammer&#x27;s</h2><div class="body"><div class="tabs"><button type="button" data-part="steps" aria-pressed="true">What to do</button><button type="button" data-part="how" aria-pressed="false">How the scam works</button><button type="button" data-part="after" aria-pressed="false">Money already gone?</button></div><div class="how"><p>Scammers put their own numbers in search results under the names of banks and companies. You call, and they ask for your card details to &quot;verify&quot; you.</p></div><div class="steps"><p><strong>When you need customer care:</strong></p><ol><li>Take the number only from the bank&#x27;s or company&#x27;s own website</li><li>Don&#x27;t call a number shown in the search results</li><li>If it looks like a mobile number, don&#x27;t call</li><li>Never tell anyone your card number, OTP or PIN</li></ol></div><div class="after"><p><strong>Money already gone?</strong> Call <strong>1930</strong> at once.</p></div><p class="src">RBI (page 10): <a href="https://www.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%20BEAWARE.pdf" rel="noopener">rbi.org.in</a></p><div class="act"><a class="wa" href="https://wa.me/?text=%2AThat%20customer%20care%20number%20on%20Google%20could%20be%20a%20scammer%27s%2A%20%F0%9F%9A%AB%0A%0AScammers%20put%20their%20own%20numbers%20in%20search%20results%20under%20the%20names%20of%20banks%20and%20companies.%20You%20call%2C%20and%20they%20ask%20for%20your%20card%20details%20to%20%22verify%22%20you.%0A%0A%2AWhen%20you%20need%20customer%20care%3A%2A%0A1.%20Take%20the%20number%20only%20from%20the%20bank%27s%20or%20company%27s%20own%20website%0A2.%20Don%27t%20call%20a%20number%20shown%20in%20the%20search%20results%0A3.%20If%20it%20looks%20like%20a%20mobile%20number%2C%20don%27t%20call%0A4.%20Never%20tell%20anyone%20your%20card%20number%2C%20OTP%20or%20PIN%0A%0A%2AMoney%20already%20gone%3F%2A%20Call%20%2A1930%2A%20at%20once.%0A%0ARBI%20%28page%2010%29%3A%20https%3A//www.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%2520BEAWARE.pdf" rel="noopener">Send on WhatsApp</a><button type="button" class="share" data-share="That customer care number on Google could be a scammer&#x27;s" data-caption="*That customer care number on Google could be a scammer&#x27;s* 🚫
+
+*Money already gone?* Call *1930* at once.
+
+Send this to your family too:
+" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button></div></div></article><div class="base"><a class="help" href="tel:1930"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#p-call"/></svg><span>Money already gone? Call 1930</span></a><footer><span>Not a government site. Checked 28 Dec 2026.</span> <a href="https://github.com/openexploit-in/arre-ruko/issues" rel="noopener">Report a mistake</a></footer></div><dialog><p><strong>Share</strong></p><a data-save download="arre-ruko.png" hidden>Save picture</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=URL">Facebook</a><a data-to="https://x.com/intent/post?text=TEXT&amp;url=URL">X</a><a data-to="https://t.me/share/url?url=URL&amp;text=TEXT">Telegram</a><button type="button" data-copy data-done="Copied">Copy link</button><button type="button" data-close>Back</button></dialog></section></main>
+<script>
+(function(){
+  var d=document,root=d.documentElement,secs=[].slice.call(d.querySelectorAll('section')),brand=d.querySelector('.brand'),laptop=matchMedia('(min-width:900px)');
+  var LOOKS=['big','bare','all','nofoot','slim'],PARTS=['steps','how','after'];
+  var pictures={},W=1080,H=1350,M=60,FONT='system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif';
+  function each(list,fn){[].forEach.call(list,fn)}
+  // Try each look in turn at the largest text that fits; the picture takes whatever height is left over.
+  // Text never goes under 16px. If nothing fits (tiny screen, landscape phone), the page scrolls, so nothing is cut off.
+  function attempt(tries){
+    return tries.some(function(t){
+      LOOKS.forEach(function(c){root.classList.toggle(c,t[0].split(' ').indexOf(c)>=0)});
+      for(var s=t[1];s>=t[2];s-=.5){root.style.fontSize=s+'px';if(root.scrollHeight<=innerHeight&&root.scrollWidth<=innerWidth)return true}
+    });
+  }
+  function fit(){
+    var art=d.querySelector('section.on article.on'),now=art&&art.dataset.part,big=[['big',20,17]];
+    function cap(px){if(px){art.style.setProperty('--cap',px+'px');art.style.setProperty('--rest','1fr')}else art.removeAttribute('style')}
+    if(!art)return attempt([['',20,16]]);
+    cap(0);
+    if(laptop.matches)return attempt([['all',26,16],['',20,16]]);
+    // The big picture only if all three parts fit under it, so it doesn't jump around between taps.
+    var roomy=PARTS.every(function(p){art.dataset.part=p;return attempt(big)});
+    function set(p){
+      art.dataset.part=p;
+      return attempt(roomy?big:{steps:[['',19,17],['nofoot',18,16],['nofoot slim',17,16]],
+        how:[['',19,16],['slim',17,16],['bare slim',18,16]],
+        after:[['',19,17],['nofoot',18,16],['nofoot slim',17,16],['bare nofoot slim',18,16]]}[p]);
+    }
+    set('steps');
+    if(now==='steps')return;
+    // The other parts keep the picture no taller than it is with the steps, so the three buttons stay put under the thumb.
+    cap(Math.round(art.querySelector('.pic').getBoundingClientRect().bottom-art.getBoundingClientRect().top));
+    // A longer text needs that room itself: then the picture shrinks after all.
+    if(!set(now)){cap(0);set(now)}
+  }
+  function part(art,name){
+    art.dataset.part=name;
+    each(art.querySelectorAll('.tabs button'),function(b){b.setAttribute('aria-pressed',b.dataset.part===name)});
+  }
+  function show(){
+    var h=location.hash.slice(1),sec=secs.filter(function(s){return h===s.id||h.indexOf(s.id+'-')===0})[0]||secs[0];
+    var art=[].filter.call(sec.querySelectorAll('article'),function(a){return a.id===h})[0],slug=art?art.id.slice(sec.id.length):'';
+    each(d.querySelectorAll('dialog[open]'),function(b){b.close()});
+    secs.forEach(function(s){
+      s.classList.toggle('on',s===sec);s.querySelector('.home').classList.toggle('on',s===sec&&!art);
+      each(s.querySelectorAll('article'),function(a){a.classList.toggle('on',a===art);part(a,'steps')});
+    });
+    root.lang=sec.lang;root.classList.toggle('inside',!!art);
+    brand.hash=sec.id;brand.querySelector('b').textContent=sec.dataset.back;
+    if(art)brand.setAttribute('aria-label',sec.dataset.back);else brand.removeAttribute('aria-label');
+    each(d.querySelectorAll('header nav a'),function(t){
+      t.hash=t.dataset.lang+slug;
+      t.dataset.lang===sec.id?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});
+    fit();scrollTo(0,0);
+    if(art&&canSend())picture(art).catch(function(){});
+  }
+  // The shared picture (1080x1350) is drawn on the reader's own device from what the page already holds.
+  function canSend(){try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]}))}catch(e){return false}}
+  function drawing(art){
+    var pen=d.createElement('canvas').getContext('2d'),xml=new XMLSerializer(),sec=art.closest('section'),out='',lh=sec.lang==='hi'?1.4:1.28;
+    var say=function(q,from){return (from||art).querySelector(q).textContent.trim()};
+    var safe=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+    function wide(t,size,weight){pen.font=weight+' '+size+'px '+FONT;return pen.measureText(t).width}
+    function wrap(t,size,weight,room){
+      return t.split(/\s+/).reduce(function(l,w){var n=l.length-1,more=l[n]?l[n]+' '+w:w;if(l[n]&&wide(more,size,weight)>room)l.push(w);else l[n]=more;return l},['']);
+    }
+    function text(x,y,size,t,weight,fill,anchor){out+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+(weight||800)+'" fill="'+(fill||'#24160e')+'" text-anchor="'+(anchor||'start')+'">'+safe(t)+'</text>'}
+    function line(t,most,weight,room){var s=most;while(s>20&&wide(t,s,weight)>room)s--;return s}
+    out+='<rect width="1080" height="1350" fill="#fff8ea"/><svg x="60" y="24" width="86" height="86" viewBox="0 0 48 48"><use href="#p-hand"/></svg>';
+    text(164,86,54,'Arre Ruko',900);
+    out+='<rect y="132" width="1080" height="560" fill="'+getComputedStyle(art).getPropertyValue('--tint').trim()+'"/>';
+    out+='<svg x="60" y="162" width="348" height="530" viewBox="0 0 240 365.5">'+[].map.call(art.querySelector('.phone').childNodes,function(n){return xml.serializeToString(n)}).join('')+'</svg>';
+    out+='<g transform="translate(234 574) rotate(-9)"><rect x="-176" y="-70" width="352" height="140" rx="16" fill="#c01920"/><rect x="-167" y="-61" width="334" height="122" rx="10" fill="none" stroke="#fff" stroke-width="5"/>';
+    text(0,33,line(say('.stamp'),96,900,300),say('.stamp'),900,'#fff','middle');out+='</g>';
+    var size=74,x=460,room=W-x-44,rows;
+    for(;size>30;size--){rows=wrap(say('h2'),size,900,room);if(rows.length*size*lh<=500&&rows.every(function(r){return wide(r,size,900)<=room}))break}
+    var y=412-rows.length*size*lh/2+size*.95;
+    rows.forEach(function(r,n){text(x,y+n*size*lh,size,r,900)});
+    var head=say('.steps p'),items=[].map.call(art.querySelectorAll('.steps li'),function(l){return l.textContent}),tall;
+    for(size=60;size>=28;size--){
+      rows=items.map(function(i){return wrap(i,size,500,W-2*M-size*1.75)});
+      tall=size*1.5+rows.reduce(function(s,r){return s+r.length*size*lh+size*.3},0);
+      if(tall<=442&&wide(head,size,900)<=W-2*M)break;
+    }
+    y=718+(442-tall)/2+size;text(M,y,size,head,900);y+=size*1.5;
+    rows.forEach(function(row,n){
+      var r=size*.62;out+='<circle cx="'+(M+r)+'" cy="'+(y-size*.36)+'" r="'+r+'" fill="#24160e"/>';
+      text(M+r,y-size*.08,size*.8,String(n+1),900,'#fff','middle');
+      row.forEach(function(t){text(M+size*1.75,y,size,t,500);y+=size*lh});y+=size*.3;
+    });
+    out+='<rect x="60" y="1176" width="960" height="92" rx="24" fill="#c01920"/>';
+    var help=say('.help',sec),src=say('.src'),note=sec.dataset.note;
+    text(W/2,1238,line(help,44,900,900),help,900,'#fff','middle');
+    size=line(src+'    '+note,27,500,960);text(M,1316,size,src,500,'#5f4a3c');text(W-M,1316,size,note,500,'#5f4a3c','end');
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="'+FONT.replace(/"/g,"'")+'">'+xml.serializeToString(d.querySelector('defs'))+out+'</svg>';
+  }
+  function picture(art){
+    return pictures[art.id]||(pictures[art.id]=new Promise(function(done,fail){
+      var img=new Image();img.onerror=fail;
+      img.onload=function(){
+        var c=d.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(img,0,0,W,H);
+        c.toBlob(function(b){b?done(new File([b],'arre-ruko-'+art.id+'.png',{type:'image/png'})):fail()},'image/png');
+      };
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(drawing(art));
+    }).catch(function(e){delete pictures[art.id];throw e}));
+  }
+  root.classList.add('js');addEventListener('hashchange',show);addEventListener('resize',fit);show();
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if('part' in b.dataset){part(b.closest('article'),b.dataset.part);fit();return}
+    var box=d.querySelector('section.on dialog');
+    if('close' in b.dataset){box.close();return}
+    var art=d.querySelector('section.on article.on'),title=art.querySelector('[data-share]').dataset.share,url=location.href.split(/[?#]/)[0]+'#'+art.id;
+    if('share' in b.dataset){
+      var link=function(){return navigator.share({title:title,text:title,url:url}).catch(function(){})};
+      // The picture with its short caption and the link; if a device refuses the picture, the link alone.
+      if(canSend()){picture(art).then(function(f){return navigator.share({files:[f],text:art.querySelector('[data-share]').dataset.caption+url})}).catch(function(e){if(!e||e.name!=='AbortError')link()});return}
+      if(navigator.share){link();return}
+      var save=box.querySelector('[data-save]');save.hidden=true;
+      picture(art).then(function(f){if(save.href)URL.revokeObjectURL(save.href);save.href=URL.createObjectURL(f);save.download=f.name;save.hidden=false}).catch(function(){});
+      each(box.querySelectorAll('a[data-to]'),function(a){a.href=a.dataset.to.replace('URL',encodeURIComponent(url)).replace('TEXT',encodeURIComponent(title));a.target='_blank';a.rel='noopener'});
+      box.showModal();return}
+    if('copy' in b.dataset&&navigator.clipboard)navigator.clipboard.writeText(title+'\n'+url).then(function(){var t=b.textContent;if(t===b.dataset.done)return;b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},2000)});
+  });
+})();
+</script>
+</body>
+</html>

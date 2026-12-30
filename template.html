@@ -338,8 +338,8 @@ footer{grid-area:1/1;justify-content:flex-start;flex-wrap:wrap;gap:0 12px}
     var art=d.querySelector('section.on article.on'),title=art.querySelector('[data-share]').dataset.share,url=location.href.split(/[?#]/)[0]+'#'+art.id;
     if('share' in b.dataset){
       var link=function(){return navigator.share({title:title,text:title,url:url}).catch(function(){})};
-      // The picture with the title and link as its caption; if a device refuses the picture, the link alone.
-      if(canSend()){picture(art).then(function(f){return navigator.share({files:[f],text:title+'\n'+url})}).catch(function(e){if(!e||e.name!=='AbortError')link()});return}
+      // The picture with its short caption and the link; if a device refuses the picture, the link alone.
+      if(canSend()){picture(art).then(function(f){return navigator.share({files:[f],text:art.querySelector('[data-share]').dataset.caption+url})}).catch(function(e){if(!e||e.name!=='AbortError')link()});return}
       if(navigator.share){link();return}
       var save=box.querySelector('[data-save]');save.hidden=true;
       picture(art).then(function(f){if(save.href)URL.revokeObjectURL(save.href);save.href=URL.createObjectURL(f);save.download=f.name;save.hidden=false}).catch(function(){});

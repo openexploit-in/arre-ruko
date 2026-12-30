@@ -36,7 +36,7 @@ await (async () => {
       a.querySelector('.share').click();
       for (let i = 0; i < 100 && !shared; i++) await new Promise(r => setTimeout(r, 50));
       const pic = shared && shared.files && shared.files[0];
-      if (!pic || !shared.text.endsWith('#' + k) || !pic.name.includes(k) || pic.size < 30000) bad.push('SHARE ' + k);
+      if (!pic || !/^\*.+\*[^]+\*1930\*[^]+:\n\S+$/.test(shared.text) || !shared.text.endsWith('#' + k) || !pic.name.includes(k) || pic.size < 30000) bad.push('SHARE ' + k);
       for (const b of a.querySelectorAll('.tabs button')) {
         if (!root.classList.contains('all')) b.click();
         if (!a.querySelector('.' + b.dataset.part).offsetHeight) bad.push('HIDDEN ' + k + b.dataset.part);

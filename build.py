@@ -19,13 +19,13 @@ SCAMS = [
 ]
 UI = {
     "hl": dict(ask="Phone par kya dikha?", stamp="Ruko!", do="Kya karein", how="Thagi kaise hoti hai",
-               help="Paise chale gaye? 1930 par call karein", send="WhatsApp par bhejein", share="Share karein", save="Photo save karein", copy="Link copy karein", done="Copy ho gaya", back="Wapas",
+               help="Paise chale gaye? 1930 par call karein", send="WhatsApp par bhejein", share="Share karein", save="Photo save karein", lost="*Paise chale gaye?* Turant *1930* par call karein.", spread="Apne ghar walon ko bhi bhejein:", copy="Link copy karein", done="Copy ho gaya", back="Wapas",
                foot="Sarkari website nahi. Check: 28 Dec 2026.", err="Galti batayein"),
     "hi": dict(ask="फ़ोन पर क्या दिखा?", stamp="रुको!", do="क्या करें", how="ठगी कैसे होती है",
-               help="पैसे चले गए? 1930 पर कॉल करें", send="WhatsApp पर भेजें", share="शेयर करें", save="फ़ोटो सेव करें", copy="लिंक कॉपी करें", done="कॉपी हो गया", back="वापस",
+               help="पैसे चले गए? 1930 पर कॉल करें", send="WhatsApp पर भेजें", share="शेयर करें", save="फ़ोटो सेव करें", lost="*पैसे चले गए?* तुरंत *1930* पर कॉल करें।", spread="अपने घरवालों को भी भेजें:", copy="लिंक कॉपी करें", done="कॉपी हो गया", back="वापस",
                foot="सरकारी वेबसाइट नहीं। जाँच: 28 दिसंबर 2026।", err="गलती बताएँ"),
     "en": dict(ask="What did you see on your phone?", stamp="Stop!", do="What to do", how="How the scam works",
-               help="Money already gone? Call 1930", send="Send on WhatsApp", share="Share", save="Save picture", copy="Copy link", done="Copied", back="Back",
+               help="Money already gone? Call 1930", send="Send on WhatsApp", share="Share", save="Save picture", lost="*Money already gone?* Call *1930* at once.", spread="Send this to your family too:", copy="Copy link", done="Copied", back="Back",
                foot="Not a government site. Checked 28 Dec 2026.", err="Report a mistake"),
 }
 
@@ -40,6 +40,11 @@ def picture(code, slug, words, spots):
     text = "".join(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-weight="{weight}" text-anchor="{anchor}">{html.escape(w)}</text>'
                    for w, (x, y, size, fill, weight, anchor) in zip(words[code], spots))
     return f'<svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-{slug}"/>{text}</svg>'
+
+
+def caption(title, ui):
+    """Goes under the shared picture; the link to the scam follows on the next line."""
+    return f'*{title}* 🚫\n\n{ui["lost"]}\n\n{ui["spread"]}\n'
 
 
 def card(code, slug, msg, ui, pic):
@@ -62,7 +67,7 @@ def card(code, slug, msg, ui, pic):
             f'<div class="after"><p><strong>{html.escape(question)}</strong> {inline(answer)}</p></div>'
             f'<p class="src">{inline(source)}</p>'
             f'<div class="act"><a class="wa" href="{html.escape(send)}" rel="noopener">{ui["send"]}</a>'
-            f'<button type="button" class="share" data-share="{html.escape(title, quote=True)}" aria-label="{ui["share"]}" title="{ui["share"]}">{ICON}</button></div></div></article>')
+            f'<button type="button" class="share" data-share="{html.escape(title, quote=True)}" data-caption="{html.escape(caption(title, ui), quote=True)}" aria-label="{ui["share"]}" title="{ui["share"]}">{ICON}</button></div></div></article>')
 
 
 def build(out):
