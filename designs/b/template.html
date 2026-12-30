@@ -16,7 +16,7 @@
 <style>
 :root{--bg:#fff8ea;--ink:#24160e;--soft:#5f4a3c;--line:#d9c6a8;--red:#c01920;--green:#0b6b3a;color-scheme:only light}
 *{box-sizing:border-box}
-html{font-size:18px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{font-size:18px}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.45 system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 /* not :lang(hi), which also matches hi-Latn and every element inside */
 section[lang=hi]{line-height:1.5}
@@ -156,9 +156,9 @@ article .pic,.big article .pic,.bare article .pic{--w:clamp(282px,57cqh,360px)}
 .all .steps{margin-top:.55rem}
 .all .after{margin-top:.6rem;padding:.45rem .8rem;border-left:7px solid var(--red);background:#fff;border-radius:6px 14px 14px 6px}
 .src{margin-top:.2rem}
-.base{display:flex;align-items:center;gap:28px;flex-direction:row-reverse;padding:10px 24px 12px}
-.help{flex:8;min-height:50px}
-footer{flex:5;justify-content:flex-start;flex-wrap:wrap;gap:0 12px;margin-right:4px}
+.base{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;column-gap:32px;padding:10px 24px 12px}
+.help{grid-area:1/2;min-height:50px}
+footer{grid-area:1/1;justify-content:flex-start;flex-wrap:wrap;gap:0 12px}
 }
 </style>
 </head>
@@ -245,7 +245,7 @@ footer{flex:5;justify-content:flex-start;flex-wrap:wrap;gap:0 12px;margin-right:
     var roomy=PARTS.every(function(p){art.dataset.part=p;return attempt(big)});
     function set(p){
       art.dataset.part=p;
-      attempt(roomy?big:{steps:[['',19,17],['nofoot',18,16],['nofoot slim',17,16]],
+      return attempt(roomy?big:{steps:[['',19,17],['nofoot',18,16],['nofoot slim',17,16]],
         how:[['',19,16],['slim',17,16],['bare slim',18,16]],
         after:[['',19,17],['nofoot',18,16],['nofoot slim',17,16],['bare nofoot slim',18,16]]}[p]);
     }
@@ -253,7 +253,8 @@ footer{flex:5;justify-content:flex-start;flex-wrap:wrap;gap:0 12px;margin-right:
     if(now==='steps')return;
     // The other parts keep the picture no taller than it is with the steps, so the three buttons stay put under the thumb.
     cap(Math.round(art.querySelector('.pic').getBoundingClientRect().bottom-art.getBoundingClientRect().top));
-    set(now);
+    // A longer text needs that room itself: then the picture shrinks after all.
+    if(!set(now)){cap(0);set(now)}
   }
   function part(art,name){
     art.dataset.part=name;
