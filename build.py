@@ -19,13 +19,13 @@ SCAMS = [
 ]
 UI = {
     "hl": dict(ask="Phone par kya dikha?", stamp="Ruko!", do="Kya karein", how="Thagi kaise hoti hai",
-               help="Paise chale gaye? 1930 par call karein", send="WhatsApp par bhejein", share="Share karein", copy="Link copy karein", done="Copy ho gaya", back="Wapas",
+               help="Paise chale gaye? 1930 par call karein", send="WhatsApp par bhejein", share="Share karein", save="Photo save karein", copy="Link copy karein", done="Copy ho gaya", back="Wapas",
                foot="Sarkari website nahi. Check: 28 Dec 2026.", err="Galti batayein"),
     "hi": dict(ask="फ़ोन पर क्या दिखा?", stamp="रुको!", do="क्या करें", how="ठगी कैसे होती है",
-               help="पैसे चले गए? 1930 पर कॉल करें", send="WhatsApp पर भेजें", share="शेयर करें", copy="लिंक कॉपी करें", done="कॉपी हो गया", back="वापस",
+               help="पैसे चले गए? 1930 पर कॉल करें", send="WhatsApp पर भेजें", share="शेयर करें", save="फ़ोटो सेव करें", copy="लिंक कॉपी करें", done="कॉपी हो गया", back="वापस",
                foot="सरकारी वेबसाइट नहीं। जाँच: 28 दिसंबर 2026।", err="गलती बताएँ"),
     "en": dict(ask="What did you see on your phone?", stamp="Stop!", do="What to do", how="How the scam works",
-               help="Money already gone? Call 1930", send="Send on WhatsApp", share="Share", copy="Copy link", done="Copied", back="Back",
+               help="Money already gone? Call 1930", send="Send on WhatsApp", share="Share", save="Save picture", copy="Copy link", done="Copied", back="Back",
                foot="Not a government site. Checked 28 Dec 2026.", err="Report a mistake"),
 }
 
@@ -76,10 +76,10 @@ def build(out):
             pic = picture(code, slug, words, spots)
             cards.append(card(code, slug, m[1], ui, pic))
             tiles.append(f'<a class="tile {slug}" href="#{code}-{slug}"><span class="pic" aria-hidden="true">{pic}</span><span class="name">{label[code]}</span></a>')
-        parts.append(f'<section id="{code}" lang="{tag}" data-back="{ui["back"]}"><div class="home"><h2>{ui["ask"]}</h2><div class="tiles">{"".join(tiles)}</div></div>{"".join(cards)}'
+        parts.append(f'<section id="{code}" lang="{tag}" data-back="{ui["back"]}" data-note="{re.split("[.।]", ui["foot"])[0]}"><div class="home"><h2>{ui["ask"]}</h2><div class="tiles">{"".join(tiles)}</div></div>{"".join(cards)}'
                      f'<div class="base"><a class="help" href="tel:1930"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#p-call"/></svg><span>{ui["help"]}</span></a>'
                      f'<footer><span>{ui["foot"]}</span> <a href="{REPO}/issues" rel="noopener">{ui["err"]}</a></footer></div>'
-                     f'<dialog><p><strong>{ui["share"]}</strong></p><a data-to="https://www.facebook.com/sharer/sharer.php?u=URL">Facebook</a><a data-to="https://x.com/intent/post?text=TEXT&amp;url=URL">X</a>'
+                     f'<dialog><p><strong>{ui["share"]}</strong></p><a data-save download="arre-ruko.png" hidden>{ui["save"]}</a><a data-to="https://www.facebook.com/sharer/sharer.php?u=URL">Facebook</a><a data-to="https://x.com/intent/post?text=TEXT&amp;url=URL">X</a>'
                      f'<a data-to="https://t.me/share/url?url=URL&amp;text=TEXT">Telegram</a><button type="button" data-copy data-done="{ui["done"]}">{ui["copy"]}</button><button type="button" data-close>{ui["back"]}</button></dialog></section>')
     nav = "".join(f'<a href="#{c}" data-lang="{c}" lang="{t}">{l}</a>' for c, _, l, t in LANGS)
     page = (ROOT / "template.html").read_text(encoding="utf-8").replace("{{NAME}}", html.escape(NAME)).replace("{{NAV}}", nav).replace("{{PAGE}}", PAGE).replace("{{BODY}}", "".join(parts))

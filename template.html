@@ -124,6 +124,7 @@ footer a{flex:none}
 .nofoot footer{display:none}
 
 dialog{width:min(340px,90vw);background:#fff;color:var(--ink);border:0;border-radius:20px;padding:1rem}
+dialog a[hidden]{display:none}
 dialog::backdrop{background:#24160eb3}
 dialog a,dialog button{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:8px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700}
 
@@ -226,6 +227,7 @@ footer{grid-area:1/1;justify-content:flex-start;flex-wrap:wrap;gap:0 12px}
 (function(){
   var d=document,root=d.documentElement,secs=[].slice.call(d.querySelectorAll('section')),brand=d.querySelector('.brand'),laptop=matchMedia('(min-width:900px)');
   var LOOKS=['big','bare','all','nofoot','slim'],PARTS=['steps','how','after'];
+  var pictures={},W=1080,H=1350,M=60,FONT='system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif';
   function each(list,fn){[].forEach.call(list,fn)}
   // Try each look in turn at the largest text that fits; the picture takes whatever height is left over.
   // Text never goes under 16px. If nothing fits (tiny screen, landscape phone), the page scrolls, so nothing is cut off.
@@ -275,6 +277,57 @@ footer{grid-area:1/1;justify-content:flex-start;flex-wrap:wrap;gap:0 12px}
       t.hash=t.dataset.lang+slug;
       t.dataset.lang===sec.id?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});
     fit();scrollTo(0,0);
+    if(art&&canSend())picture(art).catch(function(){});
+  }
+  // The shared picture (1080x1350) is drawn on the reader's own device from what the page already holds.
+  function canSend(){try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]}))}catch(e){return false}}
+  function drawing(art){
+    var pen=d.createElement('canvas').getContext('2d'),xml=new XMLSerializer(),sec=art.closest('section'),out='',lh=sec.lang==='hi'?1.4:1.28;
+    var say=function(q,from){return (from||art).querySelector(q).textContent.trim()};
+    var safe=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+    function wide(t,size,weight){pen.font=weight+' '+size+'px '+FONT;return pen.measureText(t).width}
+    function wrap(t,size,weight,room){
+      return t.split(/\s+/).reduce(function(l,w){var n=l.length-1,more=l[n]?l[n]+' '+w:w;if(l[n]&&wide(more,size,weight)>room)l.push(w);else l[n]=more;return l},['']);
+    }
+    function text(x,y,size,t,weight,fill,anchor){out+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+(weight||800)+'" fill="'+(fill||'#24160e')+'" text-anchor="'+(anchor||'start')+'">'+safe(t)+'</text>'}
+    function line(t,most,weight,room){var s=most;while(s>20&&wide(t,s,weight)>room)s--;return s}
+    out+='<rect width="1080" height="1350" fill="#fff8ea"/><svg x="60" y="24" width="86" height="86" viewBox="0 0 48 48"><use href="#p-hand"/></svg>';
+    text(164,86,54,'Arre Ruko',900);
+    out+='<rect y="132" width="1080" height="560" fill="'+getComputedStyle(art).getPropertyValue('--tint').trim()+'"/>';
+    out+='<svg x="60" y="162" width="348" height="530" viewBox="0 0 240 365.5">'+[].map.call(art.querySelector('.phone').childNodes,function(n){return xml.serializeToString(n)}).join('')+'</svg>';
+    out+='<g transform="translate(234 574) rotate(-9)"><rect x="-176" y="-70" width="352" height="140" rx="16" fill="#c01920"/><rect x="-167" y="-61" width="334" height="122" rx="10" fill="none" stroke="#fff" stroke-width="5"/>';
+    text(0,33,line(say('.stamp'),96,900,300),say('.stamp'),900,'#fff','middle');out+='</g>';
+    var size=74,x=460,room=W-x-44,rows;
+    for(;size>30;size--){rows=wrap(say('h2'),size,900,room);if(rows.length*size*lh<=500&&rows.every(function(r){return wide(r,size,900)<=room}))break}
+    var y=412-rows.length*size*lh/2+size*.95;
+    rows.forEach(function(r,n){text(x,y+n*size*lh,size,r,900)});
+    var head=say('.steps p'),items=[].map.call(art.querySelectorAll('.steps li'),function(l){return l.textContent}),tall;
+    for(size=60;size>=28;size--){
+      rows=items.map(function(i){return wrap(i,size,500,W-2*M-size*1.75)});
+      tall=size*1.5+rows.reduce(function(s,r){return s+r.length*size*lh+size*.3},0);
+      if(tall<=442&&wide(head,size,900)<=W-2*M)break;
+    }
+    y=718+(442-tall)/2+size;text(M,y,size,head,900);y+=size*1.5;
+    rows.forEach(function(row,n){
+      var r=size*.62;out+='<circle cx="'+(M+r)+'" cy="'+(y-size*.36)+'" r="'+r+'" fill="#24160e"/>';
+      text(M+r,y-size*.08,size*.8,String(n+1),900,'#fff','middle');
+      row.forEach(function(t){text(M+size*1.75,y,size,t,500);y+=size*lh});y+=size*.3;
+    });
+    out+='<rect x="60" y="1176" width="960" height="92" rx="24" fill="#c01920"/>';
+    var help=say('.help',sec),src=say('.src'),note=sec.dataset.note;
+    text(W/2,1238,line(help,44,900,900),help,900,'#fff','middle');
+    size=line(src+'    '+note,27,500,960);text(M,1316,size,src,500,'#5f4a3c');text(W-M,1316,size,note,500,'#5f4a3c','end');
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="'+FONT.replace(/"/g,"'")+'">'+xml.serializeToString(d.querySelector('defs'))+out+'</svg>';
+  }
+  function picture(art){
+    return pictures[art.id]||(pictures[art.id]=new Promise(function(done,fail){
+      var img=new Image();img.onerror=fail;
+      img.onload=function(){
+        var c=d.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(img,0,0,W,H);
+        c.toBlob(function(b){b?done(new File([b],'arre-ruko-'+art.id+'.png',{type:'image/png'})):fail()},'image/png');
+      };
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(drawing(art));
+    }).catch(function(e){delete pictures[art.id];throw e}));
   }
   root.classList.add('js');addEventListener('hashchange',show);addEventListener('resize',fit);show();
   d.addEventListener('click',function(e){
@@ -284,8 +337,13 @@ footer{grid-area:1/1;justify-content:flex-start;flex-wrap:wrap;gap:0 12px}
     if('close' in b.dataset){box.close();return}
     var art=d.querySelector('section.on article.on'),title=art.querySelector('[data-share]').dataset.share,url=location.href.split('#')[0]+'#'+art.id;
     if('share' in b.dataset){
-      if(navigator.share){navigator.share({title:title,text:title,url:url}).catch(function(){});return}
-      each(box.querySelectorAll('a'),function(a){a.href=a.dataset.to.replace('URL',encodeURIComponent(url)).replace('TEXT',encodeURIComponent(title));a.target='_blank';a.rel='noopener'});
+      var link=function(){return navigator.share({title:title,text:title,url:url}).catch(function(){})};
+      // The picture with the title and link as its caption; if a device refuses the picture, the link alone.
+      if(canSend()){picture(art).then(function(f){return navigator.share({files:[f],text:title+'\n'+url})}).catch(function(e){if(!e||e.name!=='AbortError')link()});return}
+      if(navigator.share){link();return}
+      var save=box.querySelector('[data-save]');save.hidden=true;
+      picture(art).then(function(f){if(save.href)URL.revokeObjectURL(save.href);save.href=URL.createObjectURL(f);save.download=f.name;save.hidden=false}).catch(function(){});
+      each(box.querySelectorAll('a[data-to]'),function(a){a.href=a.dataset.to.replace('URL',encodeURIComponent(url)).replace('TEXT',encodeURIComponent(title));a.target='_blank';a.rel='noopener'});
       box.showModal();return}
     if('copy' in b.dataset&&navigator.clipboard)navigator.clipboard.writeText(title+'\n'+url).then(function(){var t=b.textContent;if(t===b.dataset.done)return;b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},2000)});
   });

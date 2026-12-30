@@ -10,6 +10,7 @@ await (async () => {
     await new Promise(r => (f.onload = r));
     const W = f.contentWindow, d = W.document, root = d.documentElement, bad = [], looks = {};
     let views = 0, min = 99, shared = null;
+    Object.defineProperty(W.navigator, 'canShare', { configurable: true, value: () => true });
     Object.defineProperty(W.navigator, 'share', { configurable: true, value: x => ((shared = x), Promise.resolve()) });
     const look = k => {
       views++;
@@ -33,7 +34,9 @@ await (async () => {
       if (on.length !== 1 || a.id !== k) { bad.push('WRONG ' + k); continue; }
       shared = null;
       a.querySelector('.share').click();
-      if (!shared || !shared.url.endsWith('#' + k)) bad.push('SHARE ' + k);
+      for (let i = 0; i < 100 && !shared; i++) await new Promise(r => setTimeout(r, 50));
+      const pic = shared && shared.files && shared.files[0];
+      if (!pic || !shared.text.endsWith('#' + k) || !pic.name.includes(k) || pic.size < 30000) bad.push('SHARE ' + k);
       for (const b of a.querySelectorAll('.tabs button')) {
         if (!root.classList.contains('all')) b.click();
         if (!a.querySelector('.' + b.dataset.part).offsetHeight) bad.push('HIDDEN ' + k + b.dataset.part);
