@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Arre Ruko: copy</title>
+<style>:root{color-scheme:only light}body{margin:0 auto;max-width:560px;padding:14px;background:#fff8ea;color:#24160e;font:18px/1.45 system-ui,sans-serif}h2{font-size:20px;margin:22px 0 8px}img{width:180px;border-radius:16px;display:block}
+button{width:100%;min-height:54px;border:0;border-radius:14px;background:#0b6b3a;color:#fff;font:700 19px system-ui,sans-serif}textarea{width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border:2px solid #d9c6a8;border-radius:12px;background:#fff;color:inherit;font:16px/1.4 system-ui,sans-serif}</style></head>
+<body><h2>Channel photo (press and hold to save)</h2><img src="channel.png" alt="Red stop hand on yellow"><section><h2>Channel description</h2><button type="button">Copy</button><textarea readonly rows="7">Thagi se bachne ke aasan message, family ko forward karne ke liye. Hinglish, Hindi aur English mein. Har message ke saath sarkari source.
+
+Paise chale gaye? Turant 1930 par call karein.
+
+Yeh sarkari channel nahi hai.
+https://openexploit-in.github.io/arre-ruko/</textarea></section><section><h2>Post 1: police video call</h2><button type="button">Copy</button><textarea readonly rows="7">*Video call par koi arrest nahi kar sakta* 🚫
+
+Police, CBI ya judge bankar koi video call par daraye aur paise maange, to woh thug hai. Kanoon mein &quot;digital arrest&quot; jaisi koi cheez nahi hai.
+
+*Aisi call aaye to:*
+1. Call kaat dein
+2. Ghar mein kisi ko batayein
+3. Paise, OTP ya PIN na dein
+
+*Paise chale gaye?* Turant *1930* par call karein.
+
+Bharat Sarkar ki jaankari: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355644</textarea></section><section><h2>Post 2: challan file</h2><button type="button">Copy</button><textarea readonly rows="7">*WhatsApp par challan ki file aayi hai? Use na kholein* 🚫
+
+Thug &quot;aapka challan kata hai&quot; likhkar RTO Challan.apk jaisi file ya link bhejte hain. Yeh challan nahi, ek nakli app hai jo aapke OTP aur bank ki jaankari churata hai.
+
+*Aisa message aaye to:*
+1. File ya link na kholein, app install na karein
+2. Message delete karein, number block karein
+3. Challan sirf echallan.parivahan.gov.in ya apne state ki traffic police ki website/app par dekhein
+
+*App install ho gaya?* Mobile data aur Wi-Fi band karein, aur Settings se challan wala aur har anjaan app hatayein. Asli virus chhupa reh sakta hai, isliye phone check hone tak usmein internet ya bank app na chalayein. Doosre phone se bank ko batayein. Paise gaye hon to turant *1930* par call karein.
+
+CERT-In (Bharat Sarkar): https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADV01&amp;CACODE=CICA-2026-3492</textarea></section><section><h2>Post 3: customer care number</h2><button type="button">Copy</button><textarea readonly rows="7">*Google par mila customer care number thug ka ho sakta hai* 🚫
+
+Thug search mein bank aur companies ke naam se apne number daal dete hain. Aap call karte hain, aur woh &quot;verification&quot; ke bahane card ki jaankari maang lete hain.
+
+*Customer care ko call karna ho to:*
+1. Number sirf bank ya company ki apni website se lein
+2. Search mein saamne dikhe number par call na karein
+3. Mobile number jaisa dikhe to call na karein
+4. Card number, OTP ya PIN kisi ko na batayein
+
+*Paise chale gaye?* Turant *1930* par call karein.
+
+RBI ki jaankari (page 10): https://www.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%20BEAWARE.pdf</textarea></section>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var t=b.nextElementSibling;
+  function say(w){b.textContent=w;setTimeout(function(){b.textContent='Copy'},2500)}
+  function old(){t.focus();t.setSelectionRange(0,t.value.length);say(document.execCommand('copy')?'Copied':'Text is selected: tap Copy in the menu')}
+  if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(function(){say('Copied')},old);else old();
+});
+</script></body></html>
