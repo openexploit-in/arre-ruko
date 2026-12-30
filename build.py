@@ -42,9 +42,15 @@ def picture(code, slug, words, spots):
     return f'<svg class="phone" viewBox="0 0 240 400" preserveAspectRatio="xMidYMin slice"><use href="#p-{slug}"/>{text}</svg>'
 
 
-def caption(title, ui):
+# A scam whose first aid is more than "call 1930" gets its own caption line, shortened from its message.
+LOST = {("challan", "hl"): "*App install ho gaya?* Mobile data aur Wi-Fi band karein, doosre phone se bank ko batayein. Paise gaye hon to turant *1930* par call karein.",
+        ("challan", "hi"): "*ऐप इंस्टॉल हो गया?* मोबाइल डेटा और Wi-Fi बंद करें, दूसरे फ़ोन से बैंक को बताएँ। पैसे गए हों तो तुरंत *1930* पर कॉल करें।",
+        ("challan", "en"): "*Already installed it?* Turn off mobile data and Wi-Fi, and tell your bank from another phone. If money has gone, call *1930* at once."}
+
+
+def caption(title, code, slug):
     """Goes under the shared picture; the link to the scam follows on the next line."""
-    return f'*{title}* 🚫\n\n{ui["lost"]}\n\n{ui["spread"]}\n'
+    return f'*{title}* 🚫\n\n{LOST.get((slug, code), UI[code]["lost"])}\n\n{UI[code]["spread"]}\n'
 
 
 def card(code, slug, msg, ui, pic):
@@ -67,7 +73,7 @@ def card(code, slug, msg, ui, pic):
             f'<div class="after"><p><strong>{html.escape(question)}</strong> {inline(answer)}</p></div>'
             f'<p class="src">{inline(source)}</p>'
             f'<div class="act"><a class="wa" href="{html.escape(send)}" rel="noopener">{ui["send"]}</a>'
-            f'<button type="button" class="share" data-share="{html.escape(title, quote=True)}" data-caption="{html.escape(caption(title, ui), quote=True)}" aria-label="{ui["share"]}" title="{ui["share"]}">{ICON}</button></div></div></article>')
+            f'<button type="button" class="share" data-share="{html.escape(title, quote=True)}" data-caption="{html.escape(caption(title, code, slug), quote=True)}" aria-label="{ui["share"]}" title="{ui["share"]}">{ICON}</button></div></div></article>')
 
 
 def build(out):

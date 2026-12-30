@@ -1,7 +1,7 @@
 """Builds docs/copy.html (the channel's texts with a copy button each, for posting from the phone) and CHANNEL.md (the same texts). Run: python3 copy_page.py"""
 import html, pathlib, re
 
-from build import PAGE, UI, caption
+from build import PAGE, caption
 
 ROOT = pathlib.Path(__file__).resolve().parent
 ABOUT = """Thagi se bachne ke aasan message, family ko forward karne ke liye. Hinglish, Hindi aur English mein. Har message ke saath sarkari source.
@@ -15,7 +15,7 @@ POSTS = [("Post 1: police video call", "2026-12-27-digital-arrest", "digital-arr
 
 def post(name, slug):
     title = re.search(r"^## Hinglish\n\n```\n(.*?)\n", (ROOT / "messages" / f"{name}.md").read_text(encoding="utf-8"), re.S | re.M)[1]
-    return caption(re.sub(r"[*🚫]", "", title).strip(), UI["hl"]) + f"{PAGE}#hl-{slug}"
+    return caption(re.sub(r"[*🚫]", "", title).strip(), "hl", slug) + f"{PAGE}#hl-{slug}"
 
 
 def picture(slug):
