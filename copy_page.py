@@ -8,18 +8,22 @@ Paise chale gaye? Turant 1930 par call karein.
 
 Yeh sarkari channel nahi hai.
 https://openexploit-in.github.io/arre-ruko/"""
-POSTS = [("Post 1: police video call", "2026-12-27-digital-arrest"), ("Post 2: challan file", "2026-03-17-challan-apk"), ("Post 3: customer care number", "fake-helpline")]
+POSTS = [("Post 1: police video call", "2026-12-27-digital-arrest", "digital-arrest"), ("Post 2: challan file", "2026-03-17-challan-apk", "challan"), ("Post 3: customer care number", "fake-helpline", "customer-care")]
 
 
 def message(name):
     return re.search(r"^## Hinglish\n\n```\n(.*?)\n```", (ROOT / "messages" / f"{name}.md").read_text(encoding="utf-8"), re.S | re.M)[1]
 
 
-texts = [("Channel description", ABOUT)] + [(label, message(name)) for label, name in POSTS]
-blocks = "".join(f'<section><h2>{html.escape(t)}</h2><button type="button">Copy</button><textarea readonly rows="7">{html.escape(b)}</textarea></section>' for t, b in texts)
+def picture(slug):
+    return f'<p>1. Press and hold the picture to save it. 2. Copy the text for the caption.</p><img class="post" src="post-{slug}.png" alt="">' if slug else ""
+
+
+texts = [("Channel description", ABOUT, None)] + [(label, message(name), slug) for label, name, slug in POSTS]
+blocks = "".join(f'<section><h2>{html.escape(t)}</h2>{picture(slug)}<button type="button">Copy</button><textarea readonly rows="7">{html.escape(b)}</textarea></section>' for t, b, slug in texts)
 (ROOT / "docs" / "copy.html").write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Arre Ruko: copy</title>
-<style>:root{{color-scheme:only light}}body{{margin:0 auto;max-width:560px;padding:14px;background:#fff8ea;color:#24160e;font:18px/1.45 system-ui,sans-serif}}h2{{font-size:20px;margin:22px 0 8px}}img{{width:180px;border-radius:16px;display:block}}
+<style>:root{{color-scheme:only light}}body{{margin:0 auto;max-width:560px;padding:14px;background:#fff8ea;color:#24160e;font:18px/1.45 system-ui,sans-serif}}h2{{font-size:20px;margin:22px 0 8px}}p{{margin:0 0 8px}}img{{width:180px;border-radius:16px;display:block}}img.post{{width:100%;margin-bottom:10px}}
 button{{width:100%;min-height:54px;border:0;border-radius:14px;background:#0b6b3a;color:#fff;font:700 19px system-ui,sans-serif}}textarea{{width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border:2px solid #d9c6a8;border-radius:12px;background:#fff;color:inherit;font:16px/1.4 system-ui,sans-serif}}</style></head>
 <body><h2>Channel photo (press and hold to save)</h2><img src="channel.png" alt="Red stop hand on yellow">{blocks}
 <script>

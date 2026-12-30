@@ -2,7 +2,7 @@
 
 Photo: [channel.png](https://openexploit-in.github.io/arre-ruko/channel.png)
 
-One post a day, in this order. The posts are the checked Hinglish messages, word for word.
+One post a day, in this order. The posts are the checked Hinglish messages, word for word, each sent as the caption of its picture (drawn by `post_images.py`).
 
 ## Channel name
 
@@ -23,6 +23,8 @@ https://openexploit-in.github.io/arre-ruko/
 
 ## Post 1: police video call
 
+Picture: [post-digital-arrest.png](https://openexploit-in.github.io/arre-ruko/post-digital-arrest.png)
+
 ```
 *Video call par koi arrest nahi kar sakta* 🚫
 
@@ -40,6 +42,8 @@ Bharat Sarkar ki jaankari: https://www.pib.gov.in/PressReleasePage.aspx?PRID=235
 
 ## Post 2: challan file
 
+Picture: [post-challan.png](https://openexploit-in.github.io/arre-ruko/post-challan.png)
+
 ```
 *WhatsApp par challan ki file aayi hai? Use na kholein* 🚫
 
@@ -56,6 +60,8 @@ CERT-In (Bharat Sarkar): https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADV
 ```
 
 ## Post 3: customer care number
+
+Picture: [post-customer-care.png](https://openexploit-in.github.io/arre-ruko/post-customer-care.png)
 
 ```
 *Google par mila customer care number thug ka ho sakta hai* 🚫
