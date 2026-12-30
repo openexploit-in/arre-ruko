@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAME}}: thagi se bachein, aasan bhasha mein</title>
+<meta name="description" content="Digital arrest, nakli challan app, nakli customer care number: kya karein, Hinglish, Hindi aur English mein.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{NAME}}">
+<meta property="og:title" content="{{NAME}}: yeh thagi hai kya?">
+<meta property="og:description" content="Aam thagi ke tareeke, aur ab kya karein. Hinglish, Hindi aur English mein.">
+<meta property="og:url" content="{{PAGE}}">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffc20e">
+<style>
+:root{--sun:#ffc20e;--ink:#14110c;--plate:#fff;--red:#c4161c;--green:#0a6638;--k:1.5;--pic:76px;--hero:150px;color-scheme:only light}
+*{box-sizing:border-box}
+html{font-size:18px;background:var(--sun)}
+body{margin:0;background:var(--sun);color:var(--ink);font:500 1rem/1.35 system-ui,"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",sans-serif}
+h1,h2,h3,p,ol{margin:0;padding:0}ol{list-style:none}
+h1,h2,h3,b,strong{font-weight:900}
+svg{display:block}i{font-style:normal}a{color:inherit}
+a:focus-visible,button:focus-visible{outline:4px solid #0b3fa8;outline-offset:2px}
+.road a:focus-visible,.road button:focus-visible{outline-color:#fff}
+[lang=hi]{line-height:1.45}
+
+/* language and back, along the top */
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px 0;width:100%;max-width:680px;margin:0 auto}
+.langs{display:flex;gap:4px}
+.langs a{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 5px;border:2px solid transparent;font-size:16px;font-weight:700;text-decoration:none;line-height:1.2}
+.langs a[aria-current]{background:var(--ink);color:var(--sun)}
+.back{display:none;align-items:center;gap:4px;min-height:44px;font-size:16px;font-weight:900;text-decoration:none}
+.back svg{width:20px;height:20px}.back svg+svg{width:36px;height:36px}
+.mini{display:none}
+.athome .langs{flex:1}.athome .langs a{flex:1;border-color:var(--ink)}
+
+.view{display:flex;flex-direction:column;gap:7px;width:100%;padding-top:7px}
+.view>*:not(.road){width:calc(100% - 20px);max-width:660px;margin-left:auto;margin-right:auto}
+
+/* a painted board: thick edge, thin line inside it */
+.board,.hero{border:5px solid var(--ink);border-radius:12px;outline:2px solid var(--ink);outline-offset:-10px;padding:12px}
+.board{display:grid;grid-template-columns:var(--pic) minmax(0,1fr);gap:10px;align-items:center}
+.board h2{font-size:calc(var(--k)*1rem);line-height:1.17;letter-spacing:-.01em}
+[lang=hi] .board h2{line-height:1.32;letter-spacing:0}
+.scene i{display:block;position:relative;aspect-ratio:1}
+.scene svg,.hero svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.scene .halt{display:none}
+
+/* home */
+.hero{display:grid;grid-template-columns:var(--hero) minmax(0,auto);justify-content:center;gap:16px;align-items:center;flex:1}
+.hero i{display:block;position:relative;width:var(--hero);height:var(--hero)}
+h1{font-size:calc(var(--hero)*.36);line-height:1.02;letter-spacing:-.02em}
+[lang=hi] h1{line-height:1.3;letter-spacing:0}
+.choose{display:flex;flex-direction:column;gap:7px}
+.choose h2{font-size:1.1rem;line-height:1.3;text-align:center}
+.signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.signs a{display:flex;flex-direction:column;background:var(--ink);color:var(--sun);border:4px solid var(--ink);border-radius:12px;text-decoration:none;font-weight:800;text-align:center;line-height:1.22}
+.signs svg{width:100%;height:auto;max-height:17vh}
+.signs span{flex:1;display:flex;align-items:center;justify-content:center;padding:5px 1px 3px;font-size:max(16px,.85rem)}
+[lang=hi] .signs span{line-height:1.35}
+
+/* the three faces of a board, on phones */
+.tabs{display:none}
+.tabs button{min-height:46px;padding:2px 3px;border:3px solid var(--ink);background:var(--plate);color:var(--ink);font:800 16px/1.18 system-ui,"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",sans-serif;cursor:pointer;min-width:0}
+[lang=hi] .tabs button{line-height:1.25}
+.tabs button+button{border-left-width:0}
+.tabs button:first-child{border-radius:10px 0 0 10px}.tabs button:last-child{border-radius:0 10px 10px 0}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--sun)}
+.faces h3{font-size:1.05rem;line-height:1.3}
+.steps{display:flex;flex-direction:column;gap:4px}
+.steps ol{flex:1;display:grid;gap:5px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);background:var(--plate);border:3px solid var(--ink);border-radius:9px;min-height:40px}
+.n{display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--sun);font-size:1.5rem;font-weight:900;line-height:1}
+.t{align-self:center;padding:4px 8px;overflow-wrap:anywhere;font-weight:600}
+.how,.after{background:var(--plate);border:3px solid var(--ink);border-radius:9px;padding:8px 11px;overflow-wrap:anywhere}
+.how{display:flex;flex-direction:column}
+.src,.foot,.foot2{font-size:max(13px,.8rem);line-height:1.3}
+.src a,.foot a,.foot2 a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.src{margin-top:auto}
+.foot2{display:none;border-top:3px solid var(--ink)}
+.short p{font-size:1.5rem;line-height:1.35}
+
+/* the road */
+.road{margin-top:auto;background:var(--ink);color:#fff;border-top:4px solid var(--ink);padding:7px max(10px,calc((100% - 660px)/2));display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:7px}
+.road>*{max-width:660px}
+.wa,.help,.share{display:flex;align-items:center;justify-content:center;min-height:46px;border:3px solid #fff;border-radius:9px;color:#fff;text-align:center;text-decoration:none;font:800 1rem/1.2 system-ui,"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",sans-serif;padding:2px 6px}
+.wa{background:var(--green)}
+.share{background:var(--ink);padding:0;cursor:pointer}.share svg{width:26px;height:26px}
+.help{background:var(--red);grid-column:1/-1}.help b{font-size:1.2em}
+.foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:3px dashed var(--sun);margin-bottom:-6px}
+.foot a,.foot2 a{flex:none}
+.foot a{color:var(--sun)}
+
+dialog{width:min(330px,90vw);background:var(--sun);color:var(--ink);border:5px solid var(--ink);border-radius:12px;padding:14px}
+dialog::backdrop{background:rgba(20,17,12,.75)}
+dialog a,dialog button{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:8px;border:3px solid var(--ink);border-radius:9px;background:var(--plate);color:var(--ink);text-decoration:none;font:800 1rem/1.2 system-ui,"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",sans-serif;cursor:pointer}
+
+/* with the script: one view at a time, exactly as tall as the window */
+.js section{display:none}
+.js section.on{display:flex;flex-direction:column;min-height:var(--h)}
+.js .view{display:none}
+.js .view.on{display:flex;flex:1}
+.js section:not(.athome) .back{display:flex}
+.js .foot2{border-top:3px solid var(--ink)}
+.nofoot article .foot{display:none}
+.nofoot .foot2{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+@media(max-width:899px){
+  .js .tabs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.1fr)}
+  .js .faces{flex:1;display:grid}
+  /* all three share one cell, so the board stays put when a tab is tapped */
+  .js .faces>*{grid-area:1/1;visibility:hidden}
+  .js [data-face=steps] .steps,.js [data-face=how] .how,.js [data-face=after] .after{visibility:visible}
+  .solo .faces>*{display:none}
+  .solo [data-face=steps] .steps,.solo [data-face=how] .how{display:flex}.solo [data-face=after] .after{display:block}
+  /* small phones: the title keeps its place, the picture shrinks (or goes) and the spare edges go */
+  .tight .board{grid-template-columns:46px minmax(0,1fr);gap:8px;padding:4px 7px;border-width:4px;outline:0}
+  .nopic .board{display:block}.nopic .scene{display:none}
+  .tight .view{gap:5px;padding-top:5px}.tight header{padding-top:3px}
+  .tight .tabs button{min-height:44px;padding:0 3px;border-width:2px}
+  .tight .steps{gap:1px}.tight .steps ol{gap:3px}.tight .steps li{border-width:2px;grid-template-columns:34px minmax(0,1fr)}
+  .tight .t{padding:1px 6px;line-height:1.28}.tight [lang=hi] .t,.tight[lang=hi] .t{line-height:1.4}
+  .tight .road{padding:5px 10px;gap:5px;border-top-width:0}.tight .wa,.tight .help,.tight .share{min-height:44px;border-width:2px;padding:0 5px}
+  /* last resort: the title shares the "how" tab only */
+  .bare article:not([data-face=how]) .board{display:none}
+}
+
+@media(max-width:374px){.back svg+svg{width:30px;height:30px}.langs{gap:2px}}
+
+/* laptop: picture and title on the left, plates on the right */
+@media(min-width:900px){
+  header{max-width:1200px;padding:8px 20px 0}
+  .mini{gap:8px}
+  section:not(.athome) .mini{display:flex}
+  .mini a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px 0 3px;border:3px solid var(--ink);border-radius:9px;background:var(--plate);font-size:16px;font-weight:800;line-height:1.15;text-decoration:none}
+  .mini svg{width:42px;height:42px}
+  .mini a[aria-current]{background:var(--ink);color:var(--sun)}
+  .langs a{font-size:17px;padding:0 12px}
+  .athome .langs{flex:0 1 420px;margin-left:auto}
+  .view,.js .view.on{display:grid;grid-template-columns:minmax(20px,1fr) minmax(0,480px) minmax(0,660px) minmax(20px,1fr);grid-template-rows:1fr auto auto;gap:12px 20px;padding-top:10px}
+  .js .view:not(.on){display:none}
+  .view>*:not(.road){width:auto;max-width:none;margin:0}
+  .faces{display:contents}
+  .board{grid-area:1/2;display:flex;flex-direction:column;align-items:stretch;padding:18px;gap:12px}
+  .scene{flex:1;min-height:120px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .scene i,.scene .halt{display:block;aspect-ratio:auto}
+  .how{grid-area:2/2}
+  .steps{grid-area:1/3}
+  .after{grid-area:2/3}
+  .steps li{grid-template-columns:64px minmax(0,1fr)}.n{font-size:2rem}.t{padding:6px 14px;font-size:1.1rem}
+  .faces h3{font-size:1.2rem}
+  .hero{grid-area:1/2/3/3;display:flex;flex-direction:column;padding:20px;gap:8px}
+  .hero i{flex:1;width:100%;height:auto;min-height:160px}
+  h1{font-size:4rem;text-align:center}h1 br{display:none}
+  .choose{grid-area:1/3/3/4;justify-content:center;gap:16px}
+  .choose h2{font-size:2rem}.signs{gap:14px}.signs a{border-width:6px}.signs svg{max-height:none}.signs span{font-size:1.15rem;padding:10px 4px}
+  .road{grid-area:3/1/4/-1;grid-template-columns:minmax(0,1fr) 60px minmax(0,1.3fr);gap:8px 12px;padding:10px max(20px,calc((100% - 1160px)/2)) 6px}
+  .road>*{max-width:none}
+  .wa,.help,.share{min-height:54px;font-size:1.1rem}
+  article .help{grid-column:3}
+  .foot{justify-content:center;gap:24px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero svg{animation:halt .35s ease-out}
+  @keyframes halt{from{transform:scale(.8)}to{transform:none}}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="stop" viewBox="0 0 200 200">
+<polygon fill="#14110c" points="59,2 141,2 198,59 198,141 141,198 59,198 2,141 2,59"/>
+<polygon fill="#fff" points="62,9 138,9 191,62 191,138 138,191 62,191 9,138 9,62"/>
+<polygon fill="#c4161c" points="65.5,17 134.5,17 183,65.5 183,134.5 134.5,183 65.5,183 17,134.5 17,65.5"/>
+<g stroke="#fff" stroke-width="16" stroke-linecap="round" fill="none">
+<line x1="63" y1="68" x2="63" y2="122"/><line x1="82" y1="51" x2="82" y2="122"/><line x1="101" y1="47" x2="101" y2="122"/><line x1="120" y1="58" x2="120" y2="122"/><line x1="118" y1="136" x2="146" y2="100"/>
+</g>
+<rect fill="#fff" x="55" y="106" width="73" height="54" rx="22"/>
+<rect fill="#fff" x="55" y="106" width="73" height="24"/>
+</symbol>
+<symbol id="p-digital-arrest" viewBox="0 0 120 120">
+<rect x="3" y="3" width="114" height="114" rx="12" fill="#fff" stroke="#14110c" stroke-width="5"/>
+<rect x="28" y="9" width="64" height="102" rx="10" fill="#14110c"/>
+<rect x="34" y="17" width="52" height="78" fill="#bfe3f2"/>
+<polygon fill="#b98b34" points="34,95 38,82 52,76 68,76 82,82 86,95"/>
+<circle cx="60" cy="61" r="17" fill="#a5673f"/>
+<polygon fill="#b98b34" points="38,33 48,23 72,23 82,33 77,43 43,43"/>
+<rect x="43" y="42" width="34" height="5" fill="#14110c"/>
+<polygon fill="#14110c" points="41,47 79,47 72,52 48,52"/>
+<rect x="42" y="55" width="36" height="10" rx="5" fill="#14110c"/>
+<circle cx="53" cy="60" r="3" fill="#fff"/><circle cx="67" cy="60" r="3" fill="#fff"/>
+<line x1="53" y1="71" x2="67" y2="71" stroke="#14110c" stroke-width="4" stroke-linecap="round"/>
+<circle cx="60" cy="103" r="6" fill="#c4161c"/>
+</symbol>
+<symbol id="p-challan" viewBox="0 0 120 120">
+<rect x="3" y="3" width="114" height="114" rx="12" fill="#fff" stroke="#14110c" stroke-width="5"/>
+<polygon fill="#ffe9a8" stroke="#14110c" stroke-width="4" points="26,12 76,12 95,31 95,108 26,108"/>
+<polygon fill="#14110c" points="76,12 95,31 76,31"/>
+<rect x="34" y="34" width="52" height="14" rx="7" fill="#14110c"/>
+<circle cx="50" cy="41" r="4" fill="#fff"/><circle cx="70" cy="41" r="4" fill="#fff"/>
+<polygon fill="#1f5fa8" points="43,68 50,56 69,56 77,68"/>
+<polygon fill="#fff" points="49,67 53,60 58,60 58,67"/><polygon fill="#fff" points="62,67 62,60 67,60 71,67"/>
+<rect x="33" y="67" width="55" height="14" rx="4" fill="#1f5fa8"/>
+<circle cx="46" cy="82" r="7" fill="#14110c"/><circle cx="46" cy="82" r="3" fill="#fff"/>
+<circle cx="75" cy="82" r="7" fill="#14110c"/><circle cx="75" cy="82" r="3" fill="#fff"/>
+<rect x="34" y="95" width="52" height="5" fill="#14110c"/>
+</symbol>
+<symbol id="p-customer-care" viewBox="0 0 120 120">
+<rect x="3" y="3" width="114" height="114" rx="12" fill="#fff" stroke="#14110c" stroke-width="5"/>
+<polygon fill="#1f5fa8" points="22,114.5 28,98 48,90 72,90 92,98 98,114.5"/>
+<circle cx="60" cy="54" r="29" fill="#14110c"/>
+<circle cx="60" cy="63" r="26" fill="#a5673f"/>
+<path fill="none" stroke="#c4161c" stroke-width="7" d="M24 60A36 36 0 0 1 96 60"/>
+<rect x="17" y="54" width="15" height="25" rx="6" fill="#c4161c"/><rect x="88" y="54" width="15" height="25" rx="6" fill="#c4161c"/>
+<rect x="36" y="54" width="48" height="13" rx="6.5" fill="#14110c"/>
+<circle cx="51" cy="60.5" r="3.8" fill="#fff"/><circle cx="69" cy="60.5" r="3.8" fill="#fff"/>
+<polyline fill="none" stroke="#14110c" stroke-width="4" points="96,78 92,92 74,96"/>
+<circle cx="72" cy="96" r="5" fill="#14110c"/>
+<line x1="53" y1="79" x2="67" y2="79" stroke="#14110c" stroke-width="4" stroke-linecap="round"/>
+</symbol>
+<symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3.5" fill="#fff"/><circle cx="6" cy="12" r="3.5" fill="#fff"/><circle cx="18" cy="19" r="3.5" fill="#fff"/><polyline fill="none" stroke="#fff" stroke-width="2.5" points="18,5 6,12 18,19"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><polyline fill="none" stroke="#14110c" stroke-width="5" points="17,3 7,12 17,21"/></symbol>
+</defs>
+</svg>
+<main>{{BODY}}</main>
+<script>
+(function(){
+  var d=document,root=d.documentElement,secs=[].slice.call(d.querySelectorAll('section')),sec,view,was='';
+  function each(list,f){[].forEach.call(list,f)}
+  function set(s,k,pic,hero){root.style.fontSize=s+'px';root.style.setProperty('--k',k);root.style.setProperty('--pic',pic+'px');root.style.setProperty('--hero',hero+'px')}
+  function ok(){
+    if(root.scrollHeight>innerHeight||root.scrollWidth>innerWidth)return false;
+    return [].every.call(view.querySelectorAll('[data-fit]'),function(e){return e.scrollWidth<=e.clientWidth+1});
+  }
+  // Biggest text that fits without scrolling, never under 16px. For each size, the small picture and title
+  // are tried first: if even those don't fit, the size is skipped.
+  function size(max,min){
+    var K=[1.7,1.5,1.35],P=[112,88,64],H=[230,200,170,140,112,84],s,i,j;
+    // home: the stop sign gets the space first, then the text grows
+    if(sec.classList.contains('athome')){for(i=0;i<6;i++)for(s=max;s>=min;s-=.5){set(s,K[2],P[2],H[i]);if(ok())return true}return false}
+    for(s=max;s>=min;s-=.5){
+      set(s,K[2],P[2],84);if(!ok())continue;
+      for(i=0;i<3;i++)for(j=0;j<3;j++){set(s,K[i],P[j],84);if(ok())return true}
+    }
+    return false;
+  }
+  function tiny(){for(var k=1.3;k>=1.12;k-=.06){set(16,k,56,84);if(ok())return true}return false}
+  function fit(){
+    root.style.setProperty('--h',innerHeight+'px');root.classList.remove('nofoot','tight','nopic','solo','bare');
+    if(size(22,17))return;
+    if(sec.classList.contains('athome')||innerWidth>=900){size(16.5,16)||set(16,1.35,64,84);return}
+    root.classList.add('nofoot');if(size(19,16))return;
+    root.classList.add('tight');if(size(18,16)||tiny())return;
+    root.classList.add('nopic');if(size(18,16)||tiny())return;
+    root.classList.add('solo');if(size(16,16)||tiny())return;
+    root.classList.add('bare');if(size(18,16)||tiny())return;
+    root.classList.remove('nofoot','tight','nopic','solo','bare');
+    set(16,1.35,64,84); // smaller than any size we promise: the page scrolls, nothing is cut off
+  }
+  function face(f){view.dataset.face=f;each(view.querySelectorAll('.tabs button'),function(b){b.setAttribute('aria-pressed',b.dataset.face===f)})}
+  function show(){
+    var h=location.hash.slice(1),art=h&&d.getElementById(h);
+    if(!art||art.tagName!=='ARTICLE')art=null;
+    sec=art?art.parentNode:secs.filter(function(s){return h===s.id||h.indexOf(s.id+'-')===0})[0]||secs[0];
+    view=art||sec.querySelector('.home');
+    var slug=art?art.id.slice(sec.id.length):'',keep=slug&&slug===was.slug?was.face():'steps';
+    each(d.querySelectorAll('dialog[open]'),function(x){x.close()});
+    each(secs,function(s){s.classList.toggle('on',s===sec);s.classList.toggle('athome',!art)});
+    each(d.querySelectorAll('.view'),function(v){v.classList.toggle('on',v===view)});
+    root.lang=sec.lang;
+    if(art)face(keep);
+    was={slug:slug,face:function(){return art?art.dataset.face:'steps'}};
+    each(sec.querySelectorAll('.langs a'),function(t){t.hash=t.dataset.lang+slug;t.dataset.lang===sec.id?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});
+    each(sec.querySelectorAll('.mini a'),function(t){t.hash==='#'+(art?art.id:'')?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
+    fit();scrollTo(0,0);
+  }
+  root.classList.add('js');addEventListener('hashchange',show);addEventListener('resize',fit);show();
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if('face' in b.dataset){face(b.dataset.face);if(root.classList.contains('solo'))fit();return}
+    var box=sec.querySelector('dialog');
+    if('close' in b.dataset){box.close();return}
+    var title=view.querySelector('[data-share]').dataset.share,url=location.href.split('#')[0]+'#'+view.id;
+    if('share' in b.dataset){
+      if(navigator.share){navigator.share({title:title,text:title,url:url}).catch(function(){});return}
+      each(box.querySelectorAll('[data-to]'),function(a){a.href=a.dataset.to.replace('URL',encodeURIComponent(url)).replace('TEXT',encodeURIComponent(title));a.target='_blank';a.rel='noopener'});
+      box.showModal();return}
+    if('copy' in b.dataset&&navigator.clipboard)navigator.clipboard.writeText(title+'\n'+url).then(function(){var t=b.textContent;if(t===b.dataset.done)return;b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},2000)});
+  });
+})();
+</script>
+</body>
+</html>

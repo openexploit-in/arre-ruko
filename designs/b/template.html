@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAME}}: thagi se bachein, aasan bhasha mein</title>
+<meta name="description" content="Digital arrest, nakli challan app, nakli customer care number: kya karein, Hinglish, Hindi aur English mein.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{NAME}}">
+<meta property="og:title" content="{{NAME}}: yeh thagi hai kya?">
+<meta property="og:description" content="Aam thagi ke tareeke, aur ab kya karein. Hinglish, Hindi aur English mein.">
+<meta property="og:url" content="{{PAGE}}">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#fff8ea">
+<style>
+:root{--bg:#fff8ea;--ink:#24160e;--soft:#5f4a3c;--line:#d9c6a8;--red:#c01920;--green:#0b6b3a;color-scheme:only light}
+*{box-sizing:border-box}
+html{font-size:18px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.45 system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+/* not :lang(hi), which also matches hi-Latn and every element inside */
+section[lang=hi]{line-height:1.5}
+a{color:inherit}h1,h2,p,ol{margin:0}
+button,.wa,.help{font:inherit;font-weight:700;line-height:1.2;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #1550b0;outline-offset:2px}
+svg{display:block}
+
+/* top bar: the hand (home) turns into an arrow (inside a scam) */
+header{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;max-width:640px;margin:0 auto;padding:4px 14px;min-height:52px}
+.brand{display:flex;align-items:center;gap:7px;min-height:44px;text-decoration:none}
+.brand svg{width:38px;height:38px;flex:none}
+h1{font-size:18px;line-height:1;font-weight:900;letter-spacing:-.01em}
+h1 span{display:block}
+.brand .arrow,.brand b{display:none}
+.inside .brand .hand{display:none}.inside .brand .arrow{display:block}
+header nav{display:flex;gap:2px}
+header nav a{display:flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;padding:0 7px;border-radius:12px;font-size:16px;line-height:1.2;text-decoration:none}
+header nav a[aria-current]{background:var(--ink);color:#fff;font-weight:700}
+
+main{flex:1;display:flex;flex-direction:column;width:100%;max-width:640px;margin:0 auto}
+section{display:flex;flex-direction:column;flex:1}
+.js section,.js article,.js .home{display:none}
+.js section.on{display:flex}
+
+/* one colour per scam, the same on the home tile and inside */
+.digital-arrest{--tint:#ffbf3f}.challan{--tint:#86d6bd}.customer-care{--tint:#96caf5}
+.pic{position:relative;display:block;overflow:hidden;container-type:size}
+.phone{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:var(--w);height:min(100%,calc(var(--w)*1.6667));font-family:system-ui,"Noto Sans Devanagari",sans-serif}
+
+/* home */
+.home{flex:1;flex-direction:column;padding:2px 14px 0}
+.js .home.on,.home{display:flex}
+.js .home:not(.on){display:none}
+.home h2{font-size:1.4rem;line-height:1.3;font-weight:800;margin-bottom:8px}
+.tiles{flex:1;display:grid;grid-auto-rows:minmax(88px,1fr);gap:10px}
+.tile{display:grid;grid-template-columns:136px 1fr;background:var(--tint);border-radius:20px;overflow:hidden;text-decoration:none}
+.tile .pic{--w:104px;margin-top:10px}
+.name{align-self:center;padding:6px 40px 6px 6px;font-size:1.3rem;line-height:1.3;font-weight:800;position:relative}
+.name::after{content:"";position:absolute;right:20px;top:50%;width:12px;height:12px;border:solid var(--ink);border-width:4px 4px 0 0;transform:translateY(-50%) rotate(45deg)}
+.tile:active{filter:brightness(.94)}
+
+/* a scam on a phone: coloured band with the picture and title, then the parts */
+article{flex:1;display:grid;grid-template-columns:148px 1fr;grid-template-rows:minmax(auto,var(--cap,1fr)) var(--rest,auto)}
+.js article.on{display:grid}
+article::before{content:"";grid-area:1/1/2/3;background:var(--tint)}
+article .pic{grid-area:1/1/2/2;--w:110px;margin-top:8px;min-height:120px}
+article h2{grid-area:1/2/2/3;align-self:center;padding:8px 12px 8px 0;font-size:1.2rem;line-height:1.3;font-weight:800;overflow-wrap:break-word;min-width:0}
+section[lang=hi] h2{line-height:1.38}
+.body{grid-area:2/1/3/3;display:flex;flex-direction:column;padding:8px 14px 0;min-width:0;overflow-wrap:break-word}
+.stamp{position:absolute;left:52%;bottom:2px;transform:translateX(-50%) rotate(-9deg);background:var(--red);color:#fff;border:3px solid #fff;outline:4px solid var(--red);border-radius:7px;padding:.02em .32em;font-size:18px;line-height:1.25;font-weight:900;white-space:nowrap;animation:land .38s .25s cubic-bezier(.2,.9,.3,1.2) backwards}
+@keyframes land{from{opacity:0;transform:translateX(-50%) rotate(8deg) scale(2.4)}}
+@media(prefers-reduced-motion:reduce){.stamp{animation:none}}
+.big article{grid-template-columns:1fr;grid-template-rows:minmax(auto,var(--cap,1fr)) auto var(--rest,auto)}
+.big article::before{grid-area:1/1/3/2}
+.big article .pic{grid-area:1/1/2/2;--w:196px;min-height:207px}
+.big article h2{grid-area:2/1/3/2;padding:10px 14px;background:var(--tint);font-size:1.3rem;z-index:1}
+.big .body{grid-area:3/1/4/2}
+.big .stamp{font-size:30px;left:50%;bottom:6px}
+.bare article .pic{display:none}
+.bare article,.bare.slim article{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.bare article::before{grid-area:1/1/2/2}
+.bare article h2,.bare.slim article h2{grid-area:1/1/2/2;padding:8px 14px}
+.bare .body{grid-area:2/1/3/2}
+
+/* the shortest phones: same picture and same text size, less air */
+@media(max-width:899px){
+.slim header{min-height:46px;padding-top:1px;padding-bottom:1px}
+.slim article{grid-template-columns:114px 1fr}
+.slim article .pic{--w:96px;margin-top:6px;min-height:98px}
+.slim article h2{font-size:1.15rem;line-height:1.28;padding:5px 10px 5px 0}
+.slim .stamp{font-size:17px}
+.slim .body{padding-top:5px}.slim .tabs{margin-bottom:4px}.slim li{margin-top:0}
+.slim .act{padding-top:5px}.slim .base{padding-top:5px;padding-bottom:5px}
+.slim .wa,.slim .help{min-height:44px}
+}
+/* a taller picture gets a bigger phone and stamp; the stamp stays below the face, the file name and the number */
+@supports(width:1cqh){
+.tile .pic{--w:clamp(100px,85cqh,122px)}
+article .pic{--w:clamp(110px,60cqh,128px)}
+.stamp{font-size:clamp(18px,13cqh,26px)}
+.big .stamp{font-size:clamp(30px,13cqh,42px)}
+}
+
+.tabs{display:none;gap:6px;margin-bottom:8px}
+.js .tabs{display:flex}
+.tabs button{flex:1 1 auto;min-width:0;min-height:44px;padding:3px 7px;border:2px solid #947d60;border-radius:12px;background:#fff;color:var(--ink);font-size:16px;line-height:1.2}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.js .how,.js .steps,.js .after,.js .src{display:none}
+.js [data-part=steps] .steps,.js [data-part=how] .how,.js [data-part=how] .src,.js [data-part=after] .after,
+.all .how,.all .steps,.all .after,.all .src{display:block}
+ol{list-style:none;padding:0;counter-reset:n}
+li{counter-increment:n;position:relative;padding-left:1.85em;margin-top:.2em}
+li::before{content:counter(n);position:absolute;left:0;top:.08em;width:1.35em;height:1.35em;line-height:1.35;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;text-align:center}
+.src{font-size:.82rem;color:var(--soft);margin-top:.4rem}
+.src a,footer a{display:inline-flex;align-items:center;min-height:44px}
+.act{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.wa{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 10px;border-radius:14px;background:var(--green);color:#fff;text-align:center;text-decoration:none}
+.share{flex:0 0 56px;display:flex;align-items:center;justify-content:center;padding:0;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+.base{padding:8px 14px 6px}
+.help{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:4px 10px;border-radius:14px;background:var(--red);color:#fff;text-align:center;text-decoration:none}
+.help svg{flex:none}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--soft);font-size:.82rem;line-height:1.3}
+footer a{flex:none}
+.nofoot footer{display:none}
+
+dialog{width:min(340px,90vw);background:#fff;color:var(--ink);border:0;border-radius:20px;padding:1rem}
+dialog::backdrop{background:#24160eb3}
+dialog a,dialog button{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:8px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700}
+
+/* laptop: the phone on the left, the whole answer on the right */
+@media(min-width:900px){
+header,main{max-width:1240px}
+header{padding:6px 24px;min-height:60px}
+h1{font-size:26px}h1 span{display:inline}
+.inside .brand b{display:block;padding-right:14px;margin-right:7px;border-right:2px solid var(--line);font-size:18px}
+header nav{gap:6px}header nav a{padding:0 14px;font-size:17px}
+.home{padding:0 24px}
+.home h2{font-size:1.8rem;text-align:center}
+.tiles{grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(300px,1fr);gap:20px}
+.tile{grid-template-columns:1fr;grid-template-rows:1fr auto;border-radius:26px}
+.tile .pic{--w:236px;margin-top:20px}
+.name{padding:14px 44px;text-align:center;font-size:1.35rem;background:var(--tint);z-index:1}
+article,.big article,.bare article{grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto 1fr;column-gap:32px;padding:0 24px}
+article::before,.big article::before,.bare article::before{grid-area:1/1/3/2;border-radius:26px}
+article .pic,.big article .pic,.bare article .pic{display:block;grid-area:1/1/3/2;--w:282px;margin-top:20px;min-height:0}
+article h2,.big article h2,.bare article h2{grid-area:1/2/2/3;padding:0 0 .35rem;background:none;font-size:1.6rem;line-height:1.28}
+.body,.big .body,.bare .body{grid-area:2/2/3/3;padding:0}
+.body .act{padding-top:10px}
+.stamp,.big .stamp{left:50%;font-size:72px;bottom:86px;border-width:5px;outline-width:7px;border-radius:12px}
+@supports(width:1cqh){
+.tile .pic{--w:clamp(236px,60cqh,330px)}
+article .pic,.big article .pic,.bare article .pic{--w:clamp(282px,57cqh,360px)}
+.stamp,.big .stamp{font-size:clamp(72px,14.6cqh,90px);bottom:clamp(86px,17cqh,130px)}
+}
+.all .tabs{display:none}
+.all .steps{margin-top:.55rem}
+.all .after{margin-top:.6rem;padding:.45rem .8rem;border-left:7px solid var(--red);background:#fff;border-radius:6px 14px 14px 6px}
+.src{margin-top:.2rem}
+.base{display:flex;align-items:center;gap:28px;flex-direction:row-reverse;padding:10px 24px 12px}
+.help{flex:8;min-height:50px}
+footer{flex:5;justify-content:flex-start;flex-wrap:wrap;gap:0 12px;margin-right:4px}
+}
+</style>
+</head>
+<body>
+<!-- The drawings, once. Key parts sit in the top half, because small screens show only that half. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<path id="p-call" fill="currentColor" d="M6.6 2.5 9.8 2.5 11.3 7.6 8.9 9.4C9.9 11.9 12.1 14.1 14.6 15.1L16.4 12.7 21.5 14.2 21.5 17.4C21.5 19.8 19.8 21.5 17.4 21.5 9.4 20.9 3.1 14.6 2.5 6.6 2.5 4.2 4.2 2.5 6.6 2.5Z"/>
+<g id="p-hand"><path fill="#c01920" d="M15 2H33L46 15V33L33 46H15L2 33V15Z"/><g fill="#fff"><rect x="13" y="15" width="4.6" height="17" rx="2.3"/><rect x="18.4" y="11" width="4.6" height="20" rx="2.3"/><rect x="23.8" y="10" width="4.6" height="20" rx="2.3"/><rect x="29.2" y="13" width="4.6" height="18" rx="2.3"/><rect x="13" y="25" width="20.8" height="14" rx="6"/></g><path d="M31.5 34 38 26.5" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></g>
+<g id="p-arrow"><circle cx="24" cy="24" r="22" fill="#24160e"/><path d="M35 24H14M23 14 13 24 23 34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="p-body"><rect x="4" y="4" width="232" height="394" rx="32" fill="#24160e"/></g>
+
+<g id="p-digital-arrest"><use href="#p-body"/>
+<rect x="14" y="14" width="212" height="374" rx="23" fill="#3e5a8c"/>
+<g fill="#6e8abb"><rect x="26" y="78" width="26" height="70" rx="4"/><rect x="188" y="78" width="26" height="70" rx="4"/></g>
+<path fill="#b8934f" d="M36 312V244Q36 206 82 198L120 212 158 198Q204 206 204 244V312Z"/>
+<rect x="104" y="172" width="32" height="48" rx="8" fill="#9c6239"/>
+<path fill="#8a6a34" d="M100 190 120 214 104 228 84 198ZM140 190 120 214 136 228 156 198Z"/>
+<g fill="#4f3218"><rect x="46" y="212" width="28" height="9" rx="4"/><rect x="166" y="212" width="28" height="9" rx="4"/><circle cx="120" cy="240" r="4"/><circle cx="120" cy="262" r="4"/><circle cx="120" cy="284" r="4"/></g>
+<g fill="#a96d42"><circle cx="81" cy="146" r="9"/><circle cx="159" cy="146" r="9"/></g>
+<ellipse cx="120" cy="146" rx="39" ry="42" fill="#bd8052"/>
+<path d="M94 135 112 141M146 135 128 141" stroke="#24160e" stroke-width="5" stroke-linecap="round"/>
+<g fill="#24160e"><circle cx="105" cy="149" r="4.5"/><circle cx="135" cy="149" r="4.5"/><path d="M95 168Q107 156 120 162 133 156 145 168 132 172 120 168 108 172 95 168Z"/></g>
+<path d="M110 179Q120 173 130 179" fill="none" stroke="#6d2b20" stroke-width="4" stroke-linecap="round"/>
+<path fill="#c9a45c" d="M78 110 64 88Q82 68 120 68 158 68 176 88L162 110Z"/>
+<rect x="78" y="106" width="84" height="12" fill="#4f3218"/>
+<path fill="#24160e" d="M76 117H164Q156 132 120 132 84 132 76 117Z"/>
+<circle cx="120" cy="91" r="13" fill="#fff"/><text x="120" y="98" font-size="20" font-weight="900" fill="#c01920" text-anchor="middle">?</text>
+<path fill="#fff" d="M44 26H196A10 10 0 0 1 206 36V50A10 10 0 0 1 196 60H186L190 72 172 60H44A10 10 0 0 1 34 50V36A10 10 0 0 1 44 26Z"/>
+<path fill="#22345a" d="M14 312H226V365A23 23 0 0 1 203 388H37A23 23 0 0 1 14 365Z"/>
+<g fill="#5b7099"><circle cx="62" cy="350" r="21"/><circle cx="178" cy="350" r="21"/></g>
+<rect x="57" y="338" width="10" height="16" rx="5" fill="#fff"/><path d="M52 349Q52 359 62 359 72 359 72 349M62 359V363" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+<g fill="#fff"><rect x="166" y="342" width="16" height="16" rx="3"/><path d="M184 348 191 343V357L184 352Z"/></g>
+<circle cx="120" cy="350" r="27" fill="#d9252c"/><path d="M104 355Q104 343 120 343 136 343 136 355L127 356V350H113V356Z" fill="#fff"/>
+</g>
+
+<g id="p-challan"><use href="#p-body"/>
+<rect x="14" y="14" width="212" height="374" rx="23" fill="#f3e6d3"/>
+<path fill="#6a3f98" d="M37 14H203A23 23 0 0 1 226 37V60H14V37A23 23 0 0 1 37 14Z"/>
+<circle cx="44" cy="38" r="15" fill="#fff"/><text x="44" y="45" font-size="20" font-weight="900" fill="#6a3f98" text-anchor="middle">?</text>
+<g fill="#cdb6e6"><rect x="68" y="28" width="96" height="9" rx="4.5"/><rect x="68" y="43" width="58" height="6" rx="3"/></g>
+<rect x="24" y="70" width="194" height="122" rx="14" fill="#fff"/>
+<rect x="31" y="77" width="180" height="60" rx="9" fill="#fbdcd9"/>
+<path fill="#c01920" d="M40 84H60L72 96V130H40Z"/><path fill="#f0a29d" d="M60 84 72 96H60Z"/>
+<g fill="#fff"><rect x="46" y="103" width="20" height="4"/><rect x="46" y="111" width="20" height="4"/><rect x="46" y="119" width="13" height="4"/></g>
+<g font-size="19.5" font-weight="800" fill="#24160e"><text x="82" y="103">RTO</text><text x="82" y="126">Challan.apk</text></g>
+<circle cx="120" cy="238" r="28" fill="#6a3f98"/><path d="M120 224V248M109 238 120 249 131 238" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="342" width="146" height="34" rx="17" fill="#fff"/><rect x="40" y="355" width="70" height="8" rx="4" fill="#d9c6a8"/><circle cx="198" cy="359" r="17" fill="#6a3f98"/><path fill="#fff" d="M191 350 208 359 191 368 194 359Z"/>
+</g>
+
+<g id="p-customer-care"><use href="#p-body"/>
+<rect x="14" y="14" width="212" height="374" rx="23" fill="#fff"/>
+<rect x="25" y="27" width="190" height="36" rx="18" fill="#fff" stroke="#8a7565" stroke-width="2.5"/>
+<circle cx="43" cy="43" r="6.5" fill="none" stroke="#24160e" stroke-width="3"/><path d="M48 48 53 53" stroke="#24160e" stroke-width="3" stroke-linecap="round"/>
+<rect x="24" y="73" width="192" height="96" rx="14" fill="#dcebfb"/>
+<g fill="#1550b0"><path d="M34 96 53 82 72 96Z"/><rect x="37" y="99" width="6" height="15"/><rect x="50" y="99" width="6" height="15"/><rect x="63" y="99" width="6" height="15"/><rect x="34" y="116" width="38" height="5"/></g>
+<g fill="#8fb0da"><rect x="82" y="87" width="118" height="11" rx="5.5"/><rect x="82" y="105" width="78" height="9" rx="4.5"/></g>
+<circle cx="48" cy="146" r="15" fill="#0b6b3a"/><svg x="39" y="137" width="18" height="18" viewBox="0 0 24 24" color="#fff"><use href="#p-call"/></svg>
+<text x="70" y="154" font-size="21" font-weight="800" fill="#24160e" textLength="138" lengthAdjust="spacingAndGlyphs">XXXXX XXXXX</text>
+<g fill="#e4d9ca"><rect x="26" y="186" width="150" height="12" rx="6"/><rect x="26" y="206" width="186" height="9" rx="4.5"/><rect x="26" y="222" width="120" height="9" rx="4.5"/><rect x="26" y="254" width="130" height="12" rx="6"/><rect x="26" y="274" width="186" height="9" rx="4.5"/><rect x="26" y="290" width="150" height="9" rx="4.5"/><rect x="26" y="322" width="142" height="12" rx="6"/><rect x="26" y="342" width="186" height="9" rx="4.5"/></g>
+</g>
+</defs></svg>
+<header><a class="brand" href="#hl"><svg class="hand" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-hand"/></svg><svg class="arrow" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-arrow"/></svg><b></b><h1 aria-label="{{NAME}}"><span>Arre </span><span>Ruko</span></h1></a><nav aria-label="Language">{{NAV}}</nav></header>
+<main>{{BODY}}</main>
+<script>
+(function(){
+  var d=document,root=d.documentElement,secs=[].slice.call(d.querySelectorAll('section')),brand=d.querySelector('.brand'),laptop=matchMedia('(min-width:900px)');
+  var LOOKS=['big','bare','all','nofoot','slim'],PARTS=['steps','how','after'];
+  function each(list,fn){[].forEach.call(list,fn)}
+  // Try each look in turn at the largest text that fits; the picture takes whatever height is left over.
+  // Text never goes under 16px. If nothing fits (tiny screen, landscape phone), the page scrolls, so nothing is cut off.
+  function attempt(tries){
+    return tries.some(function(t){
+      LOOKS.forEach(function(c){root.classList.toggle(c,t[0].split(' ').indexOf(c)>=0)});
+      for(var s=t[1];s>=t[2];s-=.5){root.style.fontSize=s+'px';if(root.scrollHeight<=innerHeight&&root.scrollWidth<=innerWidth)return true}
+    });
+  }
+  function fit(){
+    var art=d.querySelector('section.on article.on'),now=art&&art.dataset.part,big=[['big',20,17]];
+    function cap(px){if(px){art.style.setProperty('--cap',px+'px');art.style.setProperty('--rest','1fr')}else art.removeAttribute('style')}
+    if(!art)return attempt([['',20,16]]);
+    cap(0);
+    if(laptop.matches)return attempt([['all',21,16],['',20,16]]);
+    // The big picture only if all three parts fit under it, so it doesn't jump around between taps.
+    var roomy=PARTS.every(function(p){art.dataset.part=p;return attempt(big)});
+    function set(p){
+      art.dataset.part=p;
+      attempt(roomy?big:{steps:[['',19,17],['nofoot',18,16],['nofoot slim',17,16]],
+        how:[['',19,16],['slim',17,16],['bare slim',18,16]],
+        after:[['',19,17],['nofoot',18,16],['nofoot slim',17,16],['bare nofoot slim',18,16]]}[p]);
+    }
+    set('steps');
+    if(now==='steps')return;
+    // The other parts keep the picture no taller than it is with the steps, so the three buttons stay put under the thumb.
+    cap(Math.round(art.querySelector('.pic').getBoundingClientRect().bottom-art.getBoundingClientRect().top));
+    set(now);
+  }
+  function part(art,name){
+    art.dataset.part=name;
+    each(art.querySelectorAll('.tabs button'),function(b){b.setAttribute('aria-pressed',b.dataset.part===name)});
+  }
+  function show(){
+    var h=location.hash.slice(1),sec=secs.filter(function(s){return h===s.id||h.indexOf(s.id+'-')===0})[0]||secs[0];
+    var art=[].filter.call(sec.querySelectorAll('article'),function(a){return a.id===h})[0],slug=art?art.id.slice(sec.id.length):'';
+    each(d.querySelectorAll('dialog[open]'),function(b){b.close()});
+    secs.forEach(function(s){
+      s.classList.toggle('on',s===sec);s.querySelector('.home').classList.toggle('on',s===sec&&!art);
+      each(s.querySelectorAll('article'),function(a){a.classList.toggle('on',a===art);part(a,'steps')});
+    });
+    root.lang=sec.lang;root.classList.toggle('inside',!!art);
+    brand.hash=sec.id;brand.querySelector('b').textContent=sec.dataset.back;
+    if(art)brand.setAttribute('aria-label',sec.dataset.back);else brand.removeAttribute('aria-label');
+    each(d.querySelectorAll('header nav a'),function(t){
+      t.hash=t.dataset.lang+slug;
+      t.dataset.lang===sec.id?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});
+    fit();scrollTo(0,0);
+  }
+  root.classList.add('js');addEventListener('hashchange',show);addEventListener('resize',fit);show();
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if('part' in b.dataset){part(b.closest('article'),b.dataset.part);fit();return}
+    var box=d.querySelector('section.on dialog');
+    if('close' in b.dataset){box.close();return}
+    var art=d.querySelector('section.on article.on'),title=art.querySelector('[data-share]').dataset.share,url=location.href.split('#')[0]+'#'+art.id;
+    if('share' in b.dataset){
+      if(navigator.share){navigator.share({title:title,text:title,url:url}).catch(function(){});return}
+      each(box.querySelectorAll('a'),function(a){a.href=a.dataset.to.replace('URL',encodeURIComponent(url)).replace('TEXT',encodeURIComponent(title));a.target='_blank';a.rel='noopener'});
+      box.showModal();return}
+    if('copy' in b.dataset&&navigator.clipboard)navigator.clipboard.writeText(title+'\n'+url).then(function(){var t=b.textContent;if(t===b.dataset.done)return;b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},2000)});
+  });
+})();
+</script>
+</body>
+</html>

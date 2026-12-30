@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAME}}: thagi se bachein, aasan bhasha mein</title>
+<meta name="description" content="Digital arrest, nakli challan app, nakli customer care number: kya karein, Hinglish, Hindi aur English mein.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{NAME}}">
+<meta property="og:title" content="{{NAME}}: yeh thagi hai kya?">
+<meta property="og:description" content="Aam thagi ke tareeke, aur ab kya karein. Hinglish, Hindi aur English mein.">
+<meta property="og:url" content="{{PAGE}}">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ab2616">
+<style>
+/* Three inks on cream paper, like a matchbox label: indigo, vermilion, marigold. Green is only for WhatsApp. */
+:root{--paper:#fbeecb;--white:#fffaec;--ink:#1c2452;--red:#ab2616;--gold:#f2a71b;--green:#0b6638;--strip:9px;--pad:9px;--gap:7px;color-scheme:only light}
+*{box-sizing:border-box}
+html{font-size:18px;background:#f0d9a0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:1rem/1.4 system-ui,"Noto Sans","Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI",sans-serif;overflow-wrap:break-word}
+[lang=hi]{line-height:1.45}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+a{color:inherit}svg{display:block}
+.ico{width:24px;height:24px;flex:none}
+
+.frame{overflow:hidden;overflow:clip;display:flex;max-width:1320px;margin:auto;min-height:100vh;min-height:var(--h,100dvh);padding:var(--strip);background:radial-gradient(circle,var(--gold) 2.4px,transparent 3px) 0 0/9px 9px round,var(--red)}
+.sheet{flex:1;min-width:0;display:flex;flex-direction:column;border:2px solid var(--ink);background:var(--paper);padding:6px var(--pad) 0}
+main,section,.home,article{display:flex;flex-direction:column;flex:1 0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.name{display:flex;align-items:center;min-height:44px;gap:4px;text-decoration:none}
+h1{font-size:21px;line-height:.98;font-weight:900;letter-spacing:-.02em;color:var(--red);width:min-content}
+.name .ico{display:none;margin-left:-4px;width:30px;height:30px}
+.deep .name .ico{display:block}
+nav{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--white)}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 8px;font-size:16px;line-height:1.3;text-decoration:none}
+nav a+a{border-left:2px solid var(--ink)}
+nav a[aria-current]{background:var(--ink);color:var(--white);font-weight:700}
+.toran{height:9px;margin-top:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='9'%3E%3Cpath d='M0 0h18l-9 9z' fill='%23ab2616'/%3E%3Cpath d='M18 0h18l-9 9z' fill='%23f2a71b'/%3E%3C/svg%3E") 0 0/36px 9px round}
+.deep .toran{display:none}
+
+.say{display:flex;align-items:flex-end;gap:15px;margin-top:var(--gap)}
+.aunty{flex:none;width:80px;height:92px;border-bottom:3px solid var(--ink)}
+.home .aunty{width:116px;height:138px}
+.bubble{position:relative;flex:1;min-width:0;align-self:center;background:var(--white);border:2.5px solid var(--ink);border-radius:18px;padding:.45rem .65rem}
+.bubble::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--white);border:solid var(--ink);border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+.title{font-size:1.14rem;line-height:1.24;font-weight:800;outline:none;text-wrap:balance}
+[lang=hi] .title{line-height:1.34}
+.home .title{font-size:1.6rem;line-height:1.2}[lang=hi] .home .title{line-height:1.3}
+.home .bubble p{margin-top:.25rem}
+
+.answers{flex:1 0 auto;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.answers li{flex:1 0 auto;display:flex;max-height:130px}
+.answers a{flex:1;display:flex;align-items:center;gap:12px;min-height:72px;padding:4px 8px 4px 6px;background:var(--white);border:2.5px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink);font-size:1.12rem;font-weight:700;line-height:1.3;text-decoration:none}
+.answers span{flex:1;min-width:0}
+.pic{flex:none;width:64px;height:64px}
+.go{color:var(--red)}
+
+h3{font-size:1rem;line-height:1.35;font-weight:800;color:var(--red)}
+.steps,.side{display:flex;flex-direction:column;flex:1 0 auto;margin-top:var(--gap)}
+ol{flex:1 0 auto;display:flex;flex-direction:column;counter-reset:n}
+li{counter-increment:n}
+ol li{flex:1 0 auto;display:flex;align-items:center;gap:10px;padding:4px 0}
+ol li+li{border-top:2px dotted #b98a3c}
+ol li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--white);font-weight:800;font-size:16px;line-height:28px;text-align:center}
+ol span{flex:1;min-width:0}
+.how p,.after p{margin-top:.25rem}
+.after{margin-top:.7rem}
+.src{font-size:max(.8rem,14px);margin-top:.5rem}
+.src a{display:inline-block;padding:13px 0;margin:-13px 0}
+.turns{display:flex;gap:7px}
+.turn{flex:1 1 auto;display:flex;align-items:center;justify-content:space-between;gap:2px;min-height:44px;padding:2px 4px 2px 10px;border:2px solid var(--ink);border-radius:12px;background:var(--gold);font-weight:700;font-size:16px;font-size:max(16px,.86rem);line-height:1.2;text-decoration:none}
+.turn .go{color:var(--ink);width:20px}
+.todo{flex:none;margin-top:auto}.back{justify-content:flex-start;gap:8px}
+
+.act{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:var(--gap);margin-top:var(--gap)}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:4px 10px;border:2px solid var(--ink);border-radius:12px;color:#fff;font:inherit;font-weight:800;line-height:1.22;text-align:center;text-decoration:none;cursor:pointer}
+.wa{flex:1;background:var(--green)}
+.share{flex:0 0 54px;background:var(--white);color:var(--ink);padding:0}
+.help{flex:none;width:100%;background:var(--red)}
+.help span{min-width:0;font-weight:600;text-wrap:balance}.home .help span{font-weight:800}.help strong{font-weight:900}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:7px;min-height:33px;font-size:13px;line-height:1.35;padding:3px 0}
+footer a{position:relative}footer a::after{content:"";position:absolute;inset:-8px -8px -22px}
+
+dialog{width:min(330px,88vw);background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:1rem}
+dialog::backdrop{background:#1c2452b3}
+dialog a,dialog button{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:8px;border:2px solid var(--ink);border-radius:12px;background:var(--white);color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #0a62d0;outline-offset:2px}
+
+/* What shows: one language, then the question or one answer. Without JavaScript everything shows, one after another. */
+.js section,.js article,.js .home{display:none}
+.js section.on,.js article.on,.js .home.on{display:flex}
+.measure .frame{min-height:0}
+.said{display:none}
+.full .turns,.full .todo{display:none}
+.tight .src,.tight .after{margin-bottom:10px}
+.tight [data-view=after] .todo:not(.back),.tight [data-view=how] .back{display:none}
+.full .side{flex:none;margin-top:.6rem}
+.tight .side{display:none}
+.tight [data-view=how] .steps,.tight [data-view=after] .steps{display:none}
+.tight [data-view=how] .side,.tight [data-view=after] .side{display:flex}
+.tight .side .how,.tight .side .after,.tight [data-view=after] .src{display:none}
+.tight [data-view=how] .how,.tight [data-view=after] .after{display:block;margin-top:0}
+.tight [data-view=after] h2,.tight .after h3{display:none}
+.tight [data-view=after] .said{display:block}
+.tight [data-view=after] .aunty{width:58px;height:62px}
+
+:root.snug{--gap:4px}
+.snug article .aunty{width:58px;height:66px}
+.snug article .title{font-size:1.06rem}.snug article .bubble{padding:.25rem .55rem}
+.snug ol li{padding:1px 0}
+.alt{display:none}
+.packed [data-view=steps] .alt{display:flex;flex:1.05 1 0}
+.packed [data-view=steps] .alt{justify-content:center;text-align:center;padding:2px 5px}
+.packed .merge[data-view=steps] .turns{display:none}
+:root.slim{--strip:4px;--pad:7px;--gap:3px}.slim .sheet{padding-top:3px}
+/*SHORT*/@media(max-height:620px) and (max-width:899px){
+:root{--gap:6px}
+.home .aunty{width:100px;height:118px}
+.home .title{font-size:1.45rem}
+.answers{gap:7px;margin-top:8px}
+.answers a{min-height:64px;padding:2px 8px 2px 6px}
+.pic{width:56px;height:56px}
+}/*END*/
+/*WIDE*/@media(min-width:900px){
+:root{--strip:14px;--pad:26px;--gap:12px}
+.frame{background-size:14px 14px;background-image:radial-gradient(circle,var(--gold) 3.6px,transparent 4.2px)}
+.sheet{padding-top:10px}
+h1{font-size:32px;width:auto;white-space:nowrap}
+.name{gap:8px}
+nav a{padding:0 16px}
+.toran,.deep .toran{display:block;margin-top:8px}
+.js .home.on,.js article.on{display:grid;grid-template-columns:minmax(260px,27%) 1fr 1fr;grid-template-rows:auto 1fr auto;column-gap:28px}
+.say{display:contents}
+.aunty,.home .aunty,.tight [data-view] .aunty{grid-column:1;grid-row:1/4;width:100%;height:auto;max-height:calc(var(--h,100vh) - 170px);align-self:end;border-bottom:4px solid var(--ink)}
+.bubble{grid-column:2/4;grid-row:1;align-self:start;margin-top:14px;padding:.6rem 1.1rem}
+.bubble::before{width:20px;height:20px;left:-12px;margin-top:-10px}
+.title{font-size:1.5rem}.home .title{font-size:2rem}
+.answers,.steps,.side{grid-row:2;margin-top:14px}
+.answers{grid-column:2/4;gap:12px}
+.answers a{font-size:1.25rem;gap:20px;padding:6px 18px 6px 14px}
+.pic{width:70px;height:70px}
+.steps{grid-column:2}.full .side{grid-column:3;margin-top:14px}
+.tight .steps,.tight .side{grid-column:2/4}
+.act{grid-column:2/4;grid-row:3;flex-wrap:nowrap}
+.act .wa,.act .help{flex:1 1 0;width:auto;min-height:52px}
+ol li::before{width:34px;height:34px;line-height:34px;font-size:18px}
+ol li{gap:14px;max-height:6.5rem}
+footer{padding:5px 0}
+}/*END*/
+@media(prefers-reduced-motion:no-preference){
+.on .bubble{animation:speak .28s ease-out}
+@keyframes speak{from{opacity:.2;transform:translateX(-6px)}}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="aunty" viewBox="0 0 240 320">
+<circle cx="120" cy="112" r="110" fill="#f2a71b"/>
+<path d="{{RAYS}}" fill="#fbd27a"/>
+<g stroke="#1c2452" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="120" cy="30" r="21" fill="#1c2452"/>
+<ellipse cx="120" cy="94" rx="50" ry="49" fill="#1c2452"/>
+<path d="M107 130h26v34h-26z" fill="#a8643a"/>
+<path d="M120 154C84 154 60 168 54 206L42 324H198L186 206C180 168 156 154 120 154Z" fill="#1c2452"/>
+<path d="M103 153L120 184L137 153Z" fill="#b8733f"/>
+<path d="M137 152C164 156 181 170 186 206L198 324H42L50 246C92 238 124 208 137 152Z" fill="#ab2616"/>
+<path d="M137 152C124 208 92 238 50 246L48.500 261C102 252 138 216 150 155Z" fill="#f2a71b"/>
+<g stroke="none" fill="#f2a71b"><circle cx="160" cy="196" r="4"/><circle cx="140" cy="230" r="4"/><circle cx="110" cy="258" r="4"/><circle cx="76" cy="276" r="4"/><circle cx="112" cy="296" r="4"/><circle cx="148" cy="300" r="4"/></g>
+<circle cx="82" cy="104" r="8" fill="#b8733f"/><circle cx="158" cy="104" r="8" fill="#b8733f"/>
+<circle cx="82" cy="117" r="4.500" fill="#ab2616" stroke-width="2"/><circle cx="158" cy="117" r="4.500" fill="#ab2616" stroke-width="2"/>
+<ellipse cx="120" cy="100" rx="37" ry="42" fill="#c98850"/>
+<path d="M120 60C100 63 87 78 83 101C77 72 92 50 120 50C148 50 163 72 157 101C153 78 140 63 120 60Z" fill="#1c2452"/>
+<path d="M112 53C98 56 88 66 85 79M128 53C142 56 152 66 155 79" fill="none" stroke="#e9dcc0" stroke-width="3"/>
+<g fill="#fffaec" stroke-width="2"><circle cx="99" cy="43" r="6"/><circle cx="109" cy="48" r="6"/><circle cx="120" cy="50" r="6"/><circle cx="131" cy="48" r="6"/><circle cx="141" cy="43" r="6"/></g>
+</g>
+<circle cx="120" cy="77" r="4.500" fill="#ab2616"/>
+<g fill="none" stroke="#1c2452" stroke-width="3" stroke-linecap="round">
+<path d="M94 82q8-5 16-1M146 82q-8-5-16-1"/>
+<g fill="#fffaec" fill-opacity=".55"><circle cx="103" cy="100" r="13.500"/><circle cx="137" cy="100" r="13.500"/></g>
+<path d="M116.500 98q3.500-3 7 0M89.500 98L83 96M150.500 98L157 96"/>
+<path d="M120 106q-5 9 1 10" stroke="#7c4524"/>
+<path d="M107 125q13 10 26 0" stroke="#8a1c10" stroke-width="3.500"/>
+</g>
+<circle cx="104" cy="101" r="3.600" fill="#1c2452"/><circle cx="136" cy="101" r="3.600" fill="#1c2452"/>
+<!-- Raised arm: every shape drawn once wide in ink, then again in colour, which leaves an even outline -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M76 184L46 226" stroke="#1c2452" stroke-width="34"/>
+<path d="M42 224L38 150" stroke="#1c2452" stroke-width="27"/>
+<path d="M27 122V146H49V122Z" stroke="#1c2452" stroke-width="21"/>
+<path d="M22 124V92M33 120V82M44 120V84M55 124V95M55 144L70 126" stroke="#1c2452" stroke-width="15"/>
+<path d="M42 224L38 150" stroke="#c98850" stroke-width="20"/>
+<path d="M27 122V146H49V122Z" stroke="#c98850" stroke-width="14" fill="#c98850"/>
+<path d="M22 124V92M33 120V82M44 120V84M55 124V95M55 144L70 126" stroke="#c98850" stroke-width="8"/>
+<path d="M78 182L50 220" stroke="#38427e" stroke-width="27"/>
+<path d="M30 180L50 179M31 197L51 196" stroke="#ab2616" stroke-width="5" stroke-linecap="butt"/><path d="M30.500 188.500L50.500 187.500" stroke="#f2a71b" stroke-width="6" stroke-linecap="butt"/>
+<path d="M28 140Q38 128 52 134" stroke="#7c4524" stroke-width="2.500"/>
+</g>
+</symbol>
+<symbol id="call" viewBox="0 0 96 96">
+<rect x="20" y="3" width="56" height="90" rx="9" fill="#1c2452"/>
+<rect x="25" y="10" width="46" height="76" rx="3" fill="#fbd27a"/>
+<path d="M25 72C25 58 36 54 48 54S71 58 71 72V74H25Z" fill="#8a6a2f"/>
+<path d="M42 52L48 61L54 52Z" fill="#fffaec"/>
+<circle cx="48" cy="42" r="12.500" fill="#c98850"/>
+<path d="M32 33Q48 20 64 33L61 37H35Z" fill="#8a6a2f"/>
+<path d="M35 36.500H61V40Q48 44.500 35 40Z" fill="#1c2452"/>
+<path d="M40 49q4-4 8-1q4-3 8 1q-4 3-8 1q-4 2-8-1z" fill="#1c2452"/>
+<rect x="25" y="70" width="46" height="16" fill="#1c2452"/>
+<circle cx="48" cy="78" r="9.500" fill="#ab2616"/>
+<path d="M42.500 80Q48 75.500 53.500 80" fill="none" stroke="#fffaec" stroke-width="3.500" stroke-linecap="round"/>
+</symbol>
+<symbol id="file" viewBox="0 0 96 96">
+<path d="M18 5H62L80 23V91H18Z" fill="#fffaec" stroke="#1c2452" stroke-width="4" stroke-linejoin="round"/>
+<path d="M62 5V23H80Z" fill="#f2a71b" stroke="#1c2452" stroke-width="4" stroke-linejoin="round"/>
+<path d="M28 17H50M28 26H50" stroke="#1c2452" stroke-width="4" stroke-linecap="round"/>
+<path d="M12 38Q49 30 86 38Q86 60 66 59Q54 58 49 51Q44 58 32 59Q12 60 12 38Z" fill="#1c2452"/>
+<ellipse cx="33" cy="47" rx="8" ry="5" fill="#fffaec"/><ellipse cx="65" cy="47" rx="8" ry="5" fill="#fffaec"/>
+<circle cx="35" cy="47" r="3" fill="#ab2616"/><circle cx="67" cy="47" r="3" fill="#ab2616"/>
+<rect x="24" y="66" width="50" height="19" rx="4" fill="#ab2616"/>
+<text x="49" y="80.500" text-anchor="middle" font-family="system-ui,Roboto,sans-serif" font-weight="800" font-size="16" fill="#fffaec">.apk</text>
+</symbol>
+<symbol id="care" viewBox="0 0 96 96">
+<rect x="5" y="7" width="86" height="28" rx="14" fill="#fffaec" stroke="#1c2452" stroke-width="4"/>
+<circle cx="22" cy="20" r="6" fill="none" stroke="#ab2616" stroke-width="4"/><path d="M26.500 24.500L31 29" stroke="#ab2616" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 21H76" stroke="#1c2452" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M18 66Q48 38 78 66" fill="none" stroke="#1c2452" stroke-width="17"/>
+<rect x="6" y="60" width="27" height="27" rx="7" fill="#1c2452"/><rect x="63" y="60" width="27" height="27" rx="7" fill="#1c2452"/>
+<path d="M18 66Q48 38 78 66" fill="none" stroke="#ab2616" stroke-width="9"/>
+<rect x="10" y="64" width="19" height="19" rx="4" fill="#ab2616"/><rect x="67" y="64" width="19" height="19" rx="4" fill="#ab2616"/>
+<text x="48" y="87" text-anchor="middle" font-family="system-ui,Roboto,sans-serif" font-weight="900" font-size="27" fill="#1c2452">?</text>
+</symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M6.600 10.800c1.400 2.800 3.800 5.100 6.600 6.600l2.200-2.200c.3-.3.700-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.5-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.300 0 .7-.2 1z" fill="currentColor"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 10.500l6.800-4M8.600 13.500l6.800 4"/></g></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M9 5l7 7l-7 7" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7l7 7" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="frame"><div class="sheet">
+<header><a class="name" href="#hl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#back"/></svg><h1>{{NAME}}</h1></a><nav aria-label="Bhasha">{{NAV}}</nav></header>
+<div class="toran"></div>
+<main>{{BODY}}</main>
+</div></div>
+<script>
+(function(){
+  var d=document,root=d.documentElement,frame=d.querySelector('.frame'),up=d.querySelector('.name'),nav=d.querySelector('nav'),base=d.title,at=0,trail=[];
+  var each=function(q,f,el){[].forEach.call((el||d).querySelectorAll(q),f)};
+  // Largest text that fits. "full" shows every part of a scam at once; if that would need small text,
+  // "tight" shows the steps and keeps the other parts one tap away. The last three only trim:
+  // a smaller drawing, two buttons in one row, a thinner border. If nothing fits, the page scrolls at 16px.
+  function size(max,min){for(var s=max;s>=min;s-=.5){root.style.fontSize=s+'px';if(frame.offsetHeight<=innerHeight)return true}}
+  function fit(){
+    var wide=matchMedia('(min-width:900px)').matches,max=wide?25:23;
+    root.style.setProperty('--h',innerHeight+'px');
+    var steps=[['full',wide?16:18],['tight',16],['tight snug',16],['tight snug packed',16],['tight snug packed slim',16]];
+    function use(c){root.classList.remove('full','tight','snug','packed','slim');root.classList.add.apply(root.classList,c.split(' '))}
+    root.classList.add('measure');
+    if(!steps.some(function(l){use(l[0]);return size(max,l[1])})){use('tight');root.style.fontSize='16px'}
+    root.classList.remove('measure');
+  }
+  // #hl is the question, #hl-challan an answer, #hl-challan-how and #hl-challan-after its other parts.
+  function show(first){
+    var key=location.hash.slice(1),el=key&&d.getElementById(key),sec=el&&el.closest('section');
+    if(!sec){sec=d.querySelector('section');el=sec;key=sec.id}
+    var art=el.closest('article'),view=art&&el!==art?key.slice(art.id.length+1):'steps',on=art||sec.querySelector('.home'),box=d.querySelector('dialog[open]');
+    if(box)box.close();
+    // Each history entry remembers its place, so "up" knows whether the entry before it is the one wanted.
+    var was=history.state&&history.state.at;
+    if(was>=0)at=was;else{if(first!==true)at++;history.replaceState({at:at},'')}
+    trail[at]=key;
+    each('section,article,.home',function(n){n.classList.toggle('on',n===sec||n===on)});
+    if(art)art.dataset.view=view;
+    root.lang=sec.lang;root.classList.toggle('deep',!!art);
+    each('a',function(a){
+      a.hash=a.dataset.lang+key.slice(sec.id.length);
+      if(a.dataset.lang===sec.id){a.setAttribute('aria-current','true');nav.setAttribute('aria-label',a.dataset.label);up.dataset.back=a.dataset.back}else a.removeAttribute('aria-current')},nav);
+    up.hash=art&&view!=='steps'?art.id:sec.id;
+    if(art)up.setAttribute('aria-label',up.dataset.back);else up.removeAttribute('aria-label');
+    d.title=art?art.querySelector('h2').textContent+' | '+up.textContent.trim():base;
+    fit();scrollTo(0,0);
+    if(first!==true){var t=[].filter.call(on.querySelectorAll('.title'),function(n){return n.offsetHeight})[0];if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}
+  }
+  root.classList.add('js');addEventListener('hashchange',show);addEventListener('resize',fit);show(true);
+  d.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');
+    // Going up a level steps back in the history, so the phone's Back button never loops.
+    if(a&&at&&trail[at-1]===a.hash.slice(1)){e.preventDefault();history.back();return}
+    var b=e.target.closest('button');if(!b)return;
+    var sec=d.querySelector('section.on'),box=sec.querySelector('dialog');
+    if('close' in b.dataset){box.close();return}
+    var art=sec.querySelector('article.on'),title=art.querySelector('[data-share]').dataset.share,url=location.href.split('#')[0]+'#'+art.id;
+    if('share' in b.dataset){
+      if(navigator.share){navigator.share({title:title,text:title,url:url}).catch(function(){});return}
+      each('a',function(a){a.href=a.dataset.to.replace('URL',encodeURIComponent(url)).replace('TEXT',encodeURIComponent(title));a.target='_blank';a.rel='noopener'},box);
+      box.showModal();return}
+    if('copy' in b.dataset&&navigator.clipboard)navigator.clipboard.writeText(title+'\n'+url).then(function(){var t=b.textContent;if(t===b.dataset.done)return;b.textContent=b.dataset.done;setTimeout(function(){b.textContent=t},2000)});
+  });
+})();
+</script>
+</body>
+</html>
