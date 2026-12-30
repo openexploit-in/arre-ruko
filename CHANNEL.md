@@ -18,7 +18,6 @@ Thagi se bachne ke aasan message, family ko forward karne ke liye. Hinglish, Hin
 Paise chale gaye? Turant 1930 par call karein.
 
 Yeh sarkari channel nahi hai.
-https://openexploit-in.github.io/arre-ruko/
 ```
 
 ## Post 1 (30 Dec): police video call
@@ -30,8 +29,9 @@ Picture: [post-digital-arrest.png](https://openexploit-in.github.io/arre-ruko/po
 
 *Paise chale gaye?* Turant *1930* par call karein.
 
-Apne ghar walon ko bhi bhejein:
-https://openexploit-in.github.io/arre-ruko/#hl-digital-arrest
+Apne ghar walon ko bhi bhejein.
+
+Har Wednesday nayi post. Channel follow karein: *Arre Ruko*
 ```
 
 ## Post 2 (6 Jan): challan file
@@ -43,8 +43,9 @@ Picture: [post-challan.png](https://openexploit-in.github.io/arre-ruko/post-chal
 
 *App install ho gaya?* Mobile data aur Wi-Fi band karein, doosre phone se bank ko batayein. Paise gaye hon to turant *1930* par call karein.
 
-Apne ghar walon ko bhi bhejein:
-https://openexploit-in.github.io/arre-ruko/#hl-challan
+Apne ghar walon ko bhi bhejein.
+
+Har Wednesday nayi post. Channel follow karein: *Arre Ruko*
 ```
 
 ## Post 3 (13 Jan): customer care number
@@ -56,6 +57,7 @@ Picture: [post-customer-care.png](https://openexploit-in.github.io/arre-ruko/pos
 
 *Paise chale gaye?* Turant *1930* par call karein.
 
-Apne ghar walon ko bhi bhejein:
-https://openexploit-in.github.io/arre-ruko/#hl-customer-care
+Apne ghar walon ko bhi bhejein.
+
+Har Wednesday nayi post. Channel follow karein: *Arre Ruko*
 ```
