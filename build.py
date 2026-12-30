@@ -20,7 +20,7 @@ SCAMS = [
 ]
 UI = {
     "hl": dict(ask="Phone par kya dikha?", stamp="Ruko!", do="Kya karein", how="Thagi kaise hoti hai",
-               help="Paise chale gaye? 1930 par call karein", send="WhatsApp par bhejein", share="Share karein", save="Photo save karein", lost="*Paise chale gaye?* Turant *1930* par call karein.", spread="Apne ghar walon ko bhi bhejein:", follow="Har Wednesday naya post. Channel follow karein:", copy="Link copy karein", done="Copy ho gaya", back="Wapas",
+               help="Paise chale gaye? 1930 par call karein", send="WhatsApp par bhejein", share="Share karein", save="Photo save karein", lost="*Paise chale gaye?* Turant *1930* par call karein.", spread="Apne ghar walon ko bhi bhejein:", follow="Har Wednesday nayi post. Channel follow karein:", copy="Link copy karein", done="Copy ho gaya", back="Wapas",
                foot="Sarkari website nahi. Check: 28 Dec 2026.", err="Galti batayein"),
     "hi": dict(ask="फ़ोन पर क्या दिखा?", stamp="रुको!", do="क्या करें", how="ठगी कैसे होती है",
                help="पैसे चले गए? 1930 पर कॉल करें", send="WhatsApp पर भेजें", share="शेयर करें", save="फ़ोटो सेव करें", lost="*पैसे चले गए?* तुरंत *1930* पर कॉल करें।", spread="अपने घरवालों को भी भेजें:", follow="हर बुधवार नई पोस्ट। चैनल फ़ॉलो करें:", copy="लिंक कॉपी करें", done="कॉपी हो गया", back="वापस",
