@@ -1,11 +1,12 @@
 # Plan
 
-Last updated: 2026-12-28.
+Last updated: 2026-12-30.
 
 ## Where it stands
 
 - Live since 2026-12-28 with three scams: police video call ("digital arrest"), fake challan file, fake customer care number.
-- Tested in desktop Chrome at five screen sizes. **Not tested:** a real phone, the light colour version, the share menu on a phone.
+- New look since 2026-12-30, "phone pictures"; the messages didn't change.
+- Tested in desktop Chrome at five screen sizes. **Not tested:** a real phone, the share menu on a phone, very large phone text. On the smallest phones some screens leave out the footer line; the first screen always has it.
 - **No reader has tried it yet.**
 
 ## Next
@@ -29,7 +30,7 @@ Tap one, see its scams, tap yours: two taps, no scrolling.
 
 | Scams | What changes |
 |---|---|
-| Up to 4 | Today's layout |
+| Up to 4 | Today's first screen, one picture per scam |
 | 5 to about 30 | The "Kya hua?" screen, up to 6 scams in each group |
 | More than 30 | A search box, and near-identical scams merged |
 

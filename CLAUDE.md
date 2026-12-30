@@ -16,6 +16,7 @@ Read `PLAN.md` for where it stands and what comes next.
 - Name: Arre Ruko. Names must be relatable and easy to say.
 - Three languages, Hinglish is the default and comes first.
 - **No scrolling:** one scam per screen on phones and laptops.
+- **Look: "phone pictures"** (picked 2026-12-30 over a road sign and a drawn aunty). Each scam opens with a drawing of what shows up on the phone, "Ruko!" stamped on it. The first screen asks "Phone par kya dikha?". The earlier plain grey-box page was disliked: don't drift back to it.
 - A WhatsApp button and a share button on every scam; the red 1930 button on every screen.
 - No ads, no tracking, no login, nothing loaded from other sites.
 
@@ -32,11 +33,12 @@ Read `PLAN.md` for where it stands and what comes next.
 ## How it works
 
 - `messages/*.md`: one file per scam, one code block per language. The block is exactly what WhatsApp sends. Five parts, a blank line between each: title, how it works, steps, "already happened?", source.
-- `build.py`: the scam list, the button labels, and the build. `template.html`: look and behaviour.
+- `build.py`: the scam list, the button labels, the words inside the drawings, and the build. `template.html`: look, behaviour and the drawings (`p-<slug>`). A new scam needs its own drawing and colour, using only details from its message: no real logos or phone numbers.
+- `designs/a` (road sign) and `designs/c` (aunty): the two designs not picked, kept on the owner's word with their unlinked pages `docs/next-a.html` and `docs/next-c.html`.
 - `python3 build.py` writes `docs/index.html`, which GitHub Pages serves from `main`. A push goes live in about a minute.
 - To try a change first: `python3 build.py next.html`, push, look at `/next.html` (public, but not linked), run the check below, then build `index.html` and delete `next.html`.
-- `tests/screens.js`: run in Chrome on the page itself. It opens every scam in every language at five screen sizes. Every line must end in `bad=` with nothing after it.
-- Links: `#hl-challan` opens a scam in a language (`hl`, `hi`, `en`).
+- `tests/screens.js`: run in Chrome on the page itself. It opens the first screen and every part of every scam, in every language, at five screen sizes. Every line must end in `bad=` with nothing after it.
+- Links: `#hl-challan` opens a scam in a language (`hl`, `hi`, `en`). No scam in the link: the first screen.
 
 ## Git
 
