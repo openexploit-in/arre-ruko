@@ -8,14 +8,13 @@ ABOUT = """Thagi se bachne ke aasan message, family ko forward karne ke liye. Hi
 
 Paise chale gaye? Turant 1930 par call karein.
 
-Yeh sarkari channel nahi hai.
-https://openexploit-in.github.io/arre-ruko/"""
+Yeh sarkari channel nahi hai."""
 POSTS = [("Post 1 (30 Dec): police video call", "2026-12-27-digital-arrest", "digital-arrest"), ("Post 2 (6 Jan): challan file", "2026-03-17-challan-apk", "challan"), ("Post 3 (13 Jan): customer care number", "fake-helpline", "customer-care")]
 
 
 def post(name, slug):
     title = re.search(r"^## Hinglish\n\n```\n(.*?)\n", (ROOT / "messages" / f"{name}.md").read_text(encoding="utf-8"), re.S | re.M)[1]
-    return caption(re.sub(r"[*🚫]", "", title).strip(), "hl", slug) + f"{PAGE}#hl-{slug}"
+    return caption(re.sub(r"[*🚫]", "", title).strip(), "hl", slug)
 
 
 def picture(slug):
