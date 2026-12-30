@@ -2,7 +2,7 @@
 
 Made by `copy_page.py`. Photo: [channel.png](https://openexploit-in.github.io/arre-ruko/channel.png)
 
-One post a day, in this order: the picture (drawn by `post_images.py`) with this short caption.
+One post every Wednesday, in this order: the picture (drawn by `post_images.py`) with this short caption.
 
 ## Channel name
 
@@ -21,7 +21,7 @@ Yeh sarkari channel nahi hai.
 https://openexploit-in.github.io/arre-ruko/
 ```
 
-## Post 1: police video call
+## Post 1 (30 Dec): police video call
 
 Picture: [post-digital-arrest.png](https://openexploit-in.github.io/arre-ruko/post-digital-arrest.png)
 
@@ -34,7 +34,7 @@ Apne ghar walon ko bhi bhejein:
 https://openexploit-in.github.io/arre-ruko/#hl-digital-arrest
 ```
 
-## Post 2: challan file
+## Post 2 (6 Jan): challan file
 
 Picture: [post-challan.png](https://openexploit-in.github.io/arre-ruko/post-challan.png)
 
@@ -47,7 +47,7 @@ Apne ghar walon ko bhi bhejein:
 https://openexploit-in.github.io/arre-ruko/#hl-challan
 ```
 
-## Post 3: customer care number
+## Post 3 (13 Jan): customer care number
 
 Picture: [post-customer-care.png](https://openexploit-in.github.io/arre-ruko/post-customer-care.png)
 

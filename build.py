@@ -4,6 +4,7 @@ import html, pathlib, re, sys, urllib.parse
 NAME = "Arre Ruko"
 REPO = "https://github.com/openexploit-in/arre-ruko"
 PAGE = "https://openexploit-in.github.io/arre-ruko/"
+CHANNEL = ""  # the WhatsApp Channel's link; while it is empty, captions leave out the "follow" line
 ROOT = pathlib.Path(__file__).resolve().parent
 ICON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>'
 LANGS = [("hl", "Hinglish", "Hinglish", "hi-Latn"), ("hi", "Hindi", "हिंदी", "hi"), ("en", "English", "English", "en")]
@@ -19,13 +20,13 @@ SCAMS = [
 ]
 UI = {
     "hl": dict(ask="Phone par kya dikha?", stamp="Ruko!", do="Kya karein", how="Thagi kaise hoti hai",
-               help="Paise chale gaye? 1930 par call karein", send="WhatsApp par bhejein", share="Share karein", save="Photo save karein", lost="*Paise chale gaye?* Turant *1930* par call karein.", spread="Apne ghar walon ko bhi bhejein:", copy="Link copy karein", done="Copy ho gaya", back="Wapas",
+               help="Paise chale gaye? 1930 par call karein", send="WhatsApp par bhejein", share="Share karein", save="Photo save karein", lost="*Paise chale gaye?* Turant *1930* par call karein.", spread="Apne ghar walon ko bhi bhejein:", follow="Har Wednesday naya post. Channel follow karein:", copy="Link copy karein", done="Copy ho gaya", back="Wapas",
                foot="Sarkari website nahi. Check: 28 Dec 2026.", err="Galti batayein"),
     "hi": dict(ask="फ़ोन पर क्या दिखा?", stamp="रुको!", do="क्या करें", how="ठगी कैसे होती है",
-               help="पैसे चले गए? 1930 पर कॉल करें", send="WhatsApp पर भेजें", share="शेयर करें", save="फ़ोटो सेव करें", lost="*पैसे चले गए?* तुरंत *1930* पर कॉल करें।", spread="अपने घरवालों को भी भेजें:", copy="लिंक कॉपी करें", done="कॉपी हो गया", back="वापस",
+               help="पैसे चले गए? 1930 पर कॉल करें", send="WhatsApp पर भेजें", share="शेयर करें", save="फ़ोटो सेव करें", lost="*पैसे चले गए?* तुरंत *1930* पर कॉल करें।", spread="अपने घरवालों को भी भेजें:", follow="हर बुधवार नई पोस्ट। चैनल फ़ॉलो करें:", copy="लिंक कॉपी करें", done="कॉपी हो गया", back="वापस",
                foot="सरकारी वेबसाइट नहीं। जाँच: 28 दिसंबर 2026।", err="गलती बताएँ"),
     "en": dict(ask="What did you see on your phone?", stamp="Stop!", do="What to do", how="How the scam works",
-               help="Money already gone? Call 1930", send="Send on WhatsApp", share="Share", save="Save picture", lost="*Money already gone?* Call *1930* at once.", spread="Send this to your family too:", copy="Copy link", done="Copied", back="Back",
+               help="Money already gone? Call 1930", send="Send on WhatsApp", share="Share", save="Save picture", lost="*Money already gone?* Call *1930* at once.", spread="Send this to your family too:", follow="New post every Wednesday. Follow the channel:", copy="Copy link", done="Copied", back="Back",
                foot="Not a government site. Checked 28 Dec 2026.", err="Report a mistake"),
 }
 
@@ -50,7 +51,8 @@ LOST = {("challan", "hl"): "*App install ho gaya?* Mobile data aur Wi-Fi band ka
 
 def caption(title, code, slug):
     """Goes under the shared picture; the link to the scam follows on the next line."""
-    return f'*{title}* 🚫\n\n{LOST.get((slug, code), UI[code]["lost"])}\n\n{UI[code]["spread"]}\n'
+    follow = f'{UI[code]["follow"]}\n{CHANNEL}\n\n' if CHANNEL else ""
+    return f'*{title}* 🚫\n\n{LOST.get((slug, code), UI[code]["lost"])}\n\n{follow}{UI[code]["spread"]}\n'
 
 
 def card(code, slug, msg, ui, pic):

@@ -10,7 +10,7 @@ Paise chale gaye? Turant 1930 par call karein.
 
 Yeh sarkari channel nahi hai.
 https://openexploit-in.github.io/arre-ruko/"""
-POSTS = [("Post 1: police video call", "2026-12-27-digital-arrest", "digital-arrest"), ("Post 2: challan file", "2026-03-17-challan-apk", "challan"), ("Post 3: customer care number", "fake-helpline", "customer-care")]
+POSTS = [("Post 1 (30 Dec): police video call", "2026-12-27-digital-arrest", "digital-arrest"), ("Post 2 (6 Jan): challan file", "2026-03-17-challan-apk", "challan"), ("Post 3 (13 Jan): customer care number", "fake-helpline", "customer-care")]
 
 
 def post(name, slug):
@@ -39,7 +39,7 @@ document.addEventListener('click',function(e){{
 </script></body></html>
 """, encoding="utf-8")
 
-notes = f"# WhatsApp Channel: texts to paste\n\nMade by `copy_page.py`. Photo: [channel.png]({PAGE}channel.png)\n\nOne post a day, in this order: the picture (drawn by `post_images.py`) with this short caption.\n"
+notes = f"# WhatsApp Channel: texts to paste\n\nMade by `copy_page.py`. Photo: [channel.png]({PAGE}channel.png)\n\nOne post every Wednesday, in this order: the picture (drawn by `post_images.py`) with this short caption.\n"
 for t, b, slug in [("Channel name", "Arre Ruko", None)] + texts:
     notes += f"\n## {t}\n\n" + (f"Picture: [post-{slug}.png]({PAGE}post-{slug}.png)\n\n" if slug else "") + f"```\n{b}\n```\n"
 (ROOT / "CHANNEL.md").write_text(notes, encoding="utf-8")
