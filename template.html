@@ -335,7 +335,7 @@ footer{grid-area:1/1;justify-content:flex-start;flex-wrap:wrap;gap:0 12px}
     if('part' in b.dataset){part(b.closest('article'),b.dataset.part);fit();return}
     var box=d.querySelector('section.on dialog');
     if('close' in b.dataset){box.close();return}
-    var art=d.querySelector('section.on article.on'),title=art.querySelector('[data-share]').dataset.share,url=location.href.split('#')[0]+'#'+art.id;
+    var art=d.querySelector('section.on article.on'),title=art.querySelector('[data-share]').dataset.share,url=location.href.split(/[?#]/)[0]+'#'+art.id;
     if('share' in b.dataset){
       var link=function(){return navigator.share({title:title,text:title,url:url}).catch(function(){})};
       // The picture with the title and link as its caption; if a device refuses the picture, the link alone.

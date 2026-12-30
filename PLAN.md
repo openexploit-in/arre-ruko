@@ -6,7 +6,7 @@ Last updated: 2026-12-30.
 
 - Live since 2026-12-28 with three scams: police video call ("digital arrest"), fake challan file, fake customer care number.
 - New look since 2026-12-30, "phone pictures"; the messages didn't change.
-- Tested in desktop Chrome at five screen sizes. **Not tested:** a real phone, the share menu on a phone, very large phone text. On the smallest phones some screens leave out the footer line; the first screen always has it.
+- Tested in desktop Chrome at five screen sizes. **Not tested:** a real phone, the share menu and its picture on a phone, very large phone text. On the smallest phones some screens leave out the footer line; the first screen always has it.
 - **No reader has tried it yet.**
 
 ## Next
