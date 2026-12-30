@@ -14,7 +14,7 @@ Last updated: 2026-12-30.
 1. **Reader test.** The owner sends one message to one person who'd say honestly if it sounds odd, then to 4 more. Worth adding scams if 2 of the 5 forward it or ask for more.
 2. Fix what the readers trip over.
 3. Then new scams, one at a time.
-4. Later: a WhatsApp Channel, which the owner creates on the phone.
+4. **WhatsApp Channel:** the owner created it on 2026-12-30 (name "Arre Ruko", one admin only, so nobody else sees a number). Next: the photo (`docs/channel.png`, drawn by `channel_photo.py`), then the three scams on three different days, then one post for each new checked scam. The test readers can be its first followers.
 
 ## When the list grows (proposed, not yet approved)
 
