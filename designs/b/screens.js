@@ -4,7 +4,7 @@ await (async () => {
   const homes = [...document.querySelectorAll('section')].map(s => s.id), ids = [...document.querySelectorAll('article')].map(a => a.id);
   await Promise.all(sizes.map(async ([w, h]) => {
     const f = document.createElement('iframe');
-    f.src = page + '?test';
+    f.src = page + '?test=' + Date.now();
     f.style.cssText = `position:absolute;left:-5000px;top:0;width:${w}px;height:${h}px;border:0`;
     document.body.appendChild(f);
     await new Promise(r => (f.onload = r));

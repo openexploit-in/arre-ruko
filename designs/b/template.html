@@ -240,7 +240,7 @@ footer{grid-area:1/1;justify-content:flex-start;flex-wrap:wrap;gap:0 12px}
     function cap(px){if(px){art.style.setProperty('--cap',px+'px');art.style.setProperty('--rest','1fr')}else art.removeAttribute('style')}
     if(!art)return attempt([['',20,16]]);
     cap(0);
-    if(laptop.matches)return attempt([['all',21,16],['',20,16]]);
+    if(laptop.matches)return attempt([['all',26,16],['',20,16]]);
     // The big picture only if all three parts fit under it, so it doesn't jump around between taps.
     var roomy=PARTS.every(function(p){art.dataset.part=p;return attempt(big)});
     function set(p){
